@@ -1,7 +1,7 @@
 # QST-ARTIFACT: The alien artifact
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `{M4}` is C# 2.01 behaviour, kept in Modern, plus anything shared with Palm. `{M5}` is a Palm-only variant or a Modern-only fix that needs a ruleset flag.
-> Sources: C# 2.01 at `/Users/megatih/Downloads/SpaceTraderSource201`, Palm 1.2.2 at `docs/reference/palm-src/Src`, re-read on 2026-11-17. Shared rules are QST-INDEX §3. Placement: `Artifact` is placed randomly once (GAL-037); `ArtifactDelivery` goes to the lowest-index free Hi-Tech system (GAL-035; Palm GAL-044, RUL-028).
+> Sources: C# 2.01 at `$PM_CSHARP_SOURCE`, Palm 1.2.2 at `docs/reference/palm-src/Src`, re-read on 2026-11-17. Shared rules are QST-INDEX §3. Placement: `Artifact` is placed randomly once (GAL-037); `ArtifactDelivery` goes to the lowest-index free Hi-Tech system (GAL-035; Palm GAL-044, RUL-028).
 > Status constants: `QuestStatus.Artifact` = notStarted 0, onBoard 1, done 2. `artifactOnBoard` ⇔ `artifact == 1` (C# `Ship.ArtifactOnBoard`, Ship.cs:811-816).
 
 ## 1. Pick-up

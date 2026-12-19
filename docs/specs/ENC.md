@@ -4,7 +4,7 @@
 >
 > **Milestones.** The Windows 2.01 baseline, and behaviour shared by all three rulesets, is `{M3}`. Palm-only and Modern-only variants are `{M5}`. Quest-specific encounter outcomes are `{M4}`.
 >
-> **Sources.** C# 2.01: `/Users/megatih/Downloads/SpaceTraderSource201` (`File.cs:line`). Palm 1.2.2: `docs/reference/palm-src/Src` (`Src/File.c:Function`). Every formula below was re-read in the source on 2026-11-17. Research 01 §7 and 04 §3 (with their QA ERRATA) were the checklist. Discrepancies are listed in §9.
+> **Sources.** C# 2.01: `$PM_CSHARP_SOURCE` (`File.cs:line`). Palm 1.2.2: `docs/reference/palm-src/Src` (`Src/File.c:Function`). Every formula below was re-read in the source on 2026-11-17. Research 01 §7 and 04 §3 (with their QA ERRATA) were the checklist. Discrepancies are listed in §9.
 >
 > **Notation.** `rand(n)` is the game RNG draw `GetRandom(n)`: uniform in `[0, n)`, with `rand(0) == 0` (RNG.md). `D` is the difficulty (Beginner 0 … Impossible 4). `rec` is the police record score and `rep` the reputation score. "Destination" is the warp system (`WarpSystem`). The **activities** `P`, `Q` and `T` are the raw `Activity` values (0..7) for pirates, police and traders of the destination's political system. Ship types compare by raw enum value (Flea 0 … Wasp 9, Custom 15). Draws are listed in call order; a draw is made only when its condition is evaluated (short-circuit order as written). "Effective skill" means the ship skill of CRW (best crew value, difficulty-adjusted, plus gadget bonus).
 >

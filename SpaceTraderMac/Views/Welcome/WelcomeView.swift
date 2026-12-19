@@ -11,14 +11,23 @@ struct WelcomeView: View {
     @State private var selection: String?
 
     var body: some View {
-        HStack(spacing: 0) {
-            actions
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background { WelcomeBackdrop() }
-            Rectangle().fill(PMColor.hairline).frame(width: 1).accessibilityHidden(true)
-            recentList
-                .frame(width: 420)
-                .background(PMColor.panel)
+        ZStack(alignment: .bottomLeading) {
+            WelcomeBackdrop()
+            LinearGradient(colors: [PMColor.space.opacity(0.98), PMColor.space.opacity(0.74), .clear, .clear],
+                           startPoint: .leading, endPoint: .trailing)
+            LinearGradient(colors: [.clear, .clear, PMColor.space.opacity(0.93)], startPoint: .top, endPoint: .bottom)
+            HStack(alignment: .bottom) {
+                actions
+                    .padding(.leading, PMSpace.xl * 2)
+                    .padding(.bottom, PMSpace.xl * 2)
+                Spacer()
+                if !slots.isEmpty {
+                    recentList
+                        .frame(width: 374, height: min(292, CGFloat(slots.count) * 58 + 64))
+                        .background { InstrumentBacking(opacity: 0.89) }
+                        .padding(PMSpace.xl * 2)
+                }
+            }
         }
         .foregroundStyle(PMColor.textPrimary)
         .environment(\.colorScheme, .dark)
@@ -30,17 +39,21 @@ struct WelcomeView: View {
     }
 
     private var actions: some View {
-        VStack(spacing: PMSpace.m) {
-            ArtAccessibilityReader { a11y in
-                Wordmark(size: 34, increaseContrast: a11y.increaseContrast)
-                    .artAccessibility(.wordmark)  // A11Y-006, A11Y-009
+        VStack(alignment: .leading, spacing: PMSpace.l) {
+            HStack(spacing: PMSpace.s) {
+                Rectangle().fill(PMColor.accent).frame(width: 42, height: 3)
+                Text("INDEPENDENT TRADE FLEET").pmFont(.panelTitle).tracking(3).foregroundStyle(PMColor.accent)
             }
+            Text("PARSEC\nMERCHANT")
+                .font(PMFont.logotype)
+                .tracking(-2)
+                .lineSpacing(-9)
+                .fixedSize()
+                .accessibilityLabel(Text("Parsec Merchant"))
+                .accessibilityAddTraits(.isHeader)
             Text("Based on Space Trader by Pieter Spronck.")
                 .pmFont(.body)
-                .foregroundStyle(PMColor.textPrimary)
-                .padding(.horizontal, PMSpace.s)
-                .padding(.vertical, PMSpace.xs)
-                .background(PMColor.panelInset, in: Capsule())  // A11Y-029: legible over the starfield
+                .foregroundStyle(PMColor.textSecondary)
             VStack(spacing: PMSpace.xs) {
                 Button("Quick Start") { session.requestQuickStart() }
                     .keyboardShortcut(.defaultAction)
@@ -57,7 +70,7 @@ struct WelcomeView: View {
                 Button("Import…") { session.requestImport() }
                     .accessibilityIdentifier(AXID.Welcome.importSave)
             }
-            .frame(width: 240)
+            .frame(width: 276)
             // UI-PTR-002: the component's 36 pt targets.
             .buttonStyle(PMButtonStyle(fillsWidth: true))
             .padding(.top, PMSpace.m)
@@ -67,7 +80,7 @@ struct WelcomeView: View {
 
     private var recentList: some View {
         VStack(alignment: .leading, spacing: PMSpace.s) {
-            Text("Recent Games")
+            Text("Recent Games").textCase(.uppercase).tracking(2)
                 .pmFont(.panelTitle)
                 .foregroundStyle(PMColor.textSecondary)
                 .accessibilityAddTraits(.isHeader)

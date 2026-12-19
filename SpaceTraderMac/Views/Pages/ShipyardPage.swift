@@ -10,7 +10,7 @@ struct ShipyardPage: View {
     @Environment(\.pmScale) private var scale
     @State private var showDesigner = false
     /// UI-PG-002: the selected ship, kept for the session.
-    @SceneStorage("shipyard.selected") private var selectedRaw = ""
+    @Environment(\.shipyardStorage) private var selectedRaw
 
     var body: some View {
         GamePage(section: .shipyard) {
@@ -32,7 +32,7 @@ struct ShipyardPage: View {
     }
 
     private func selected(_ model: ShipyardModel) -> ShipCardModel? {
-        model.cards.first { "\($0.type)" == selectedRaw && !$0.isYours } ?? model.cards.first { !$0.isYours }
+        model.cards.first { "\($0.type)" == selectedRaw?.wrappedValue && !$0.isYours } ?? model.cards.first { !$0.isYours }
     }
 
     // MARK: Ships
@@ -58,7 +58,7 @@ struct ShipyardPage: View {
                 VStack(spacing: 0) {
                     ForEach(model.cards.filter { !$0.isYours }) { card in
                         ShipRow(card: card, selected: card.type == selected?.type, state: state) {
-                            selectedRaw = "\(card.type)"
+                            selectedRaw?.wrappedValue = "\(card.type)"
                         } onBuy: {
                             session.present(.sheet(.shipPurchase(.ship(card.type))))
                         }
@@ -71,7 +71,8 @@ struct ShipyardPage: View {
     private func detail(_ card: ShipCardModel?, current: ShipCardModel?, state: GameState) -> some View {
         PMPanel(card.map { Names.ship($0.type) } ?? "Your Ship", identifier: "shipyard.detail") {
             if let shown = card ?? current {
-                ShipPortrait(input: ArtAdapters.specInput(shown.type, spec: shown.spec, liverySeed: ArtAdapters.playerLiverySeed(state)))
+                HullInspection(input: shown.isYours ? ArtAdapters.playerShipInput(state) :
+                    ArtAdapters.specInput(shown.type, spec: shown.spec, liverySeed: ArtAdapters.playerLiverySeed(state)))
                     .frame(maxWidth: .infinity)
                     .frame(minHeight: 120 * scale, maxHeight: .infinity)
                 if let current { comparison(current: current, selected: card) }
@@ -167,7 +168,8 @@ private struct ShipRow: View {
     var body: some View {
         PMRow(selected: selected, identifier: AXID.Shipyard.ship(card.type)) {
             HStack(spacing: PMSpace.s * scale) {
-                ShipPortrait(input: ArtAdapters.specInput(card.type, spec: card.spec, liverySeed: ArtAdapters.playerLiverySeed(state)))
+                ShipPortrait(input: ArtAdapters.specInput(card.type, spec: card.spec, liverySeed: ArtAdapters.playerLiverySeed(state)),
+                             mode: .relative)
                     .frame(width: 84 * scale, height: 48 * scale)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(Names.ship(card.type)).pmFont(.body).foregroundStyle(PMColor.textPrimary)

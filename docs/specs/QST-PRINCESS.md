@@ -1,7 +1,7 @@
 # QST-PRINCESS: The kidnapped Princess
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `{M4}` is C# 2.01 behaviour, kept in Modern. The chain (and the Scorpion) does not exist in Palm (RUL-013): no bullet here carries `[P]`.
-> Sources: C# 2.01 at `/Users/megatih/Downloads/SpaceTraderSource201`, re-read on 2026-11-17. Shared rules are QST-INDEX §3. Placement: `Princess` at Galvon (121), `PrincessCentauri` at Centauri (120), `PrincessInthara` at Inthara (122), `PrincessQonos` at Qonos (124) (GAL §10.1).
+> Sources: C# 2.01 at `$PM_CSHARP_SOURCE`, re-read on 2026-11-17. Shared rules are QST-INDEX §3. Placement: `Princess` at Galvon (121), `PrincessCentauri` at Centauri (120), `PrincessInthara` at Inthara (122), `PrincessQonos` at Qonos (124) (GAL §10.1).
 > Status constants: `QuestStatus.Princess` = notStarted 0, flyCentauri 1, flyInthara 2, flyQonos 3, rescued 4 (then counts while aboard), impatient 14, returned 15, done 16. "Aboard" = `CrewID.princess` (53) is in a crew slot (C# `Ship.PrincessOnBoard`, Ship.cs:1155-1161).
 
 ## 1. The search

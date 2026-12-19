@@ -9,8 +9,8 @@
 **Result:** I checked about 115 claims against the sources: roughly 100 hold up, 3 are wrong and 10 are imprecise or leave out something important. All of the most important claims are confirmed. That includes the fuel/repair cost swap, the backwards Palm equipment roll, the market-quantity bug and the Palm police-record constants being offset by one rank.
 
 **Sources used:**
-- C# 2.01: the local tree at /Users/megatih/Downloads/SpaceTraderSource201.
-- Palm 1.2.2: raw files from the GitHub master branch, saved to /private/tmp/claude-501/-Users-megatih-Documents-XcodeProjects-SpaceTraderMac/41153429-8b01-41f4-b2f9-1edc30fcbfec/scratchpad/palm-audit/. I only read them. Palm citations are file:function.
+- C# 2.01: the local tree at $PM_CSHARP_SOURCE.
+- Palm 1.2.2: raw files from the GitHub master branch, now available locally under `docs/reference/palm-src/`. I only read them. Palm citations are file:function.
 
 No project files were edited.
 

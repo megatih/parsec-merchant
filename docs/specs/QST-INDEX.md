@@ -2,7 +2,7 @@
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `[M]` Modern, `[W]` Windows 2.01, `[P]` Palm 1.2.2.
 > Milestones: Windows 2.01 behaviour, which Modern shares until the {M5} ruleset flags land, is {M4}. Palm-only variants and Modern-only fixes are {M5} and name their RUL flag.
-> C# sources are relative to `/Users/megatih/Downloads/SpaceTraderSource201` (cp1252; line numbers re-read on 2026-11-17). Palm sources are `docs/reference/palm-src/Src/…`.
+> C# sources are relative to `$PM_CSHARP_SOURCE` (cp1252; line numbers re-read on 2026-11-17). Palm sources are `docs/reference/palm-src/Src/…`.
 > Shared IDs in this file are `QST-001…`. Each chain file uses `QST-<CHAIN>-NNN`. Event placement in the galaxy is owned by GAL.md §10 and is not re-specified here. Arrival headlines are owned by NEWS-033/034, day counters by TRV §9, arrest and escape-pod sequences by POL §8/§9.
 > Engine names: quest statuses are the `QuestStatus.*` constants of `Model/GameState.swift` (the C# codes). `rec` = police record score, `rep` = reputation score, `worth` = commander worth (BNK-004/006, flag `worthUsesTradeInValue`).
 

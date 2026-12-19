@@ -29,6 +29,9 @@ struct HighScoresWindowView: View {
         }
         .padding(PMSpace.xl)
         .frame(minWidth: 480, minHeight: 400)
+        .foregroundStyle(PMColor.textPrimary)
+        .background(PMColor.panel)
+        .environment(\.colorScheme, .dark)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AXID.Scores.window)
         .onAppear {

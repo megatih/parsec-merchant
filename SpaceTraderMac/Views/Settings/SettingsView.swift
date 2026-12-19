@@ -15,6 +15,10 @@ struct SettingsView: View {
                     content(tab)
                         .frame(width: 520)
                         .frame(minHeight: 260)
+                        .tint(PMColor.accent)
+                        .scrollContentBackground(.hidden)
+                        .background(PMColor.panel)
+                        .environment(\.colorScheme, .dark)
                 } label: {
                     Label { Text(tab.title) } icon: { Image(systemName: tab.systemImage) }
                 }

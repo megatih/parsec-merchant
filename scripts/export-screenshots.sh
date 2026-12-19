@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 # A11Y-049: exports screenshots from UI-test attachments. Never called by verify.sh.
-#   PM_EXPORT_SCREENSHOTS=1 scripts/export-screenshots.sh        runs ReadmeScreenshotUITests, copies readme-* to docs/screenshots/
+#   PM_EXPORT_SCREENSHOTS=1 scripts/export-screenshots.sh        runs ReadmeScreenshotUITests and FlightUITests, copies the public selections to docs/screenshots/
 #   PM_EXPORT_SCREENSHOTS=1 scripts/export-screenshots.sh --qa   copies qa-* from the last build/results/ui.xcresult to docs/screenshots/qa/
 #   PM_EXPORT_SCREENSHOTS=1 scripts/export-screenshots.sh --manual  runs ManualQAUITests (M13 review evidence), copies qa-manual-*
 set -euo pipefail
@@ -10,7 +10,7 @@ cd "$ROOT"
 
 usage() {
   echo "usage: PM_EXPORT_SCREENSHOTS=1 $0 [--qa|--manual]" >&2
-  echo "  default: run ReadmeScreenshotUITests and copy readme-*.png to docs/screenshots/" >&2
+  echo "  default: capture the README and flight gallery to docs/screenshots/" >&2
   echo "  --qa:    copy qa-*.png from build/results/ui.xcresult to docs/screenshots/qa/" >&2
   exit 2
 }
@@ -29,25 +29,28 @@ if [ "$MODE" = "readme" ]; then
   PREFIX="readme-"
   DEST="docs/screenshots"
   EXPECTED="readme-welcome readme-bridge readme-personnel readme-galaxy readme-shipyard-designer readme-logbook-statistics
-            readme-achievements readme-encounter readme-arrival readme-newspaper readme-gameover readme-bridge-dark"
+            readme-achievements readme-encounter readme-arrival readme-newspaper readme-gameover readme-bridge-dark
+            flight-port flight-cargo flight-hangar flight-crew flight-exterior flight-cockpit fleet-inspection"
   rm -rf "$RESULT"
-  mkdir -p build/logs
+  mkdir -p build/logs build/results
   TEST_RUNNER_PM_EXPORT_SCREENSHOTS=1 xcodebuild -project SpaceTraderMac.xcodeproj -scheme SpaceTraderMac \
-    -destination 'platform=macOS' -derivedDataPath build/DD -resultBundlePath "$RESULT" \
-    test -only-testing:SpaceTraderMacUITests/ReadmeScreenshotUITests > build/logs/export-screenshots.log 2>&1 || {
+    -destination 'platform=macOS,arch=arm64' -derivedDataPath build/DD -resultBundlePath "$RESULT" \
+    SWIFT_TREAT_WARNINGS_AS_ERRORS=YES test -only-testing:SpaceTraderMacUITests/ReadmeScreenshotUITests \
+    -only-testing:SpaceTraderMacUITests/FlightUITests > build/logs/export-screenshots.log 2>&1 || {
       tail -40 build/logs/export-screenshots.log
       echo "export-screenshots: the screenshot test failed" >&2
       exit 1
     }
+  scripts/warnings-gate.sh build/logs/export-screenshots.log
 elif [ "$MODE" = "manual" ]; then
   RESULT="build/results/manualqa.xcresult"
   PREFIX="qa-manual-"
   DEST="docs/screenshots/qa"
   EXPECTED=""
   rm -rf "$RESULT"
-  mkdir -p build/logs
+  mkdir -p build/logs build/results
   TEST_RUNNER_PM_EXPORT_SCREENSHOTS=1 xcodebuild -project SpaceTraderMac.xcodeproj -scheme SpaceTraderMac \
-    -destination 'platform=macOS' -derivedDataPath build/DD -resultBundlePath "$RESULT" \
+    -destination 'platform=macOS,arch=arm64' -derivedDataPath build/DD -resultBundlePath "$RESULT" \
     test -only-testing:SpaceTraderMacUITests/ManualQAUITests > build/logs/export-manual.log 2>&1 || {
       tail -40 build/logs/export-manual.log
       echo "export-screenshots: the QA review test failed" >&2
@@ -79,11 +82,20 @@ for test in manifest:
         for cut in ("_0_", "_1_", "_2_"):
             if cut in stem:
                 stem = stem.split(cut, 1)[0]
-        if not stem.startswith(prefix):
+        if prefix == "readme-":
+            if stem == "expanded-inspection":
+                stem = "fleet-inspection"
+            elif "flight-" + stem in expected:
+                stem = "flight-" + stem
+        if stem not in expected and not stem.startswith(prefix):
             continue
         src = out / att["exportedFileName"]
         target = dest / f"{stem}.png"
-        shutil.copyfile(src, target)
+        if prefix == "readme-":
+            import subprocess
+            subprocess.run(["sips", "-Z", "1680", str(src), "--out", str(target)], check=True, stdout=subprocess.DEVNULL)
+        else:
+            shutil.copyfile(src, target)
         copied[stem] = target
 for name in sorted(copied):
     print(copied[name])
@@ -97,7 +109,7 @@ if not copied:
 PY
 
 # The QA review set is downscaled to 1320 px wide (1x of the 1100-pt window class) to keep the repository small;
-# the README set keeps its 2x resolution.
+# the public gallery is exported at 1680 px. Original captures remain in the result bundle.
 if [ "$MODE" = "qa" ] || [ "$MODE" = "manual" ]; then
   for f in "$DEST"/qa-*.png; do sips -Z 1320 "$f" > /dev/null; done
 fi

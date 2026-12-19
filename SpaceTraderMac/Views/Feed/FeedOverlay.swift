@@ -31,6 +31,7 @@ struct FeedOverlay: View {
                     .accessibilityIdentifier(AXID.Status.feedClose)
             }
             .padding(PMSpace.m)
+            .background(PMColor.panelInset)
             Divider()
             ScrollView {
                 AccessibleLazyVStack(label: "Recent Events") {

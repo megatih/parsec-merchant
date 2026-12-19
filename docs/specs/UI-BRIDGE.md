@@ -1,5 +1,7 @@
 # UI-BRIDGE: the Bridge and the status bar
 
+> **3.0 update.** [Flight art](../design/FlightArt.md) and the [fleet guide](../design/Photorealistic-Fleet.md) describe the current visuals and inspection controls. Earlier procedural illustrations remain reference and fallback implementations. See the [current keyboard map](../../README.md#keyboard-shortcuts).
+
 > Format (PRD §7): `- **ID** {Mn} [UI] [M][W][P] statement`. `[M]` Modern, `[W]` Windows 2.01, `[P]` Palm 1.2.2. `[UI]` = verified by app tests hosted in the app or by XCUITest.
 > Milestones: M18–M28 (`docs/PRD-UI-Revamp.md` §7). The first number on the PROGRESS status line is the last finished milestone; an ID becomes due when its milestone is finished.
 > Normative input: `docs/PRD-UI-Revamp.md` §4.2, §4.3, which holds the wireframes, tables and reasons. These bullets are the testable statements; where a bullet and the PRD differ, fix the bullet.

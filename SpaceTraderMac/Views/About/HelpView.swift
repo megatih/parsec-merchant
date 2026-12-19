@@ -82,6 +82,18 @@ struct HelpView: View {
             .background(Color(nsColor: .windowBackgroundColor))
         } detail: {
             ScrollView {
+                Group {
+                    switch router.topic {
+                    case .crew: Plate(.rooms, 1)
+                    case .bank: Plate(.rooms, 2)
+                    case .outfitter: Plate(.rooms)
+                    case .bridge, .shipyard: Plate(.berth)
+                    case .encounters, .travel: Plate(.sky)
+                    default: Plate(.harbor)
+                    }
+                }
+                .frame(height: 112)
+                .overlay(alignment: .bottom) { Rectangle().fill(PMColor.accent).frame(height: 2) }
                 MarkdownBlocks(text: HelpContent.text(router.topic))
                     .padding(PMSpace.xl)
                     .frame(maxWidth: .infinity, alignment: .leading)

@@ -48,9 +48,13 @@ struct PMDockButton: View {
             .fixedSize()
             .padding(.horizontal, 3 * scale)
             .frame(maxWidth: .infinity, minHeight: PointerTarget.minimum * scale)
-            .background(hovering && disabledReason == nil ? PMColor.panelRaised : .clear, in: RoundedRectangle(cornerRadius: PMRadius.control * scale))
+            .background(current ? PMColor.accent.opacity(0.13) : (hovering && disabledReason == nil ? PMColor.panelRaised : .clear),
+                        in: RoundedRectangle(cornerRadius: PMRadius.control * scale))
             .overlay(alignment: .bottom) {
-                if current { Rectangle().fill(PMColor.accent).frame(height: 2 * scale) }
+                if current {
+                    Rectangle().fill(PMColor.accent).frame(height: 2 * scale)
+                        .shadow(color: PMColor.accent.opacity(0.5), radius: 5)
+                }
             }
             .contentShape(Rectangle())
         }
@@ -68,6 +72,8 @@ struct PMPage<Actions: View, Content: View>: View {
     let title: LocalizedStringResource
     let identifier: String
     var onBack: (() -> Void)?
+    var location: Section?
+    var system: SystemCardModel?
     @ViewBuilder var actions: () -> Actions
     @ViewBuilder var content: () -> Content
     @Environment(\.pmScale) private var scale
@@ -79,7 +85,7 @@ struct PMPage<Actions: View, Content: View>: View {
                     PMButton(title: "Bridge", systemImage: "chevron.left", kind: .quiet, help: "Return to the Bridge (Esc)",
                              identifier: "\(identifier).back", action: onBack)
                 }
-                Text(title).pmFont(.title).foregroundStyle(PMColor.textPrimary).accessibilityAddTraits(.isHeader)
+                Text(title).pmFont(.title).foregroundStyle(PMColor.textPrimary).shadow(radius: 2).accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 0)
                 actions()
             }
@@ -91,6 +97,14 @@ struct PMPage<Actions: View, Content: View>: View {
         .pmPadding(.horizontal, PMSpace.m)
         .pmPadding(.bottom, PMSpace.s)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background {
+            if let location {
+                LocationScene(section: location, system: system)
+                    .overlay(LinearGradient(colors: [PMColor.space.opacity(0.85), .clear, PMColor.space.opacity(0.32)],
+                                            startPoint: .top, endPoint: .bottom))
+                    .accessibilityHidden(true)
+            }
+        }
         .accessibilityElement(children: .contain)
         .probed(identifier)
     }

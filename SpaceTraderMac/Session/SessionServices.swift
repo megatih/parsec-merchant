@@ -12,6 +12,11 @@ enum AppPaths {
     static var applicationSupport: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["PMFlightTestStore"] == "1" {
+            return base.appendingPathComponent("FlightUITestProfile", isDirectory: true)
+        }
+        #endif
         return base.appendingPathComponent(folderName, isDirectory: true)
     }
 

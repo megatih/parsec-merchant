@@ -15,7 +15,7 @@ All critical claims are **confirmed**: the fuel/repair cost swap (DataTypes.h fi
 
 ---
 
-I've finished the diff. Everything below comes from the Palm 1.2.2 source (GitHub mirror) and the C# source in `/Users/megatih/Downloads/SpaceTraderSource201`. I checked the most surprising Palm quirks (the 120-system count, the reversed equipment-roll loop, the market-quantity indexing bug) against Spronck's original zip, and they match.
+I've finished the diff. Everything below comes from the Palm 1.2.2 source (GitHub mirror) and the C# source in `$PM_CSHARP_SOURCE`. I checked the most surprising Palm quirks (the 120-system count, the reversed equipment-roll loop, the market-quantity indexing bug) against Spronck's original zip, and they match.
 
 **Big picture:**
 - **Content:** Palm has only the 120 original systems and 37 special-event entries: no Princess, Sculpture or Scorpion, no shipyards, no disruptors, no hidden bays, no custom ship designer and no disabling.

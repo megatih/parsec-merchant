@@ -1,12 +1,21 @@
-# PROGRESS: Parsec Merchant
-
-> The autonomous agent reads this first and updates it after every step. Keep it short and current.
+# Parsec Merchant development status
 
 ## Status
-- **Current milestone:** M28 done (release 2.0.0 published). The first number is the last finished milestone (spec-trace reads it).
-- **Next step:** none. Release 2.0.0 is complete; `scripts/final-check.sh` is the completion check.
-- **Last gate result:** 2026-11-20: M28: `verify.sh` ALL GATES PASSED on the release commit; `release.sh` RELEASE PASS; `final-check.sh` runs `verify.sh --ui` on HEAD.
+
+- **Current milestone:** M36. The cockpit and fleet redesign is implemented. M37 tracks full manual coverage separately from the 3.0 release checks.
+- **Version:** 3.0.0, build 2. See [release notes](CHANGELOG.md), [QA evidence](docs/QA-REPORT.md) and the [roadmap](docs/design/Parsec-Merchant-Roadmap.md).
 - **Blockers:** none
+
+## Cockpit and fleet
+
+- M29–M30 introduced the dock, flight rendering, inspection controls and camera switching.
+- M31–M33 integrated the trading panels, ships, port services, crew portraits and bank.
+- M34–M36 added flight and combat presentations, stories, endings, the new icon and updated Help.
+- M37 records tests and visual review. Extended playthroughs and sustained performance measurements remain separate manual checks.
+
+## Earlier releases
+
+The [2.0 development log](https://github.com/megatih/parsec-merchant/blob/v2.0.0/PROGRESS.md) preserves the original session history.
 
 ## Milestones
 - [x] M0 Tooling, project setup, specs, Palm source, GitHub repo (2026-11-17, tag m0-done)
@@ -39,41 +48,6 @@
 - [x] M27 Keyboard, menus, accessibility, words, help (2026-11-20, tag m27-done; Trade menu, keyboard-only loop, design and help-tag audits, vocabulary, help pages rewritten)
 - [x] M28 Release 2.0.0 (2026-11-20, tags m28-done and v2.0.0; CHANGELOG, README with re-exported screenshots, help pages, QA-REPORT 2.0 rows, release zip with SHA-256 published, `final-check.sh`)
 
-## M18 checklist
-- [x] PRD, audit and research committed
-- [x] protected-check.sh, logic-frozen.sh, verify steps 7c/7d
-- [x] spec-trace threshold 28; final-check/release/marketing version 2.0.0, 29 milestones, 10 checks
-- [x] New spec files (123 IDs) from the PRD
-- [x] Baselines measured and written into logic-frozen.sh
-- [x] PlanetFrozenTests (PROT-003), PROT-001/002 tests
-- [x] CLAUDE.md
-- [x] Exit: verify.sh, protected-check, logic-frozen
-
-## M14 checklist
-- [x] Setup: PRD-1.1 committed, D10 spec-trace threshold 17 + PM_TRACE_MILESTONE, final-check/release/marketing version 1.1.0, PRD.md/CLAUDE.md folded
-- [x] Spike: Metal layer idle CPU; CGImage-in-Canvas determinism (ADR-0004: Metal 30 fps ≈ +0.3% CPU, go; mini chart vortices still)
-- [x] Specs: ART.md rewrites + new IDs from ART-068; UI-SHELL-054; MAP-095
-- [x] Tests rewritten/added (PlanetSpaceTests, ArtCoreTests budgets, ArtEffectsTests, Metal parity)
-- [x] ParsecArt: PlanetNoise, PlanetClass, PlanetTextureBaker, PlanetSphere, recipe/art rewrite, StarGlow
-- [x] App: PlanetMetalView + shader, PlanetPortrait, Bridge hero, map sprites
-- [x] pmart planet sheet; look review; QA-REPORT row
-- [x] Exit: verify --ui, bench-map ≤ 8 ms, idle-cpu ≤ 5%, largest-text + pseudo-loc review at 1100×720, tag m14-done
-
-## M0 checklist
-- [x] .gitignore before first push
-- [x] §6.3 ladder: rename settings, Swift 6, deployment 27.0, package linked via JSON (ADR-0001), APP-001 test passes
-- [x] Package skeleton (Engine, Persistence, Insights, Art, Audio, pmsim + 6 test targets)
-- [x] Gate scripts: verify, coverage-gate, spec-trace, warnings-gate, license-check, lib-milestone
-- [x] LICENSE, CREDITS.md, .swiftlint.yml
-- [x] Palm source fetched (gitignored, sha recorded); MOD-017 swap re-confirmed (DataTypes.h SHIPTYPE order; Global.c Gnat CostOfFuel 2 / RepairCosts 1 vs C# fuelCost 1 / repairCost 2)
-- [x] Apple skills exported to .claude/skills (11 skills; must use an absolute --output-dir)
-- [x] GitHub repo megatih/parsec-merchant created (public) and pushed
-- [x] docs/reference/csharp-index.md (540 entries)
-- [x] docs/specs skeletons; ECO (83), SHP (85), CRW (69), BNK (63), ALR (188) written; RNG (41), GAL (72) written
-- [x] ALR.md; RUL.md (139 IDs, 102 flags, 34 bug dispositions)
-- [x] final-check.sh (full), release/make-icon stubs, harness.sh (working; .NET 10 via dotnet-install.sh into build/harness/dotnet — brew cask needs sudo)
-- [x] M0 exit: verify.sh ALL GATES PASSED, tag m0-done, push
-
 ## Accepted assumptions and decisions log
 - 2026-11-20: a language whose words run more than 15% longer than English is set in proportionally smaller type (`PMFont.languageFit`, floor 0.45), because the screens have fixed places and never scroll; the Text Size setting enlarges it again. English is unchanged. This is how the double-length pseudo-localization run fits without clipping (A11Y-040, UI-BRG-034). Assumption: smaller type is better than clipped or missing text in a language the game does not ship yet.
 - 2026-11-20: M21 to M27 are gated together. Each milestone's code and tests were written in order, but the app-hosted unit tests could only run from a mirror of the tree outside `~/Documents` (the macOS Documents consent dialog, see the session log), and one full UI run takes about an hour, so the full `verify.sh --ui` was run once on the M27 state instead of seven times. Every exit check of M21…M27 is in that run; the tags `m21-done`…`m27-done` sit on the commits that completed each milestone's code.
@@ -96,7 +70,6 @@
 - 2026-11-19: tag `m16-done` sits on b7d0fa1, where `spec-trace.sh` reported UI-PTR-020 untraced (found right after tagging). The next commit adds the trace (a `covers:` comment on the two M12 keyboard tests; no behaviour change) and `verify.sh` passes there. The tag was not moved: rewriting a pushed tag needs the owner's say-so.
 - 2026-11-19: M16 push buttons: `PointerButtonStyle` (set on every scene root in `SceneAccessibility` and on each sheet root) keeps the system bezel and layout height and makes a centred 36 pt overlay the pressed and measured element (accessibilityRepresentation of the same button). Custom controls use `pointerTarget()` in their labels. Toggle-style buttons and other standard controls are exempt by element type in PointerTargetUITests, as are the system confirmation dialog's buttons (`appConfirmation.*`).
 - 2026-11-19: Market chips live in an `@Observable` `TradeChipStore`; a plain `@State` dictionary did not redraw table cells. The pinned map card closes on a warp, not on every state change (its own commands change the state).
-- 2026-11-18: Gates run in a mirror. The Debug and Release apps share the bundle id `io.github.megatih.ParsecMerchant` (the JSON project's `[config=Debug]` override is not applied), both are ad-hoc signed, and macOS re-asks for Documents access for the test host; the mirror at `~/Library/Caches/ParsecMerchantMirror` (not under /tmp: the `/tmp` symlink breaks the source audits' relative paths) avoids the prompt. Script: session scratchpad `mirror-run.sh` = rsync (excluding build, .build, dist, .claude) then run the command there.
 - 2026-11-18: M16 SDK check: `NSIsTouchNative` and `directTouchSystemGesturesDisabled` are not in the macOS 27.2 SDK (headers and swiftinterface searched); standard gestures only (UI-PTR-016).
 - 2026-11-18: M15: haulers with 55+ bays are spine freighters (containers outside a narrow spine), a stat rule that also keeps Beetle and Termite apart (ART-013 worst pair now gnat/scorpion 0.83). Larger size classes get a relatively narrower beam. A `cinema` planet LOD (1024×512) serves the endings' limb views. Ship edges use a fixed dark edge instead of the light dark-mode outline token.
 - 2026-11-18: M16 Market row: chips + Sell + qty field + Buy + disposal button; the separate Max/All buttons are gone (chip Max then Buy/Sell is the same two clicks; ⇧B/⇧S and the accessibility actions remain).
@@ -114,28 +87,3 @@
 - 2026-11-16: LSApplicationCategoryType = public.app-category.simulation-games (a Games sub-category).
 - 2026-11-16: Test bundles access the engine via `@testable import ParsecMerchant`, not by linking package products, to avoid duplicate static linking (ADR-0001).
 - 2026-11-16: Planning complete. Decisions D1–D5 are in PRD §2. The research dossiers are in `docs/research/`.
-
-## Session log (newest first)
-- 2026-11-20: M21–M27 finished and gated together (see the decisions log). Note for the owner: app-hosted unit tests read the repository's sources, and macOS asks "Parsec Merchant would like to access files in your Documents folder" for the sandboxed test host. The agent does not answer that dialog; gates were run from a copy of the tree (with `.git`) in `~/Library/Caches/ParsecMerchantMirror`, where no consent is needed.
-- 2026-11-18: M14 exit. Note for M17: the README Bridge screenshot is scrolled because the test clicks Target Next, which now sits lower on the taller page; fix the test's scroll position when re-exporting.
-- 2026-11-18: M14 planets built: PlanetNoise/PlanetClass/PlanetTextureBaker/PlanetSphere/PlanetCache in ParsecArt (10 classes, rings, CPU projector), PlanetMetalView + shader string (GPU/CPU mean abs diff ≤ 0.011/255), PlanetHero stage with StarGlow, cached map sprites, mini chart vortices still. ART-068…080 traced.
-- 2026-11-18: 1.1 work started (docs/PRD-1.1.md, M14–M17). Setup: spec-trace threshold 13 → 17 with PM_TRACE_MILESTONE preview; final-check/release retargeted to v1.1.0 and 18 milestones; marketing version 1.1.0.
-- 2026-11-18: A11Y-027/042 screenshot review and fixes (sidebar, wizard header/footer, Market columns, Shipyard strip, Galaxy HUD layout, crew header/skills, Settings/Options buttons, feed overlay); the RTL pseudo run passes -AppleTextDirection YES and now mirrors; the galaxy map stays left to right. QA and README screenshots re-exported. Notes in A11Y.md §12a.
-- 2026-11-17: M11 exit. Notes: ImageRenderer.cgImage is not byte-deterministic — art tests/pmart render into a fixed RGBA sRGB CGContext; pmart icon works from the command line (no PM_ICON_OUT fallback needed). Open QA rows needing the owner at M13: AUD-052 (2-min listening + device switch), ART screenshot rows. Audio CombatTracker duplicates CombatEffectPlanner timing (unify in M12).
-- 2026-11-17: M10 exit: INT/LOG/STAT/ACH/LLM (197 IDs). ADR-0003 journal saved beside state. ART/AUD specs for M11 written ahead. Insights coverage 99%. UI suite now launches with -PMFlavor template.
-- 2026-11-17: M9 exit: UI-ENC (106 IDs) built by 5 worktree agents; pirateAmbush scenario seed 292 → target 46, 6 attacks; flows found 2 bugs (no report after loading mid-encounter; unidentified Bridge sliders). Duplicate auto Window-menu items removed with .commandsRemoved().
-- 2026-11-17: M8 exit: MAP.md (104 IDs), route planner (lexicographic Dijkstra, verified vs brute force), app galaxy chart + flow 5. pmsim bench implemented (perform 0.0005 ms, arrival 0.04 ms, route 0.03 ms medians). Map render baseline 0.41 ms/frame (budget 8 ms). Deviation: flow 5 uses seed 13 (seed 11 meets police on the nearest warp).
-- 2026-11-17: M7 exit: app built by six worktree agents (foundation, engine UI queries, four section/area agents) + UI-flow agent. Flows found two real bugs: AppKit opened a leftover launch argument as a document (fixed with NSTreatUnknownArgumentsAsOpen=NO) and container accessibilityIdentifiers overwrote children (fixed with .accessibilityElement(children: .contain)). NEWS-047 retagged M9 (styled newspaper). Interim encounter/game-over surfaces remain until M9.
-- 2026-11-17: M6 exit: persistence rewrite (gameID/generation, backup recovery, validation, versioned high scores, loadForPlay reload rule, import clears Ironman), cheats (all C# Find codes + Palm codes/cheat form, cheatsUsed permanent), options (docked-only, normalized, Palm defaults). M7 specs UI-SHELL (129) + MENU (45) written. Decisions: galaxy code includes difficulty (generator needs it); interim encounter/game-over surfaces in M7 replaced in M9.
-- 2026-11-17: M6 started: ParsecPersistence SaveEnvelope/SaveCodec (sorted-key JSON, byte-identical round trips)/SaveMigrator (raw JSON, v1)/SlotStore (atomic, 3 rotating backups, autosave, import/export, Corrupt/ quarantine)/HighScoreStore; engine HighScoreTable (top 10, SCORE-031…036).
-- 2026-11-17: M5 exit: cross-area finish (Palm passengers outside the crew array, Palm Gemulon `> 7` rule, duplicate economy flags removed). Fuzz cash invariant now checks negative-cash transitions (allowed only for ECO-068 C# orbit cap and RUL-043 Palm dump precedence bug) — stricter than before (Windows now checked).
-- 2026-11-17: M5: five area branches merged (Palm content pack + galaxy; economy; travel/news/score; encounters/combat/police; quests). Deduplicated flags (one per behaviour: moon-girl → quest, record decay → travel, Wild laser/quest-ship damage → quest); Palm arrest/pod run Arrival() once (meltdown twice); 971 tests; fuzz clean on all rulesets; 1530 spec IDs (≥400 ✓). MOD-n cited as RUL-1nn in tests.
-- 2026-11-17: M5 started: 411 {M5} IDs (137 RUL). Added per-area rule groups (GalaxyRules, EconomyRules, TravelRules, EncounterRules, QuestRules) under RuleFlags so parallel agents never edit the same struct.
-- 2026-11-17: M4 exit: 15 QST chain specs + index (304 IDs) and SCORE (41); four worktree agents traced all {M4} IDs with multi-step chain scenarios; engine additions: passengerConcerned/Impatient, tribblesDied/AteFood/InspectorWarning notices, retire docked-only. Decision: arrest/pod quest losses are derived by the app from state (no separate events). POL-085 retagged M5.
-- 2026-11-17: M4 started: Command.specialEvent ports ShowSpecialButton + HandleSpecialEvent for all 46 events, bit-exact vs C# quest harness (46 events × 4 ship setups × 2 seeds); retire; C# score formula with Int32 wrap; gameEnded(type, score:) on every ending. SCORE.md written (top 10 per ruleset per PRD §6.4).
-- 2026-11-17: M3 exit: five worktree agents traced all {M3} IDs (ENC, CMB, POL, TRV/NEWS, ALR/BNK/CRW); engine fixes found by tracing: Int32 arrest-fine wrap, Windows hidden-bay raid abort (+Modern clamp flag), quest-ship damage persists, stop while auto-repeating, Marie Celeste narcotics comparison, tribble sprite draws, initial oppFleeing, playerCloaked only for cloak-caused ignores, singularity consent/loss, selectWormhole/selectNextTarget, previews. Single arrested/escapePodUsed events (app derives report sections from state). Retags: ENC-188→M9, BNK-026/048 & CRW-048→M5.
-- 2026-11-17: M3: encounter actions + Arrested bit-exact vs C# action harness; newspaper bit-exact (225 arrivals); real pmsim fuzz (2000 games × 3 rulesets, invariants, replay every 50th game, 0 violations); ENC/CMB/POL/TRV/NEWS specs written; action availability table, autoRepeat/resolve, encounter preview. 397 {M3} IDs were untraced; tracing delegated to five worktree agents.
-- 2026-11-17: M3 progress: opponent generation (216 cases), combat rounds (162 fights/1834 rounds), journeys (225 warps/1415 encounters/arrival pipeline) all bit-exact vs C# harness. Harness commands: rng galaxy market opponents combat travel.
-- 2026-11-17: M2 economy/services implemented (Market.swift, Services.swift) with 30 ID-named tests; RNG vectors (all generators) + galaxy invariants 1000 seeds pass; harness has 21 galaxy snapshots; pmsim dump-galaxy.
-- 2026-11-16: M0 setup done (ladder step 2 succeeded), gates green, repo published.
-- 2026-11-16: Docs created: PRD v1.1, UX vision, research 01–06 (with QA errata), QA logs 07–08, CLAUDE.md, GOAL.md. Owner approved D6 (dotnet differential harness).

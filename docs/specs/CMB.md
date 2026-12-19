@@ -1,7 +1,7 @@
 # CMB: Combat
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `[M]` Modern, `[W]` Windows 2.01, `[P]` Palm 1.2.2.
-> C# paths are relative to `/Users/megatih/Downloads/SpaceTraderSource201`. Palm paths are relative to `docs/reference/palm-src/`.
+> C# paths are relative to `$PM_CSHARP_SOURCE`. Palm paths are relative to `docs/reference/palm-src/`.
 > **Modern = Windows 2.01 plus the closed MOD list (PRD §4.3).** A Windows quirk that no MOD entry fixes is tagged `[M][W]`.
 > Every formula was re-read in the source on 2026-11-17. `[verify]` marks a statement that could not be confirmed fully.
 > **Scope.** CMB owns the combat round, attack and flee *mechanics*, damage, disabling, escapes, the opponent's state changes caused by a round, continuous attack, kills, bounty, scooping and plunder. Police record and reputation *values* changed by attacking, fleeing, killing or plundering are listed in POL §3 and only referenced here. Initial reactions, opponent generation and the encounter-type button map are ENC.

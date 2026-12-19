@@ -64,7 +64,11 @@ enum GalaxyMapRenderer {
             ctx.fill(Path(CGRect(origin: .zero, size: size)),
                      with: .linearGradient(Gradient(colors: [MapStyle.spaceTop, MapStyle.spaceBottom]),
                                            startPoint: .zero, endPoint: CGPoint(x: 0, y: size.height)))
-            if let art = options.art { MapArtRenderer.drawSpace(&ctx, size: size, projection: pm.projection, art: art) }
+            if let art = options.art, !art.reduceTransparency, let sky = FlightPlate.sky.image() {
+                var back = ctx
+                back.opacity = 0.66
+                back.draw(Image(sky, scale: 1, label: Text(verbatim: "")), in: CGRect(origin: .zero, size: size))
+            }
         case .heatmap:
             if let heat = options.heatmap { drawHeatmap(&ctx, s, pm, heat) }
         case .searchDimming:
@@ -177,6 +181,9 @@ enum GalaxyMapRenderer {
 
     /// MAP-037 / ART-030: the three-arm vortex; at `phase` 0 it is the static M8 geometry, and it turns once per 6 s.
     static func drawVortex(_ ctx: inout GraphicsContext, center c: CGPoint, radius r: Double, phase: Double = 0) {
+        let halo = CGRect(x: c.x - 2 * r, y: c.y - 2 * r, width: 4 * r, height: 4 * r)
+        ctx.fill(Path(ellipseIn: halo), with: .radialGradient(Gradient(colors: [.white, MapStyle.wormholeB.opacity(0.32), .clear]),
+                                                             center: c, startRadius: 0, endRadius: 2 * r))
         for p in WormholeVortex.arms(center: c, radius: r, phase: phase) {
             ctx.stroke(p, with: .linearGradient(Gradient(colors: [MapStyle.wormholeA, MapStyle.wormholeB]),
                                                  startPoint: CGPoint(x: c.x - r, y: c.y), endPoint: CGPoint(x: c.x + r, y: c.y)),
@@ -192,6 +199,7 @@ enum GalaxyMapRenderer {
             var p = Path()
             p.move(to: seg.start)
             if let c = seg.control { p.addQuadCurve(to: seg.end, control: c) } else { p.addLine(to: seg.end) }
+            ctx.stroke(p, with: .color(MapStyle.route.opacity(seg.isNext ? 0.19 : 0.07)), lineWidth: 6 * strokeScale)
             ctx.stroke(p, with: .color(MapStyle.route.opacity(seg.isNext ? 1 : 0.75)),
                        style: StrokeStyle(lineWidth: (seg.isNext ? 4 : 2.5) * strokeScale, lineCap: .round))
         }

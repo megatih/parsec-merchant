@@ -1,23 +1,6 @@
 # Parsec Merchant 1.1 PRD: realistic art and pointer/touch-first UX
 
-> **What this file is.** A prompt PRD for an autonomous Claude Code run started with `/goal` (run instructions in §0). It extends `docs/PRD.md`, which stays normative for everything this file does not change. Where the two disagree about M14–M17 work, this file wins, and the first step of M14 folds the differences back into `docs/PRD.md` so there is one source of truth again.
->
-> **Who reads it.** An agent with no memory of the session that wrote it. Everything needed is here or in the files it names.
-
-## 0. Running it (owner)
-
-1. Pre-flight, as in `GOAL.md` §A: `gh auth setup-git`, UI-automation permission already granted, Mac kept awake (`caffeinate -dimsu`), hands off the mouse during `--ui` gate runs (end of M14, M15, M16, M17).
-2. Review this file, then start `claude` in the repo root and turn on auto mode (`/goal` does not change permissions).
-3. Paste this as one message:
-
-```
-/goal Every milestone M14–M17 in docs/PRD-1.1.md is implemented per its acceptance criteria. Each turn: read PROGRESS.md and continue from "Next step", following the resume and working rules in docs/PRD-1.1.md. Done means: PROGRESS.md reads "M17 done", git tags m14-done, m15-done, m16-done, m17-done and v1.1.0 exist, and one final turn shows the complete unedited output of scripts/final-check.sh ending in "FINAL CHECK 8/8 PASS" and "EXIT=0", plus git status showing a clean tree. No test, gate or threshold was weakened except the rewrites docs/PRD-1.1.md names. If an owner-only blocker stops all remaining work, PROGRESS.md records it and the final message starts with BLOCKED: and the exact thing needed.
-```
-
-4. `/goal` shows status, `/goal clear` stops, `claude --continue` resumes. Optional bound: append ` Or stop after 600 turns.`
-5. **Approval given by starting the goal:** the agent may push to `main`, push tags, and publish GitHub release `v1.1.0` on `megatih/parsec-merchant`. Remove that from §6 M17 before starting if you want to publish by hand.
-
-<context>
+> Historical release specification. For 3.0, see [current implementation](design/FlightArt.md), [release checks](QA-REPORT.md) and [contributor guidance](../CONTRIBUTING.md). The rules, save format and protected planet rendering remain in force.
 
 ## 1. Why this work exists
 
@@ -144,7 +127,7 @@ These were chosen after research and a design review. Build on them; do not reop
 
 **Setup (first commits).**
 - Commit this file. Apply D10 to `scripts/spec-trace.sh` and add a `PM_TRACE_MILESTONE=<n>` override for previewing untraced IDs.
-- `docs/PRD.md`: add §9 rows for M14–M17 that point here, update §7 item 5, §8.1 (`--ui` at the end of M14–M17 as well), §10 and §13 for 18 milestones and v1.1.0. `CLAUDE.md`: same `--ui` list. `scripts/final-check.sh`: `TAG`/`ASSET` to 1.1.0, milestone regex and count to M0–M17 (18). `scripts/release.sh`: version 1.1.0. Bump the app's marketing version to 1.1.0.
+- `docs/PRD.md`: add §9 rows for M14–M17 that point here, update §7 item 5, §8.1 (`--ui` at the end of M14–M17 as well), §10 and §13 for 18 milestones and v1.1.0. `CONTRIBUTING.md`: same `--ui` list. `scripts/final-check.sh`: `TAG`/`ASSET` to 1.1.0, milestone regex and count to M0–M17 (18). `scripts/release.sh`: version 1.1.0. Bump the app's marketing version to 1.1.0.
 - PROGRESS.md: add unchecked M14–M17 entries and set the status line per D10.
 
 **Spike before any art work (timeboxed to one working session, throwaway branch).**
@@ -273,28 +256,13 @@ Owner hand checks do not block completion; list them at the end for the owner.
 
 ## 8. Working rules
 
-- **Project rules still apply:** everything in `CLAUDE.md` and `docs/PRD.md` §11. In short: the engine stays pure and untouched by this work; Swift 6 with zero warnings; no third-party dependencies; no bitmaps or original Space Trader images; never `.popover`; SPDX header on every source file; every user string localized; every interactive view identified; small conventional commits made only when green.
+- **Project rules still apply:** everything in `CONTRIBUTING.md` and `docs/PRD.md` §11. In short: the engine stays pure and untouched by this work; Swift 6 with zero warnings; no third-party dependencies; no bitmaps or original Space Trader images; never `.popover`; SPDX header on every source file; every user string localized; every interactive view identified; small conventional commits made only when green.
 - **Tests verify behaviour.** Write general solutions. Do not hard-code values to satisfy a test, and do not delete, skip or loosen a test, gate or threshold to get to green. The only planned exceptions are the spec rewrites this file names (for example the insect-motif assertions and the 5 fps planet clock), and each must replace the old check with one for the new requirement in the same commit. If a test seems wrong, say so in PROGRESS.md and fix the cause.
 - **Evidence over claims.** The goal is judged from what appears in the conversation. At each milestone exit and at the end, run the gates and let their real output show. Report failures as failures.
 - **Scope.** Do what these milestones ask. Do not refactor unrelated code, add features, or change game rules. Reuse what exists before writing new helpers: `ArtCache`, `ArtRandom`/`ArtSeed`, `ArtGeometry`, `ArtPalette`/`ArtInk`, `ArtAccessibility`, `ShipScorch`, `Starfield`/`Nebula`, `ArtSnapshot`, `pmart` `ContactSheet`/`IconExport`, `ArtAdapters`, `WrappingHStack`, `PopUpMenuButton`, `PresentationHost`, `TradeQuantity`, `MapHitTester`, `UISurfaceCatalog` and `ParsecUITestCase`, the `SourceAuditTests` pattern, the `AXID+*` files.
-- **Tools.** Run independent tool calls in parallel. Use subagents for wide searches or for an independent review of finished work (give them the code and the criteria, not your conclusion); do the building yourself. In this shell `grep` is a ugrep wrapper: call `/usr/bin/grep`. Ignore `.claude/worktrees/`.
-- **New macOS 27 APIs:** consult `.claude/skills/` (swiftui-whats-new-27, swiftui-specialist) before use and record an ADR for any you adopt.
 - **Blockers:** `docs/PRD.md` §11.6. Record under Blockers in PROGRESS.md, print `BLOCKED: <exactly what is needed>`, and continue with every task that is not blocked. Decide everything else yourself and note the decision in PROGRESS.md's decisions log.
 - **Do not touch the mouse or keyboard** outside `--ui` runs; UI tests run only in that mode.
 
 </working_rules>
 
 <resume>
-
-## 9. Start or resume here
-
-Context is compacted during a long run, so the repository is the memory. At the start of every session and after any compaction:
-
-1. Read `CLAUDE.md`, then `PROGRESS.md`, then this file's section for the current milestone.
-2. Run `git status` and `git log --oneline -15` to see what is committed and what is in flight.
-3. Run `scripts/verify.sh --quick` and print its summary.
-4. Continue from "Next step" in PROGRESS.md.
-
-After every step, update PROGRESS.md: current milestone and step, what was just done, the exact next action, the last gate result, any blocker, and any decision or assumption made. Commit it with the work. End every turn with `Milestone Mx: <done>/<total> steps — gates <PASS|FAIL>`.
-
-</resume>

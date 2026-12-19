@@ -14,6 +14,7 @@ struct FindSystemSheet: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Find System").pmFont(.title).accessibilityAddTraits(.isHeader)
             TextField("System name", text: $text)
+                .autocorrectionDisabled()
                 .textFieldStyle(.roundedBorder)
                 .onSubmit(select)
                 .onChange(of: text) {

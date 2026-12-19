@@ -12,6 +12,16 @@ enum ScenarioRunner {
     static func run(_ name: String, session: GameSession) -> Int32? {
         switch name {
         case "smoke": return smoke(session: session) ? 0 : 1
+        #if DEBUG
+        case "fleetYard":
+            var state = GameState(config: NewGameConfig(commanderName: "Fleet", ruleset: .modern, seed: 24))
+            state.cheatsUsed = true
+            state.galaxy.systems[state.commander.currentSystem].techLevel = .hiTech
+            state.galaxy.systems[state.commander.currentSystem].shipyard = .kuat
+            state.commander.cash = 500_000
+            session.install(GameEngine(state: state), gameID: SlotStore.newSlotID(), slotID: nil)
+            return nil
+        #endif
         case "pirateAmbush":
             runPirateAmbush(session: session)
             return nil

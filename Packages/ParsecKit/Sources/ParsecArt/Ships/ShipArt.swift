@@ -98,19 +98,74 @@ public struct ShipArt: View {
     public var input: ShipArtInput
     public var scaleMode: ShipScaleMode
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.displayScale) private var pixelScale
 
     public init(_ input: ShipArtInput, scaleMode: ShipScaleMode = .fit) {
         self.input = input
         self.scaleMode = scaleMode
     }
 
+    private var stillPose: ShipArtInput {
+        var pose = input
+        // A depleted shield draws no bubble. Share the exact same still as an unshielded hull
+        // instead of rasterizing identical geometry twice with separate cache keys.
+        if let shield = pose.shield, shield.fraction <= 0 { pose.shield = nil }
+        if input.derelict || input.accessibility.reduceMotion { pose.phase = 0 }
+        return pose
+    }
+
     public var body: some View {
         let model = ShipArtModel.make(input)
-        let input = input, mode = scaleMode, ink = ArtInk(scheme: scheme, contrast: input.accessibility.increaseContrast)
-        Canvas { ctx, size in
+        let input = stillPose, mode = scaleMode, ink = ArtInk(scheme: scheme, contrast: input.accessibility.increaseContrast)
+        let drawing = Canvas { ctx, size in
             ShipRenderer.draw(&ctx, size: size, model: model, input: input, mode: mode, ink: ink)
         }
+        GeometryReader { geo in
+            if input.phase == 0, let still = ShipStills.image(input, mode: mode, scheme: scheme, size: geo.size, scale: pixelScale,
+                                                               drawing: drawing) {
+                Image(decorative: still, scale: pixelScale).resizable()
+            } else {
+                drawing
+            }
+        }
         .accessibilityHidden(true)
+    }
+}
+
+/// Reuse rasterised stills in the software fallback and in repeated exports. Animated frames bypass this cache.
+@MainActor
+private enum ShipStills {
+    private struct Key: Hashable {
+        var input: ShipArtInput
+        var mode: ShipScaleMode
+        var dark: Bool
+        var size: CGSize
+        var scale: CGFloat
+    }
+
+    private static var entries: [Key: CGImage] = [:]
+    private static var order: [Key] = []
+    private static var bytes = 0
+
+    static func image(_ input: ShipArtInput, mode: ShipScaleMode, scheme: ColorScheme, size: CGSize,
+                      scale: CGFloat, drawing: some View) -> CGImage? {
+        guard size.width > 0, size.height > 0, size.width * scale <= 1536, size.height * scale <= 1536 else { return nil }
+        let key = Key(input: input, mode: mode, dark: scheme == .dark, size: size, scale: scale)
+        if let hit = entries[key] { return hit }
+        let renderer = ImageRenderer(content: drawing.frame(width: size.width, height: size.height)
+            .environment(\.colorScheme, scheme).environment(\.displayScale, scale))
+        renderer.scale = scale
+        guard let image = renderer.cgImage else { return nil }
+        let cost = image.height * image.bytesPerRow
+        while bytes + cost > 24 * 1024 * 1024 || order.count >= 128 {
+            guard let oldest = order.first, let evicted = entries.removeValue(forKey: oldest) else { break }
+            order.removeFirst()
+            bytes -= evicted.height * evicted.bytesPerRow
+        }
+        entries[key] = image
+        order.append(key)
+        bytes += cost
+        return image
     }
 }
 

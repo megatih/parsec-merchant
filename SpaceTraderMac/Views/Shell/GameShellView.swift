@@ -7,7 +7,7 @@ import SwiftUI
 /// the bottom edge. The game area shows exactly one of: a page, transit, an encounter or the game-over card.
 struct GameShellView: View {
     @Environment(GameSession.self) private var session
-    @SceneStorage("selectedSection") private var storedSection: String = Section.bridge.rawValue
+    @Environment(\.sectionStorage) private var storedSection
     @Environment(\.accessibilityPreferences) private var prefs
     @AppStorage(AppSettingsKey.textSize) private var textSize = TextSizeSetting.standard.rawValue
     /// UI-KEYS-018: the Esc handlers of the pages, run by the window's one Esc router.
@@ -27,6 +27,7 @@ struct GameShellView: View {
                     .focusSection()
                     .accessibilityHidden(session.feedOverlayOpen)  // A11Y-029: the Recent Events card covers it
             }
+            .animation(prefs.reduceMotion ? nil : .easeInOut(duration: 0.26), value: session.selectedSection)
             .environment(\.pmScale, scale)
             .environment(\.textScale, scale)
             .font(AppFontMetrics.font(.body, scale: scale))
@@ -37,13 +38,15 @@ struct GameShellView: View {
         .frame(minWidth: Self.minimumSize(textSize).width, minHeight: Self.minimumSize(textSize).height)
         .modifier(WindowEscapeRouter(registry: escapes))
         .onAppear {
-            session.selectedSection = Section.restored(rawValue: storedSection, context: session.sectionContext)
+            if let storedSection {
+                session.selectedSection = Section.restored(rawValue: storedSection.wrappedValue, context: session.sectionContext)
+            }
             session.reduceMotion = prefs.reduceMotion
             session.updateTips()
         }
         .onChange(of: prefs.reduceMotion) { _, new in session.reduceMotion = new }
         .onChange(of: session.selectedSection) { _, new in
-            storedSection = new.rawValue
+            storedSection?.wrappedValue = new.rawValue
             session.updateTips()  // A11Y-044
         }
     }

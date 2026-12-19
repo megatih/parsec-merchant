@@ -37,7 +37,7 @@ nonisolated enum AboutContent {
         It comes with ABSOLUTELY NO WARRANTY.
         """
     static let artworkNote: LocalizedStringResource = """
-        All artwork, icons and sounds are new and generated in code. None of the original Space Trader pictures are used.
+        Blender models and ImageGen art accompany the procedural planets, effects and sound. No original Space Trader pictures are used.
         """
     static let trademarkNote: LocalizedStringResource = """
         “Space Trader” is used only to credit the original work. Parsec Merchant is not affiliated with HermitWorks \
@@ -74,14 +74,22 @@ struct AboutView: View {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading) {
-                        ArtAccessibilityReader { a11y in
-                            Wordmark(size: 26, increaseContrast: a11y.increaseContrast)
-                                .artAccessibility(.wordmark)
-                        }
+                        Text("Parsec Merchant")
+                            .font(PMFont.compactLogotype)
+                            .foregroundStyle(PMColor.textPrimary)
+                            .accessibilityAddTraits(.isHeader)
                         Text("Version \(AboutContent.appVersion) (\(AboutContent.build)) · Engine \(AboutContent.engineVersion)")
                             .foregroundStyle(.readableSecondary)
                             .monospacedDigit()
                     }
+                }
+                .padding(PMSpace.l)
+                .frame(maxWidth: .infinity, minHeight: 116, alignment: .leading)
+                .environment(\.colorScheme, .dark)
+                .background {
+                    Plate(.harbor)
+                    LinearGradient(colors: [PMColor.space.opacity(0.94), PMColor.space.opacity(0.66), .clear],
+                                   startPoint: .leading, endPoint: .trailing)
                 }
                 Text(AboutContent.basedOn).scaledFont(.headline)
                 VStack(alignment: .leading, spacing: 8) {

@@ -56,11 +56,21 @@ struct AchievementBadgeView: View {
     var body: some View {
         let art = AchievementArt.badge(id)
         AchievementBadgeArt(shape: art.emblem, tier: art.tier, locked: !unlocked)
+            .padding(3)
+            .background {
+                Circle()
+                    .fill(.radialGradient(colors: [PMColor.panelRaised, .black], center: .center, startRadius: 0, endRadius: 48))
+                    .overlay {
+                        Circle().strokeBorder(AngularGradient(colors: [PMColor.strongLine, PMColor.panelInset, .white, PMColor.hairline,
+                                                                        PMColor.textPrimary, PMColor.strongLine], center: .center), lineWidth: 2)
+                    }
+            }
+            .shadow(color: .black.opacity(0.45), radius: 3, y: 2)
             .accessibilityHidden(true)
     }
 }
 
-/// ART-038, ART-052: the Welcome starfield behind the wordmark (one `TimelineView`, paused when inactive, still under
+/// ART-038, ART-052: the Welcome berth behind the wordmark (one `TimelineView`, paused when inactive, still under
 /// Reduce Motion).
 struct WelcomeBackdrop: View {
     @Environment(\.appearsActive) private var appearsActive
@@ -68,8 +78,11 @@ struct WelcomeBackdrop: View {
     var body: some View {
         ArtAccessibilityReader { a11y in
             TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !appearsActive || a11y.reduceMotion)) { timeline in
-                WelcomeScene(phase: timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: WelcomeScene.cycle * 30),
-                             accessibility: a11y, showsWordmark: false)
+                let phase = a11y.reduceMotion ? 0 : timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 60)
+                ZStack {
+                    Plate(.harbor)
+                    DockAtmosphere(time: phase)
+                }
             }
         }
         .accessibilityHidden(true)

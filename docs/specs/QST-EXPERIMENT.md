@@ -1,7 +1,7 @@
 # QST-EXPERIMENT: The dangerous experiment
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `{M4}` is C# 2.01 behaviour, kept in Modern, plus anything shared with Palm. `{M5}` is a Palm-only variant or a Modern-only fix that needs a ruleset flag.
-> Sources: C# 2.01 at `/Users/megatih/Downloads/SpaceTraderSource201`, Palm 1.2.2 at `docs/reference/palm-src/Src`, re-read on 2026-11-17. Shared rules are QST-INDEX §3. Placement: the `Experiment` start event goes to the closest free system at least 70 parsecs from Daled (GAL-036; Palm GAL-046) and `ExperimentStopped` sits at Daled (17) (GAL §10.1).
+> Sources: C# 2.01 at `$PM_CSHARP_SOURCE`, Palm 1.2.2 at `docs/reference/palm-src/Src`, re-read on 2026-11-17. Shared rules are QST-INDEX §3. Placement: the `Experiment` start event goes to the closest free system at least 70 parsecs from Daled (GAL-036; Palm GAL-046) and `ExperimentStopped` sits at Daled (17) (GAL §10.1).
 > Status constants: `QuestStatus.Experiment` = notStarted 0, started 1 (counts 1…11), date 11, performed 12, cancelled 13. Related state: `quests.fabricRipProbability`, `quests.canSuperWarp`.
 
 ## 1. Start

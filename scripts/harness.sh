@@ -7,7 +7,11 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-CS="/Users/megatih/Downloads/SpaceTraderSource201"
+CS="${PM_CSHARP_SOURCE:-$HOME/Downloads/SpaceTraderSource201}"
+if [ ! -f "$CS/Game.cs" ]; then
+  echo "Set PM_CSHARP_SOURCE to the Space Trader for Windows 2.01 source directory." >&2
+  exit 1
+fi
 H="build/harness"
 DOTNET="$H/dotnet/dotnet"
 OUT="Packages/ParsecKit/Tests/ParsecEngineTests/Fixtures/harness"

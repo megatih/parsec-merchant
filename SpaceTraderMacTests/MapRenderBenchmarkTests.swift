@@ -29,26 +29,26 @@ final class MapRenderBenchmarkTests: XCTestCase {
     }
 
     /// One frame: the renderer through `ImageRenderer`.
-    static func render(_ snapshot: MapSnapshot, zoom: Double) -> CGImage? {
+    static func render(_ snapshot: MapSnapshot, zoom: Double, art: MapArt? = nil) -> CGImage? {
         let s = snapshot.current
         let viewport = MapViewport(zoom: zoom, center: CGPoint(x: s.x, y: s.y)).clamped(MapBounds(snapshot))
         let projected = ProjectedMap.make(snapshot: snapshot, viewport: viewport, viewSize: size)
         let view = Canvas { ctx, _ in
             GalaxyMapRenderer.draw(in: &ctx, snapshot: snapshot, projected: projected, layers: MapLayer.m8,
-                                   options: MapRenderOptions(dimmed: [1, 2, 3]))
+                                   options: MapRenderOptions(dimmed: [1, 2, 3], art: art))
         }
         .frame(width: size.width, height: size.height)
         return ImageRenderer(content: view).cgImage
     }
 
     /// Median and p90 (seconds) of 50 frames after 5 warm-up frames.
-    static func timings(zoom: Double) throws -> (median: Double, p90: Double) {
+    static func timings(zoom: Double, art: MapArt? = nil) throws -> (median: Double, p90: Double) {
         let snapshot = try fixture()
-        for _ in 0..<5 { _ = render(snapshot, zoom: zoom) }
+        for _ in 0..<5 { _ = render(snapshot, zoom: zoom, art: art) }
         let clock = ContinuousClock()
         var samples: [Double] = []
         for _ in 0..<50 {
-            let d = clock.measure { _ = render(snapshot, zoom: zoom) }
+            let d = clock.measure { _ = render(snapshot, zoom: zoom, art: art) }
             samples.append(Double(d.components.seconds) + Double(d.components.attoseconds) / 1e18)
         }
         samples.sort()
@@ -71,6 +71,10 @@ final class MapRenderBenchmarkTests: XCTestCase {
             let t = try Self.timings(zoom: zoom)
             print(String(format: "MAP-090 zoom %.0f median %.3f ms p90 %.3f ms", zoom, t.median * 1000, t.p90 * 1000))
             XCTAssertLessThan(t.median, Self.budget, "median frame at zoom \(zoom) is under 8 ms")
+            let art = MapArt(galaxySeed: 11, reduceTransparency: false, vorticesInOverlay: false)
+            let live = try Self.timings(zoom: zoom, art: art)
+            print(String(format: "MAP-090 zoom %.0f with artwork median %.3f ms p90 %.3f ms", zoom, live.median * 1000, live.p90 * 1000))
+            XCTAssertLessThan(live.median, Self.budget, "chart including production art at zoom \(zoom) is under 8 ms")
         }
         let snapshot = try Self.fixture()
         measure(metrics: [XCTClockMetric()]) {

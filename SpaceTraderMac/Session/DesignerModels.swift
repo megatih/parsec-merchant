@@ -76,13 +76,10 @@ nonisolated enum UnitsLevel: Equatable, Sendable {
 nonisolated struct DesignerDraft: Equatable, Sendable {
     let yard: ShipyardID
     private(set) var design: ShipDesign
-    /// The silhouette for the preview (art arrives in M11); not part of the design.
-    var silhouette: ShipType
 
-    init(yard: ShipyardID, design: ShipDesign, silhouette: ShipType = .gnat) {
+    init(yard: ShipyardID, design: ShipDesign) {
         self.yard = yard
         self.design = Self.fit(design, yard: yard)
-        self.silhouette = ShipType.buyable.contains(silhouette) ? silhouette : .gnat
     }
 
     var sizes: [SystemSize] { Designer.sizes(for: yard) }

@@ -122,7 +122,7 @@ extension ParsecUITestCase {
         click(AXID.Welcome.quickStart)
         expect("the Quick Start game runs") { quickStartRuns }
         type("s")  // a saved slot gives the Open sheet a row
-                for s in UISurfaceCatalog.sections {
+        for s in UISurfaceCatalog.sections {
             goToSection(s.key, root: s.root)
             at("section-\(s.name)", element(s.root))
         }
@@ -215,7 +215,13 @@ extension ParsecUITestCase {
         expect("the retire sheet closes") { !element(AXID.Dialog.retireSheet).exists }
 
         type("n")
-        if element(AXID.Dialog.appConfirmationConfirm).waitForExistence(timeout: 2) { click(AXID.Dialog.appConfirmationConfirm) }
+        expect("New Game opens or asks to discard the previous game") {
+            self.element(AXID.NewGame.sheet).exists || self.element(AXID.Dialog.appConfirmationConfirm).exists
+        }
+        if !element(AXID.NewGame.sheet).exists { click(AXID.Dialog.appConfirmationConfirm) }
+        // Put the caret in the prefilled name. Leaving the whole name selected makes AppKit scan
+        // Services for that selection during every window hierarchy snapshot.
+        click(AXID.NewGame.name)
         for page in 1...6 {
             at("wizard-page-\(page)", waitFor(AXID.NewGame.sheet))
             // The skills page lets Next through only once every point is spent.

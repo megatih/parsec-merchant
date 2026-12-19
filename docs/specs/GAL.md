@@ -8,7 +8,7 @@
 >   - `r(a,b)` is `rng.next(in: a..<b)` (C# `GetRandom(a,b)`, upper bound exclusive).
 >   - All arithmetic is integer, and `/` truncates.
 > - Sources:
->   - C#: `/Users/megatih/Downloads/SpaceTraderSource201` (`File.cs:line`).
+>   - C#: `$PM_CSHARP_SOURCE` (`File.cs:line`).
 >   - Palm: `docs/reference/palm-src/Src` (`Src/File.c:Function` or `:line`).
 > - `[verify]` marks a value that can't be confirmed from the source. Each one must be closed, or logged as an accepted assumption in RUL.md, by the end of M5.
 

@@ -10,9 +10,11 @@ struct GamePage<Actions: View, Content: View>: View {
     @ViewBuilder var content: () -> Content
 
     var body: some View {
-        PMPage(title: section.title, identifier: "page.\(section.rawValue)", onBack: { session.selectedSection = .bridge }, actions: actions,
-               content: content)
+        PMPage(title: section.title, identifier: "page.\(section.rawValue)", onBack: { session.selectedSection = .bridge },
+               location: section, system: session.state.map { SystemCardModel.make(state: $0, system: $0.commander.currentSystem) },
+               actions: actions, content: content)
             .accessibilityIdentifier(AXID.SectionRoot.root(section))
+
     }
 }
 

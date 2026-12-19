@@ -46,7 +46,10 @@ final class IdentifierWalkUITests: ParsecUITestCase {
         expect("the Open sheet closes") { !element(AXID.Files.list).exists }
 
         type("n")
-        if element(AXID.Dialog.appConfirmationConfirm).waitForExistence(timeout: 2) {
+        expect("New Game opens or asks to discard the previous game") {
+            self.element(AXID.NewGame.sheet).exists || self.element(AXID.Dialog.appConfirmationConfirm).exists
+        }
+        if !element(AXID.NewGame.sheet).exists {
             click(AXID.Dialog.appConfirmationConfirm)
         }
         waitFor(AXID.NewGame.sheet)

@@ -2,6 +2,22 @@
 
 All notable changes to Parsec Merchant are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] - 2026-12-19
+
+### Added
+- A port view with local landing bays, cargo inspection, ship services and shortcuts back to trade.
+- A real-time Metal fleet with 17 hull designs. Rotate and zoom the ship, open a larger inspection view and see fitted equipment and liveries.
+- Cockpit and exterior cameras for voyages and encounters. Choose a view with ⌥⌘V or let Auto follow the action.
+- Crew portraits, illustrated locations, cargo and equipment, and new ending scenes. Original procedural planets are preserved.
+- A drag-to-Applications DMG alongside the ZIP, with SHA-256 checksums for both. Both contain the same ad-hoc signed app for Apple silicon and macOS 27 or later.
+
+### Changed
+- The Bridge keeps prices, ship services, nearby systems and target details together. Open the port with ⌥⌘P.
+- Updated Help, keyboard guidance, screenshots, contributor instructions and artwork provenance.
+- Improved text contrast and camera accessibility. Debug games use a separate sandbox from installed releases.
+- The fallback ship renderer now shows the same hull for a depleted shield and no shield.
+- Retained all three rulesets, scores, save format and journals. Added upgrade checks for existing career slots.
+
 ## [2.0.0] - 2026-11-20
 A new interface built around one screen. The rules, formulas, data, saves and scores are unchanged; the game shows only what it showed before.
 

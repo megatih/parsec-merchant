@@ -8,6 +8,8 @@ You are a commander with a small ship, 1,000 credits and a whole galaxy to trade
 - The **status bar** below it always shows where you are, the day, your cash and debt, your cargo bays, fuel, hull and shields, and the latest event.
 - The **Bridge** is home. Buying, selling, refuelling, repairs, choosing a target and warping all happen there, so a whole trade run needs no other page. **Esc** returns to the Bridge from any page.
 
+Choose **Port** (⌥⌘P) on the Bridge to inspect your ship and its cargo or visit local services. **Trade & navigate** returns you to the market and charts.
+
 ## Your first trip
 
 - Choose **File › Quick Start** for a Modern game at Normal difficulty, or **File › New Game…** to pick your own name, difficulty, ruleset and skills.
@@ -16,7 +18,7 @@ You are a commander with a small ship, 1,000 credits and a whole galaxy to trade
 - Click **Warp** in the Target System panel.
 - When you arrive, click **Sell All Cargo**. Repeat, and keep an eye on your fuel.
 
-Everything can be done with the mouse, a trackpad or the keyboard. Every action also has a menu item and a shortcut (see Keyboard Shortcuts): for example B buys, S sells, ⌘] picks the next target and ⌘J warps.
+Everything can be done with the mouse, a trackpad or the keyboard. Press B to buy, S to sell, ⌘] to pick the next target and ⌘J to warp. See Keyboard Shortcuts for more controls.
 
 ## Saving
 

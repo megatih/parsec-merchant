@@ -22,6 +22,8 @@ struct ShipPaneView: View {
     /// ART-046: the ship's offset in pane widths (escape, arrive) and whether it is still drawn (explosion).
     var offset: Double = 0
     var visible = true
+    var cockpit = false
+    var comparisonWidth: Float = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -36,7 +38,13 @@ struct ShipPaneView: View {
             }
             ArtAccessibilityReader { a11y in
                 GeometryReader { geo in
-                    ShipArt(Self.input(model.art, phase: phase, accessibility: a11y), scaleMode: .relative)
+                    let hull = Self.input(model.art, phase: phase, accessibility: a11y)
+                    let drift = a11y.reduceMotion ? 0 : 0.07 * sin(phase * 1.7)
+                    FlightHull(input: hull, yaw: (model.facing == .right ? -0.95 : 0.41) + drift,
+                               pitch: (model.facing == .right ? 0.31 : 0.19) + drift,
+                               zoom: cockpit ? 1.08 : 1, comparisonWidth: cockpit ? 0 : comparisonWidth)
+                        .opacity(cockpit && model.facing == .right ? 0 : 1)
+                        .offset(x: cockpit && model.facing == .left ? -geo.size.width * 0.46 : 0)
                         .opacity(visible ? 1 : 0)
                         .offset(x: offset * geo.size.width)
                 }
@@ -55,8 +63,10 @@ struct ShipPaneView: View {
         }
         .padding(PMSpace.m)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(PMColor.panel, in: RoundedRectangle(cornerRadius: PMRadius.panel))
-        .overlay { RoundedRectangle(cornerRadius: PMRadius.panel).strokeBorder(PMColor.hairline) }
+        .background {
+            LinearGradient(colors: [PMColor.space.opacity(0.92), .clear, .clear, PMColor.space.opacity(0.98)],
+                           startPoint: .top, endPoint: .bottom)
+        }
         .accessibilityElement(children: .contain)
         .probed(identifiers.pane)
     }

@@ -22,7 +22,10 @@ struct EncounterView: View {
                 let state = engine.state
                 let player = ShipPaneModel.player(state: state, preview: preview, cloaked: session.lastStep?.encounterStarted?.playerCloaked ?? false)
                 VStack(spacing: PMSpace.s * scale) {
-                    EncounterHeader(intro: session.encounterUI.intro, badge: EncounterBadgeModel(badge: preview.badge))
+                    HStack {
+                        EncounterHeader(intro: session.encounterUI.intro, badge: EncounterBadgeModel(badge: preview.badge))
+                        CameraSwitch()
+                    }
                     ZStack {
                         EncounterStage(player: player, opponent: opponent, plan: effectPlan, planStart: effectStart)
                         TribbleOverlay(state: state)
@@ -64,7 +67,7 @@ struct EncounterView: View {
     @ViewBuilder
     private func captainPortrait(_ state: GameState) -> some View {
         if case let .encounter(encounter) = state.phase, let role = EncounterPortrait.role(encounter.type) {
-            CharacterPortrait(role: role)
+            CrewPhoto(role: role)
                 .frame(width: 84 * scale, height: 84 * scale)
                 .clipShape(RoundedRectangle(cornerRadius: PMRadius.control * scale))
                 .overlay { RoundedRectangle(cornerRadius: PMRadius.control * scale).strokeBorder(PMColor.accent) }
@@ -81,7 +84,6 @@ struct EncounterView: View {
         if let resume = session.encounterResumePresentation {
             Button("Continue Decision") { session.present(resume) }
                 .keyboardShortcut(.defaultAction)
-                .buttonStyle(PMButtonStyle(kind: .primary))
                 .buttonStyle(PMButtonStyle(kind: .primary))
                 .accessibilityIdentifier(AXID.Encounter.resumeDecision)
         } else if let menu = EncounterMenuState.make(engine: engine, autoRepeatOn: session.encounterUI.autoRepeatEnabled) {

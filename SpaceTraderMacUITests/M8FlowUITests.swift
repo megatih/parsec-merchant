@@ -132,6 +132,8 @@ final class M8FlowUITests: ParsecUITestCase {
         let field = waitFor("findSystem.field")
         field.click()
         field.typeText(prefix)
+        // Let the field editor finish its asynchronous text checks before Return ends editing.
+        RunLoop.current.run(until: Date().addingTimeInterval(0.8))
         field.typeText("\r")
         expect("the main window's target is a system matching \(prefix) (toolbar: \(targetName))") {
             let t = targetName.lowercased()

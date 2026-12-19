@@ -60,6 +60,9 @@ private struct CrewCardFrame<Details: View, Action: View>: View {
             Group {
                 if let crewID {
                     CrewAvatarView(crewID: crewID, side: 96 * scale)
+                        .overlay(alignment: .bottom) {
+                            Rectangle().fill(PMColor.accent).frame(height: 2 * scale)
+                        }
                 } else {
                     RoundedRectangle(cornerRadius: PMRadius.control * scale).fill(PMColor.panelInset)
                         .overlay { Image(systemName: "bed.double").foregroundStyle(PMColor.textDisabled).accessibilityHidden(true) }

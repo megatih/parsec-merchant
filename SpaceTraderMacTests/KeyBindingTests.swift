@@ -45,6 +45,8 @@ enum KeyFixture {
         ("zoomFit", "⌘0", "mapCanvas"), ("window.escape", "⎋", "mapCanvas"),
         ("search.previous", "↑", "searchField"), ("search.next", "↓", "searchField"), ("search.choose", "↩", "searchField"),
         ("window.escape", "⎋", "searchField"), ("window.escape", "⎋", "searchField"), ("window.escape", "⎋", "searchField"),
+        ("port.visit", "⌥⌘P", "mainWindow(docked)"),
+        ("flight.camera", "⌥⌘V", "transit"), ("flight.camera", "⌥⌘V", "encounter"),
         ("encounter.defaultAction", "↩", "encounter"),
         ("quickStart", "↩", "mainWindow(welcome)"), ("newGame", "↩", "mainWindow(gameOver)"), ("transit.skip", "↩", "transit"),
         ("transit.skip", "⎋", "transit"), ("encounterStop", "⎋", "encounter"), ("window.escape", "⎋", "mainWindow(docked)"),

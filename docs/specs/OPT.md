@@ -2,7 +2,7 @@
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `[M]` Modern, `[W]` Windows 2.01, `[P]` Palm 1.2.2. `[UI]` marks requirements covered by app or UI tests.
 > Milestones: the options model, defaults, `Command.setOptions` and its normalization, and the behaviour map are {M6} (traced now, although the skeleton planned M2: each option's *effect* was already specified and tested in its owning spec at M2–M5, and this spec ties them together); the Options sheet, the defaults template and Settings are {M7} [UI]; the tracked-range display is {M8} [UI].
-> C# sources are relative to `/Users/megatih/Downloads/SpaceTraderSource201` (read with `iconv -f cp1252 -t utf-8`); Palm sources are `docs/reference/palm-src/Src/…`. Every citation was re-read on 2026-11-17.
+> C# sources are relative to `$PM_CSHARP_SOURCE` (read with `iconv -f cp1252 -t utf-8`); Palm sources are `docs/reference/palm-src/Src/…`. Every citation was re-read on 2026-11-17.
 > **Two kinds of settings (UX-VISION §2).** *Per-save game options* are the classic `GameOptions`. They live in `GameState.options`, are saved with the game, change only through `Command.setOptions`, and are edited in **Game › Options…** (⌥⌘O). *App-wide settings* (Text Size, fast travel, sound, flavor…) live in `UserDefaults`, are edited in **Settings** (⌘,), and never reach the engine.
 > Field names are those of `GameOptions` in `Packages/ParsecKit/Sources/ParsecEngine/Model/GameState.swift`; C# property names in parentheses, Palm globals in brackets.
 

@@ -1,7 +1,7 @@
 # POL: Police, record, reputation and arrest
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `[M]` Modern, `[W]` Windows 2.01, `[P]` Palm 1.2.2.
-> C# paths are relative to `/Users/megatih/Downloads/SpaceTraderSource201`. Palm paths are relative to `docs/reference/palm-src/`.
+> C# paths are relative to `$PM_CSHARP_SOURCE`. Palm paths are relative to `docs/reference/palm-src/`.
 > **Modern = Windows 2.01 plus the closed MOD list (PRD §4.3).** A Windows quirk that no MOD entry fixes is tagged `[M][W]`.
 > Every formula was re-read in the source on 2026-11-17. `[verify]` marks a statement that could not be confirmed fully. Quest-specific effects (Wild, reactor, sculpture, Princess, artifact, Jarek, antidote, Scarab) are `{M4}`.
 > **Scope.** POL owns the police record and reputation scales, every record/reputation change, police inspections (submit, bribe, flee), the post-Marie customs yield, surrender (police, pirates, Mantis), arrest and jail, the escape pod and the arrival that follows them. Combat mechanics are CMB; encounter determination is ENC; littering is ECO-056/057; worth is BNK-004…006; insurance is BNK §8.

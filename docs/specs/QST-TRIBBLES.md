@@ -1,7 +1,7 @@
 # QST-TRIBBLES: Tribbles
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `{M4}` is C# 2.01 behaviour, kept in Modern, plus anything shared with Palm. `{M5}` is a Palm-only variant or a Modern-only fix that needs a ruleset flag.
-> Sources: C# 2.01 at `/Users/megatih/Downloads/SpaceTraderSource201`, Palm 1.2.2 at `docs/reference/palm-src/Src`, re-read on 2026-11-17. Shared rules are QST-INDEX §3. Placement: `Tribble` is placed randomly once and `TribbleBuyer` three times (GAL-037).
+> Sources: C# 2.01 at `$PM_CSHARP_SOURCE`, Palm 1.2.2 at `docs/reference/palm-src/Src`, re-read on 2026-11-17. Shared rules are QST-INDEX §3. Placement: `Tribble` is placed randomly once and `TribbleBuyer` three times (GAL-037).
 > State: `commander.ship.tribbles` (`Ship.tribbles`, 0…`MaxTribbles` = 100000, Consts.cs:102) and `GameState.tribbleMessage`. `T` = tribbles, `food`/`narc`/`furs` = the ship's cargo of those items, `rand(n)` = one game-RNG draw in `0..n−1` (`rand(0)` returns 0 and still consumes a draw, RNG-012). There is no quest status: the "quest" is open while `T > 0`.
 
 ## 1. Buying a tribble

@@ -12,7 +12,7 @@ struct ShipPurchaseSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             if let state = session.state, let model = ShipPurchaseModel.make(request: request, state: state, declined: declined) {
-                header(model)
+                header(model, state: state)
                 // UI-DS-023: a plain stack on the inset fill, not a system form.
                 VStack(alignment: .leading, spacing: PMSpace.s) {
                     prices(model)
@@ -38,10 +38,10 @@ struct ShipPurchaseSheet: View {
         .accessibilityIdentifier(AXID.ShipPurchase.sheet)
     }
 
-    private func header(_ model: ShipPurchaseModel) -> some View {
+    private func header(_ model: ShipPurchaseModel, state: GameState) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             // D7: the ship being bought, drawn from the statistics of the offer.
-            ShipPortrait(input: ArtAdapters.specInput(model.newSpec.type, spec: model.newSpec))
+            ShipPortrait(input: ArtAdapters.specInput(model.newSpec.type, spec: model.newSpec, liverySeed: ArtAdapters.playerLiverySeed(state)))
                 .frame(maxWidth: .infinity)
                 .frame(height: ShipPanelSize.purchaseHero)
             switch request {

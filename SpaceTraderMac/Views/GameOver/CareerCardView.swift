@@ -14,8 +14,17 @@ struct CareerCardView: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(verbatim: card.commanderName).scaledFont(.title2, weight: .bold).accessibilityAddTraits(.isHeader)
                 Spacer()
-                Text(verbatim: CareerText.ship(card)).foregroundStyle(.readableSecondary)
+                Text(verbatim: CareerText.ship(card)).foregroundStyle(PMColor.textPrimary)
             }
+            .foregroundStyle(.white)
+            .padding(.horizontal, PMSpace.m)
+            .frame(minHeight: 72)
+            .background {
+                Plate(card.end == .killed ? .sky : (card.end == .retired ? .harbor : .base))
+                LinearGradient(colors: [.black.opacity(0.88), .black.opacity(0.45), .black.opacity(0.93)],
+                               startPoint: .leading, endPoint: .trailing)
+            }
+            .overlay(alignment: .bottom) { Rectangle().fill(PMColor.accent).frame(height: 2) }
             Divider()
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
                 row("Rules", Text("\(Text(Names.ruleset(card.ruleset))) · \(Text(Names.difficulty(card.difficulty)))"))

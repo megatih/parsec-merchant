@@ -1,6 +1,6 @@
 # C# Space Trader for Windows 2.01 — Engine & Mechanics Specification
 
-> Extracted 2026-11-16 from /Users/megatih/Downloads/SpaceTraderSource201 (GPL v2+). File:line citations refer to that tree. This is research input; normative requirements live in docs/specs/ (created in M0). Verify any value against the source before encoding it.
+> Extracted 2026-11-16 from $PM_CSHARP_SOURCE (GPL v2+). File:line citations refer to that tree. This is research input; normative requirements live in docs/specs/ (created in M0). Verify any value against the source before encoding it.
 
 
 ## QA ERRATA (independent fidelity audit, 2026-11-16): these override the text below
@@ -14,7 +14,7 @@ About 115 claims were checked across docs 01 and 04: roughly 100 confirmed, 3 wr
 
 ---
 
-I've read every file you listed in full, plus the forms that hold game logic. All line numbers are for files under `/Users/megatih/Downloads/SpaceTraderSource201/`.
+I've read every file you listed in full, plus the forms that hold game logic. All line numbers are for files under `$PM_CSHARP_SOURCE/`.
 
 Three things matter most for the Swift port:
 - **Random numbers can't be reproduced.** The game uses an unseeded `System.Random` (seeded from the clock).

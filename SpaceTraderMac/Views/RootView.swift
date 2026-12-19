@@ -25,3 +25,24 @@ struct RootView: View {
         .modifier(PresentationHost())
     }
 }
+
+// SceneStorage needs a SwiftUI window. Standalone AppKit hosts (including layout tests)
+// can render the same content without a restoration store.
+extension EnvironmentValues {
+    @Entry var sectionStorage: Binding<String>?
+    @Entry var shipyardStorage: Binding<String>?
+    @Entry var logbookStorage: Binding<String>?
+}
+
+struct WindowRestoration: ViewModifier {
+    @SceneStorage("selectedSection") private var section = Section.bridge.rawValue
+    @SceneStorage("shipyard.selected") private var ship = ""
+    @SceneStorage("logbookTab") private var tab = LogbookTab.log.rawValue
+
+    func body(content: Content) -> some View {
+        content
+            .environment(\.sectionStorage, $section)
+            .environment(\.shipyardStorage, $ship)
+            .environment(\.logbookStorage, $tab)
+    }
+}

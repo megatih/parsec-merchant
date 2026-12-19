@@ -8,12 +8,17 @@ import Testing
 /// Renders app views offscreen in a real hosting view (release 2.0 layout tests and QA pictures).
 @MainActor
 enum ShellRender {
+    // AppKit retains an offscreen window until it closes. Reuse one main-actor host for the
+    // successive layout probes so a matrix of sizes cannot leave hundreds of windows alive.
+    private static let window = NSWindow(contentRect: .zero, styleMask: [.borderless], backing: .buffered, defer: false)
+
     /// The view laid out at `size` in an offscreen window.
     static func host<V: View>(_ view: V, session: GameSession, size: CGSize) -> NSHostingView<AnyView> {
         let root = AnyView(view.environment(session).environment(HelpRouter()).frame(width: size.width, height: size.height))
         let hosting = NSHostingView(rootView: root)
         hosting.frame = CGRect(origin: .zero, size: size)
-        let window = NSWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: [.borderless], backing: .buffered, defer: false)
+        window.contentView = nil
+        window.setContentSize(size)
         window.contentView = hosting
         hosting.layoutSubtreeIfNeeded()
         // Let SwiftUI settle preferences and geometry readers.

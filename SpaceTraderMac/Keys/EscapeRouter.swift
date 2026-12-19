@@ -14,6 +14,7 @@ nonisolated struct EscapeContext: Equatable, Sendable {
     var transitPlaying = false
     var feedOpen = false
     var compareSelection = false
+    var portOpen = false
     /// UI-NAV-003: a secondary page is shown while docked.
     var onSecondaryPage = false
 }
@@ -28,6 +29,7 @@ nonisolated enum EscapeTarget: Equatable, Sendable {
     case skipTransit
     case closeFeed
     case clearCompare
+    case closePort
     /// UI-NAV-003: back to the Bridge, when nothing closer is open.
     case backToBridge
 }
@@ -43,6 +45,7 @@ nonisolated enum EscapeRouter {
         if c.transitPlaying { return .skipTransit }
         if c.feedOpen { return .closeFeed }
         if c.compareSelection { return .clearCompare }
+        if c.portOpen { return .closePort }
         if c.onSecondaryPage { return .backToBridge }
         return nil
     }
@@ -50,7 +53,7 @@ nonisolated enum EscapeRouter {
 
 /// The levels the registry holds.
 enum EscapeLevel: Hashable, CaseIterable {
-    case clearField, closeMapOverlay, closeFeed, clearCompare
+    case clearField, closeMapOverlay, closeFeed, clearCompare, closePort
 }
 
 /// The main window's Esc handlers that live in other views (UI-KEYS-018): the focused field's clear, the map's hover
@@ -83,6 +86,7 @@ final class EscapeRegistry {
         c.transitPlaying = session.transitPlayback != nil
         c.feedOpen = isActive(.closeFeed)
         c.compareSelection = isActive(.clearCompare)
+        c.portOpen = isActive(.closePort)
         c.onSecondaryPage = session.selectedSection != .bridge && session.state?.phase == .docked && !session.isInputLocked
         return c
     }
@@ -97,6 +101,7 @@ final class EscapeRegistry {
         case .skipTransit?: session.skipPlayback()
         case .closeFeed?: entries[.closeFeed]?.action()
         case .clearCompare?: entries[.clearCompare]?.action()
+        case .closePort?: entries[.closePort]?.action()
         case .backToBridge?: session.selectedSection = .bridge
         case .dialogCancel?, .sheet?, nil: return false
         }

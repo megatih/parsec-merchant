@@ -6,16 +6,8 @@
 - **Toolchain:** Xcode **27.2** (27B52), macOS **27.2.1**, Swift **6.4**.
 - **Tools available:** `xcodegen`, `swiftlint`, `gh`, `xcrun swift-format`, `xcprojformatter`, `xcrun mcpbridge`.
 - **Not installed:** `dotnet` and `mono`, so the C# game cannot be run as a reference.
-- **gh:** logged in as `megatih` (keyring), using https.
-- **Xcode agent skills:** Xcode ships skills for coding agents ("SwiftUI Specialist", "What's New in SwiftUI"). Export them with:
-  ```
-  xcrun mcpbridge run-agent skills export --output-dir <dir> [--replace-existing]
-  ```
-  (`xcrun agent ...` is an alias of `mcpbridge run-agent`.) Export them into `.claude/skills/` so Claude Code finds them automatically, and check what you got with `ls`.
-- **Xcode MCP bridge:** `xcrun mcpbridge` is an STDIO MCP server that exposes Xcode's tools (build, tests, previews…) to an agent. It needs a running Xcode. To register it: `claude mcp add xcode -- xcrun mcpbridge` (optional; command-line `xcodebuild` is enough).
-
 ## 2. The template project
-- **Path:** `/Users/megatih/Documents/XcodeProjects/SpaceTraderMac`. Git branch `main`, one commit, "Initial Commit".
+- **Path:** `.`. Git branch `main`, one commit, "Initial Commit".
 - **Project format:** the new **JSON** `SpaceTraderMac.xcodeproj/project.xcproj` (not `project.pbxproj`). It uses **folder-synchronized** entries: `{ "kind": "folder", "path": "SpaceTraderMac", "target-membership": ["SpaceTraderMac"] }`, and the same for `SpaceTraderMacTests` and `SpaceTraderMacUITests`. Any file placed in those folders joins the target automatically.
 - **Targets:** `SpaceTraderMac` (app), `SpaceTraderMacTests` (unit tests, `TEST_HOST` hard-codes `SpaceTraderMac.app/.../SpaceTraderMac`), `SpaceTraderMacUITests`.
 - **Notable settings:**
@@ -30,7 +22,6 @@
   - `STRING_CATALOG_GENERATE_SYMBOLS YES`
   - `ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS YES`
   - `LOCALIZATION_PREFERS_STRING_CATALOGS YES`
-  - `DEVELOPMENT_TEAM FVX2F2KV5M` (free personal team)
   - `PRODUCT_BUNDLE_IDENTIFIER io.github.megatih.SpaceTraderMac`
 - **Template code to remove:** the SwiftData `Item` model and the template `ContentView`/`SpaceTraderMacApp`.
 - **Adding a local Swift package to the JSON project is undocumented.** `xcprojformatter` has the keys `packages`, `local`, `remote`, `package-product-members` and `package-dependencies`. Follow the fallback ladder in PRD §6.3.
@@ -102,21 +93,6 @@
 - **Procedural SFX:** laser = frequency-swept square or saw wave; explosion = filtered noise burst with an envelope; warp = rising sweep plus reverb (`AVAudioUnitReverb`); UI ticks; a "cash" chime from FM bells. Ambient music = slow generative pads.
 - **Haptics:** `NSHapticFeedbackManager.defaultPerformer.perform(.alignment / .levelChange / .generic, performanceTime: .now)`. They only fire on Force Touch trackpads. Never rely on haptics alone to convey information.
 
-## 8. Signing and distribution without a paid Apple Developer Program
-- **The free personal team** (`FVX2F2KV5M`) can sign for local development but **cannot create Developer ID certificates and cannot notarize**. Game Center, iCloud/CloudKit, push and App Groups all require the paid program, so leave them out.
-- **Release build:** archive or build Release, then ad-hoc sign: `codesign --force --deep --options runtime --entitlements <ent> -s - "Parsec Merchant.app"`. Verify with `codesign --verify --deep --strict`. Zip with `ditto -c -k --keepParent`.
-- **Gatekeeper on macOS 15 and later:** the Control-click → Open bypass was removed in Sequoia. Users must:
-  1. Try to open the app once.
-  2. Go to **System Settings › Privacy & Security** and click **Open Anyway**.
-  3. Authenticate.
-  
-  Approval is per app. The README must explain this step by step and offer build-from-source instructions. The `xattr -dr com.apple.quarantine` command is an advanced alternative; mention it only with a caveat. Reference: https://support.apple.com/102445
-- **Homebrew:** Homebrew casks now require notarized apps, so skip Homebrew.
+## 8. Distribution
 
-## 9. Claude Code `/goal` facts (https://code.claude.com/docs/en/goal)
-- **What it is:** `/goal <condition>` (up to **4,000 chars**) keeps Claude working turn after turn. After each turn a small, fast model judges, **from the transcript only**, whether the condition holds. It runs no commands and reads no files. So the condition must be something Claude's own output can *show*, for example "`scripts/verify.sh` prints ALL GATES PASSED".
-- **Clears when:** the condition is met, the evaluator judges it impossible, or an error that only you can fix occurs (auth, credits, context overflow).
-- **Session lifetime:** the goal survives a resume. Running `/clear` removes it.
-- **Bounding:** you can add "or stop after N turns" to bound a run.
-- **Permissions:** `/goal` does not change the permission mode. Run it in **auto mode** so turns proceed unattended.
-- **Background work:** background subagents defer evaluation; there are check-ins every 30 minutes and up to 3 idle check-ins.
+For current signing, packaging and first-launch instructions see the [release guide](../../CONTRIBUTING.md#release-process) and [installation steps](../../README.md#install).

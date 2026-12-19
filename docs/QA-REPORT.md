@@ -1,4 +1,59 @@
-# Parsec Merchant: QA Report
+# Parsec Merchant QA report
+
+## 3.0.0 · build 2 · 19 December 2026
+
+Test environment — Apple silicon, macOS 27.3, Xcode 27.3. See the [release procedure](../CONTRIBUTING.md#release-process) for the commands and [production artwork](design/FlightArt.md) for the asset inventory.
+
+| Check | Evidence |
+| --- | --- |
+| Build | A clean arm64 Debug build and a fresh Release archive used the shared SpaceTraderMac scheme. The distribution target requires macOS 27.0. The Release bundle ID stays unchanged. Debug has a separate sandbox and UI automation uses a disposable profile. |
+| Engine and hosted app | 1,393 package tests and 594 hosted Swift Testing tests passed. Line coverage was 98.8% for ParsecEngine, 98.5% for ParsecPersistence and 99.0% for ParsecInsights. The XCTest map timing case runs in Release. |
+| UI and accessibility | Xcode ran the UI target with on-device generation enabled. 53 tests passed, five skipped, no failures or warnings. The three review capture tests and README capture test also passed with screenshot export enabled. The remaining skip was Full Keyboard Access traversal, since Tab did not reach buttons with the host setting. Keyboard-only gameplay passed. |
+| Gameplay | The run covered Quick Start, buying and selling, warping, save and reload, port services, inspection by drag and zoom, a pirate ambush, camera changes, reports and retirement. A generated log entry survived a save and reload. Contrast, large text, pointer targets, reduced motion and the three pseudo-localization walks passed. |
+| Upgrade | For each ruleset, [ReleaseUpgradeTests](../SpaceTraderMacTests/ReleaseUpgradeTests.swift) used the unchanged fixture and slot writer to create a temporary 2.0.0 slot, load it and resave it as 3.0.0. State, game ID and encoded journal matched, and the save generation advanced. This checks file compatibility. Replacing an installed copy in a second account remains a manual check. |
+| Simulation | 2,000 fuzz games per ruleset produced no violations. The three galaxy fingerprints and command counts matched. All nine simulated moon, death and retirement scenarios passed. The trader bot completed 20 games per ruleset without invariant violations. |
+| Benchmarks | All engine budgets passed. One second of 48 kHz audio with music and 16 voices rendered in 5.76 ms against a 50 ms budget. With artwork at 1320 × 860, median map render times were 0.421 ms at zoom 1 and 0.301 ms at zoom 4, below the 8 ms limit. The 90th percentiles were 0.453 and 0.320 ms. |
+| Source and assets | Strict SwiftLint, localization export, 2,603 specification IDs, frozen logic, 22 protected planet files, icon regeneration and the asset register were checked. The release includes 14 original image files and 50 mesh files. |
+| Visual review | The [gallery](../README.md#screenshots) uses game-window captures from XCTest. Review included the Bridge, port, cargo, Personnel, ship inspection, [Designer](screenshots/readme-shipyard-designer.png), chart, both cameras, reports, newspaper, retirement and Logbook. The shipyard fixture provides a stocked yard and a designer. |
+| Distribution | The ad-hoc signed app passed strict signature checks with the hardened runtime and sandbox enabled. The disk image mounted read-only with a background, icon and Applications link. The ZIP passed integrity checks. Copies extracted from both packages matched, passed resource and metadata checks, and created, reloaded and removed a temporary save. |
+
+### Build notes
+
+The full UI target and the non-UI checks ran in separate invocations after a runner initialization timeout. The software renderer now shares a cached image for a zero-strength shield and an absent shield. The original pixel assertion passed in the full package run and six independent processes.
+
+The Xcode diagnostic gate checks build and test logs. The hosted test process also logged system Shortcuts registry connection messages (Cocoa 4097). The packaging utility uses deprecated `hdiutil` commands on macOS 27.3. These messages are separate from Xcode diagnostics.
+
+### Manual coverage
+
+The [manual checklist](QA-HANDCHECKS.md) tracks a browser download and first open on another Mac, an in-place upgrade with backups, full graphical careers in all three rulesets, the extended ending and recovery matrix, VoiceOver and hardware checks, sustained frame pacing and idle CPU. Simulated careers and short rendering benchmarks cover only part of that work. The release is ad-hoc signed. No Developer ID or notarization claim is made.
+
+## Earlier development results
+
+### Cockpit development build · 18 December 2026
+
+This earlier local build used the 2.0.0 version setting on top of revision 2a4b6d6. It is ad hoc signed for Apple silicon. No app was published. The [source notes](design/FlightArt.md) document the original ImageGen plates, Blender generator, Metal renderer and preserved planet projection. They supersede the earlier code-only provenance statement for this build.
+
+| Check | Result |
+| --- | --- |
+| Default verification suite | All steps passed. 1,393 Swift package tests and 589 hosted Swift Testing tests passed. The map benchmark is skipped under Debug and ran separately in Release. The compiler and linker reported zero warnings through the project gate. |
+| Simulation | The fuzzer exercised 2,000 games per ruleset with no violations. Modern executed 4,531,100 commands, Windows 2.01 executed 4,528,609 and Palm 1.2.2 executed 3,134,221. The three frozen galaxy checks passed. |
+| Trading bot | Six games per ruleset starting with seed 11 had no invariant violations. Five Modern games, five Windows games and three Palm games reached the moon purchase threshold. These are simulated careers. |
+| App resources | All 14 PNG sources and all 17 hulls loaded in the app. The Metal pipeline compiled. The register includes these files and two design studies. The asset scan and all 22 planetary protection checks passed. Icon regeneration matched. |
+| Gameplay checks | The four Bridge UI tests passed, including minimum and resized windows and mouse and keyboard trading. The final Flight and Reduce Motion UI tests passed. They covered the dock, inspection, cargo selection, shipyard rotation, zoom, personnel, banking, chart, retirement, pirate ambush, camera controls and return to port. |
+| Screenshots | Modern seed 24 and the scripted pirate ambush, 1440 × 860 content area at 2×, captured by XCTest. See [port](screenshots/flight-port.png), [cargo](screenshots/flight-cargo.png), [crew](screenshots/flight-crew.png), [shipyard](screenshots/flight-hangar.png) and [combat](screenshots/flight-exterior.png). |
+| Release map benchmark | The first run met the frame budget but exceeded the XCTest variance limit. A repeat with the production art path added passed the unchanged limits. For 50 warm renders at 1320 × 860, with artwork, the median and 90th percentile were 0.429 and 0.449 ms at zoom 1, and 0.300 and 0.314 ms at zoom 4. These figures measure the map render harness. |
+| Delivery | The 79 MiB local Release app passed strict code-signing verification. Its 45 MiB archive passed an integrity test. The 13-frame gameplay gallery and editable Blender scene are local build outputs. |
+
+### Limits of the 18 December build
+
+The trading instruments retain the dense ten-row layout, with a separate panoramic port view. Ships use live 3D. The location backdrops, faces and item photography are still images. The cockpit uses a composited canopy. These views have a different level of detail from the design studies. The artwork is not a fully modeled environment.
+
+The default suite excludes the extended UI walk. Full graphical careers in all three rulesets, exhaustive end-state and recovery checks, long-session frame pacing and docked CPU are still open. Only retirement was reviewed from a live ending capture. The existing package tests also exercise the software versions of all four endings.
+
+## Historical release checks
+
+These records describe their named versions. Browse the QA captures at [1.0.0](https://github.com/megatih/parsec-merchant/tree/v1.0.0/docs/screenshots/qa), [1.1.0](https://github.com/megatih/parsec-merchant/tree/v1.1.0/docs/screenshots/qa) and [2.0.0](https://github.com/megatih/parsec-merchant/tree/v2.0.0/docs/screenshots/qa). Old screenshot paths in this section are relative to those tags.
+
 
 > Completed in M13 (PRD §10). Rows covering `[manual]` requirement IDs are added as each milestone delivers them.
 

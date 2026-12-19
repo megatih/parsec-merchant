@@ -19,7 +19,7 @@ case "${1:-}" in
 esac
 PKG="Packages/ParsecKit"
 LOGS="build/logs"
-mkdir -p "$LOGS"
+mkdir -p "$LOGS" build/results
 FAILED=0
 MILESTONE="$(scripts/lib-milestone.sh)"
 echo "verify.sh mode=$MODE milestone=M${MILESTONE:-?} head=$(git rev-parse --short HEAD 2>/dev/null)"
@@ -41,7 +41,7 @@ package_tests_cov() {
 }
 app_build_test() {
   rm -rf build/results/app.xcresult
-  xcodebuild -project SpaceTraderMac.xcodeproj -scheme SpaceTraderMac -destination 'platform=macOS' \
+  xcodebuild -project SpaceTraderMac.xcodeproj -scheme SpaceTraderMac -destination 'platform=macOS,arch=arm64' \
     -derivedDataPath build/DD -resultBundlePath build/results/app.xcresult \
     build test -skip-testing:SpaceTraderMacUITests SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
     > "$LOGS/xcodebuild-app.log" 2>&1
@@ -56,9 +56,9 @@ app_build_test() {
 }
 ui_tests() {
   rm -rf build/results/ui.xcresult
-  xcodebuild -project SpaceTraderMac.xcodeproj -scheme SpaceTraderMac -destination 'platform=macOS' \
+  xcodebuild -project SpaceTraderMac.xcodeproj -scheme SpaceTraderMac -destination 'platform=macOS,arch=arm64' \
     -derivedDataPath build/DD -resultBundlePath build/results/ui.xcresult \
-    test -only-testing:SpaceTraderMacUITests
+    SWIFT_TREAT_WARNINGS_AS_ERRORS=YES test -only-testing:SpaceTraderMacUITests
 }
 fuzz() {
   swift run --package-path "$PKG" -c release pmsim fuzz --games 2000 --seed 1 --ruleset all
@@ -88,6 +88,7 @@ if [ "$MODE" != "quick" ]; then
 fi
 if [ "$MODE" = "ui" ]; then
   step 8-ui-tests ui_tests
+  step 8b-ui-diagnostics scripts/warnings-gate.sh "$LOGS/8-ui-tests.log"
 fi
 
 if [ $FAILED -eq 0 ]; then

@@ -8,20 +8,43 @@ struct BridgeView: View {
     @Environment(GameSession.self) private var session
     @Environment(\.pmScale) private var scale
 
+    @State private var exploring = false
+    @Environment(\.accessibilityPreferences) private var prefs
+
     var body: some View {
         if let state = session.state, let cargo = session.bridgeCargo {
-            GeometryReader { geo in
-                let layout = BridgeLayout.make(size: geo.size, scale: scale)
-                ZStack(alignment: .topLeading) {
-                    place(BridgeSystemPanel(state: state), layout.system)
-                    place(BridgeCargoPanel(model: cargo, rowHeight: layout.rowHeight), layout.cargo)
-                    place(BridgeChartPanel(), layout.chart)
-                    place(BridgeTargetPanel(model: .make(state: state, isModal: session.isInputLocked)), layout.target)
+            ZStack {
+                if exploring {
+                    PortView(state: state) { exploring = false }
+                        .transition(.opacity)
+                        .escapeHandler(.closePort, active: exploring) { exploring = false }
+                } else {
+                    GeometryReader { geo in
+                        let layout = BridgeLayout.make(size: geo.size, scale: scale)
+                        ZStack(alignment: .topLeading) {
+                            place(BridgeSystemPanel(state: state)
+                                .overlay(alignment: .bottomTrailing) {
+                                    PMButton(title: "Port", systemImage: "viewfinder", kind: .primary, help: "Look out across the port",
+                                             identifier: "port.visit") { exploring = true }
+                                        .keyboardShortcut("p", modifiers: [.option, .command])
+                                        .padding(PMSpace.s * scale)
+                                }, layout.system)
+                            place(BridgeCargoPanel(model: cargo, rowHeight: layout.rowHeight), layout.cargo)
+                            place(BridgeChartPanel(), layout.chart)
+                            place(BridgeTargetPanel(model: .make(state: state, isModal: session.isInputLocked)), layout.target)
+                        }
+                        .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
+                        .background {
+                            LocationScene(section: .bridge, system: SystemCardModel.make(state: state, system: state.commander.currentSystem))
+                            PMColor.space.opacity(0.42)
+                            Plate(.canopy, stretch: true).blendMode(.screen)
+                        }
+                    }
                 }
-                .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
             }
+            .animation(prefs.reduceMotion ? nil : .easeInOut(duration: 0.24), value: exploring)
             .accessibilityElement(children: .contain)
-            .probed(BridgeID.root)
+            .probed(exploring ? "port.root" : BridgeID.root)
         }
     }
 

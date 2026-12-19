@@ -15,6 +15,20 @@ struct ReportSheetView: View {
             } icon: {
                 Image(systemName: ReportSheetText.symbol(sheet.kind))
             }
+            .frame(maxWidth: .infinity, minHeight: 62, alignment: .leading)
+            .padding(.horizontal, PMSpace.m)
+            .background {
+                switch sheet.kind {
+                case .arrival:
+                    LocationScene(section: .bridge, system: session.state.map {
+                        SystemCardModel.make(state: $0, system: $0.commander.currentSystem)
+                    })
+                case .arrest: Plate(.rooms, 2)
+                case .escapePod: Plate(.sky)
+                case .reactorMeltdown: Plate(.stories, 1)
+                }
+                LinearGradient(colors: [PMColor.space, PMColor.space.opacity(0.76), .clear], startPoint: .leading, endPoint: .trailing)
+            }
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     ForEach(Array(sheet.criticalSections.enumerated()), id: \.offset) { _, section in
@@ -34,6 +48,7 @@ struct ReportSheetView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .frame(minHeight: 160, maxHeight: 420)
+            .background(PMColor.panel)
             HStack {
                 Spacer()
                 Button("Continue") { session.dismissPresentation() }

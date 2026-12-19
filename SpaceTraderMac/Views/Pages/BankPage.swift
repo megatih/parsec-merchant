@@ -33,7 +33,10 @@ struct BankPage: View {
 
     private func loan(_ m: BankModel) -> some View {
         PMPanel("Loan", identifier: "bank.loan") {
-            PMInfoRow("Debt", credits: m.preview.debt)
+            PMGauge(label: "Debt", fraction: Double(m.preview.debt) / Double(max(1, BankModel.debtLimit)),
+                    valueText: String(localized: "\(m.preview.debt.formatted()) cr."), tone: m.debtWarning ? .loss : .neutral,
+                    identifier: "bank.debt")
+                .help(Text("Current debt relative to the trading limit"))
             PMInfoRow(label: "Maximum loan") { Text(m.loanReason.text) }
             PMNote(text: "Each warp costs 10% interest: \(m.interestPerWarp.formatted()) cr.", tone: .neutral)
             PMDivider()

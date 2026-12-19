@@ -7,14 +7,15 @@ import SwiftUI
 /// LOG-029 / LOG-030: the Logbook (⌘9): Captain's Log, Statistics and Achievements tabs.
 struct LogbookView: View {
     @Environment(GameSession.self) private var session
-    @SceneStorage("logbookTab") private var storedTab = LogbookTab.log.rawValue
+    @Environment(\.logbookStorage) private var storedTab
 
-    private var tab: LogbookTab { session.logbookTab ?? LogbookTab(rawValue: storedTab) ?? .log }
+    private var tab: LogbookTab { session.logbookTab ?? storedTab.flatMap { LogbookTab(rawValue: $0.wrappedValue) } ?? .log }
 
     var body: some View {
         let ended = session.state.map { GameSession.isGameOver($0.phase) } == true
         // In an ended game the Logbook is reached from the game-over card, so Back returns there (LOG-029).
-        PMPage(title: "Logbook", identifier: "page.logbook", onBack: ended ? nil : { session.selectedSection = .bridge }) {
+        PMPage(title: "Logbook", identifier: "page.logbook", onBack: ended ? nil : { session.selectedSection = .bridge },
+               location: .logbook) {
             if ended {
                 PMButton(title: "Back to Summary", systemImage: "chevron.backward", help: "Return to the game summary",
                          identifier: AXID.Logbook.backToSummary) {
@@ -32,7 +33,7 @@ struct LogbookView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(PMColor.panel, in: RoundedRectangle(cornerRadius: PMRadius.panel))
+            .background { InstrumentBacking(opacity: 1) }
             .clipShape(RoundedRectangle(cornerRadius: PMRadius.panel))
         }
         .accessibilityIdentifier(AXID.Logbook.root)
@@ -41,7 +42,7 @@ struct LogbookView: View {
     private var tabBinding: Binding<LogbookTab> {
         Binding { tab } set: { new in
             session.logbookTab = new
-            storedTab = new.rawValue
+            storedTab?.wrappedValue = new.rawValue
         }
     }
 }

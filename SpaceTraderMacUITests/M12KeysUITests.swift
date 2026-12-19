@@ -36,34 +36,10 @@ final class M12KeysUITests: ParsecUITestCase {
         return e.exists && ((e.value(forKey: "hasKeyboardFocus") as? Bool) ?? false)
     }
 
-    /// Turns Full Keyboard Access on for this test (the global `AppleKeyboardUIMode` default, which AppKit reads at
-    /// launch; a launch argument does not reach it) and restores the previous value afterwards, then relaunches.
-    private func withFullKeyboardAccess(_ arguments: [String]) throws {
-        func defaults(_ args: [String]) -> (Int32, String) {
-            let p = Process()
-            p.executableURL = URL(fileURLWithPath: "/usr/bin/defaults")
-            p.arguments = args
-            let pipe = Pipe()
-            p.standardOutput = pipe
-            p.standardError = Pipe()
-            do { try p.run() } catch { return (-1, "") }
-            p.waitUntilExit()
-            let out = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
-            return (p.terminationStatus, out.trimmingCharacters(in: .whitespacesAndNewlines))
-        }
-        let (status, old) = defaults(["read", "-g", "AppleKeyboardUIMode"])
-        let (written, _) = defaults(["write", "-g", "AppleKeyboardUIMode", "-int", "2"])
-        guard written == 0 else {
-            // The sandboxed runner cannot change the global default: run with the machine's own setting.
-            relaunch(arguments)
-            return
-        }
-        addTeardownBlock {
-            if status == 0 { _ = defaults(["write", "-g", "AppleKeyboardUIMode", "-int", old]) } else {
-                _ = defaults(["delete", "-g", "AppleKeyboardUIMode"])
-            }
-        }
-        relaunch(arguments)
+    /// Request keyboard navigation in this process only. Some AppKit versions use the system
+    /// setting instead. The traversal test checks whether Tab reaches buttons before asserting order.
+    private func withFullKeyboardAccess(_ arguments: [String]) {
+        relaunch(arguments + ["-AppleKeyboardUIMode", "2"])
     }
 
     private func heldValues() -> [String: String] {
@@ -276,6 +252,8 @@ final class M12KeysUITests: ParsecUITestCase {
         let field = waitFor(AXID.Cargo.quantity(item))
         field.click()
         field.typeText("2")
+        // Let the field editor finish its asynchronous text checks before Return ends editing.
+        RunLoop.current.run(until: Date().addingTimeInterval(0.8))
         type(ret, [])
         expect("Held of \(item) is 2 (held: \(text(of: element(AXID.Cargo.held(item)))))") {
             text(of: element(AXID.Cargo.held(item))) == "2"
@@ -312,7 +290,7 @@ final class M12KeysUITests: ParsecUITestCase {
     @MainActor
     func testFullKeyboardAccessTraversalAndFocusOrder() throws {
         // covers: UI-KEYS-025, UI-KEYS-026, UI-KEYS-028
-        try withFullKeyboardAccess(UITestFixtures.launchArguments)
+        withFullKeyboardAccess(UITestFixtures.launchArguments)
         quickStart()
         openPage("bridge")
         waitFor(AXID.Bridge.targetCard)
@@ -369,7 +347,7 @@ final class M12KeysUITests: ParsecUITestCase {
     @MainActor
     func testKeyboardOnlyScenario() throws {
         // covers: UI-KEYS-030, UI-KEYS-027
-        try withFullKeyboardAccess(UITestFixtures.launchArguments + ["-PMTips", "off"])
+        withFullKeyboardAccess(UITestFixtures.launchArguments + ["-PMTips", "off"])
         waitFor(AXID.Welcome.quickStart)
         type(ret, [])
         expect("Return is Quick Start") { subtitle.hasPrefix("Day 0") }

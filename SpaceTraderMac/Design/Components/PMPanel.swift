@@ -22,6 +22,7 @@ struct PMPanel<Accessory: View, Content: View>: View {
         VStack(alignment: .leading, spacing: PMSpace.s * scale) {
             if let title {
                 HStack(spacing: PMSpace.s * scale) {
+                    Rectangle().fill(PMColor.accent).frame(width: 3 * scale, height: 12 * scale).accessibilityHidden(true)
                     Text(title).pmFont(.panelTitle).foregroundStyle(PMColor.label(increaseContrast: prefs.increaseContrast))
                         .accessibilityAddTraits(.isHeader)
                     Spacer(minLength: 0)
@@ -32,7 +33,7 @@ struct PMPanel<Accessory: View, Content: View>: View {
         }
         .pmPadding(.all, PMSpace.m)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(PMColor.panel, in: RoundedRectangle(cornerRadius: PMRadius.panel * scale))
+        .background { InstrumentBacking(opacity: 1) }
         .overlay {
             RoundedRectangle(cornerRadius: PMRadius.panel * scale)
                 .strokeBorder(PMColor.border(increaseContrast: prefs.increaseContrast),
@@ -68,6 +69,7 @@ struct PMKeyCap: View {
 
 /// UI-DS-030: a label and a value, with an optional tone. A tone always brings its symbol (UI-DS-012).
 struct PMStat: View {
+    @Environment(\.accessibilityPreferences) private var prefs
     let label: LocalizedStringResource
     let value: String
     var tone: PMTone = .neutral
@@ -83,6 +85,8 @@ struct PMStat: View {
                 Image(systemName: symbol).pmFont(.caption).foregroundStyle(tone.color).accessibilityHidden(true)
             }
             Text(verbatim: value).pmFont(large ? .valueLarge : .value).foregroundStyle(tone.color)
+                .contentTransition(.numericText())
+                .animation(prefs.reduceMotion ? nil : .easeOut(duration: 0.18), value: value)
         }
         .lineLimit(1)
         .fixedSize()
@@ -97,6 +101,7 @@ struct PMStat: View {
 
 /// UI-DS-030: a horizontal bar with its value as text. The tone is the caller's; the text carries the value.
 struct PMGauge: View {
+    @Environment(\.accessibilityPreferences) private var prefs
     let label: LocalizedStringResource
     /// 0…1.
     let fraction: Double
@@ -114,6 +119,14 @@ struct PMGauge: View {
                     RoundedRectangle(cornerRadius: PMRadius.control * scale)
                         .fill(tone == .neutral ? PMColor.info : tone.color)
                         .frame(width: max(0, min(1, fraction)) * geo.size.width)
+                        .animation(prefs.reduceMotion ? nil : .easeOut(duration: 0.21), value: fraction)
+                    Path { path in
+                        for tick in 1..<10 {
+                            let x = CGFloat(tick) * geo.size.width / 10
+                            path.move(to: CGPoint(x: x, y: 0))
+                            path.addLine(to: CGPoint(x: x, y: geo.size.height))
+                        }
+                    }.stroke(PMColor.space.opacity(0.56), lineWidth: scale)
                 }
             }
             .frame(minWidth: 40 * scale, maxWidth: .infinity)

@@ -2,7 +2,7 @@
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `[M]` Modern, `[W]` Windows 2.01, `[P]` Palm 1.2.2. A bullet carries only the tags of the rulesets for which it holds; differing values get separate bullets.
 > Milestones: Windows 2.01 baseline and shared behaviour {M3}; Palm-only and Modern-only variants {M5}; quest-counter effects {M4} (the quest consequences themselves are owned by QST-*.md).
-> C# sources are relative to `/Users/megatih/Downloads/SpaceTraderSource201`; Palm sources are `docs/reference/palm-src/Src/…`. Every number and order below was re-read from those lines on 2026-11-16. `[verify]` marks a statement that could not be fully confirmed from source alone.
+> C# sources are relative to `$PM_CSHARP_SOURCE`; Palm sources are `docs/reference/palm-src/Src/…`. Every number and order below was re-read from those lines on 2026-11-16. `[verify]` marks a statement that could not be fully confirmed from source alone.
 > **Modern = Windows 2.01 plus the closed MOD list (PRD §4.3).** A Windows quirk that no MOD entry fixes is tagged `[M][W]`. Flag names are those of RUL.md; flags this spec needs that RUL.md does not yet list are collected in §12.
 > Notation: `D` = difficulty (Beginner 0 … Impossible 4); `rand(n)` = one game-RNG draw uniform in `0..n-1` (C# `Functions.GetRandom`, Palm `GetRandom`); `cur` = the current system; `target` = `state.warpSystem`; `distance` = GAL-007 (floor) for Modern/Windows and GAL-008 (rounded `realDistance`) for Palm; `fuel` = the ship's fuel (Palm `GetFuel() = min(Fuel, tanks)`, SHP-017); `Engineer` = the ship's effective Engineer skill (CRW-011/013). `/` is truncating integer division.
 

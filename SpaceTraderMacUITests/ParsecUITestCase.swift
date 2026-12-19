@@ -15,6 +15,7 @@ class ParsecUITestCase: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
         app = XCUIApplication()
+        app.launchEnvironment["PMFlightTestStore"] = "1"
         app.launchArguments = Self.withTipsOff(launchArguments)
         app.launch()
         XCTAssertTrue(mainWindow.waitForExistence(timeout: timeout), "the main window opens at launch")

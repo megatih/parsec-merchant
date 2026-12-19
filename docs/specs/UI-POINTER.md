@@ -1,5 +1,7 @@
 # UI-POINTER: Pointer and touch first, keyboard complete
 
+> **3.0 update.** [Flight art](../design/FlightArt.md) and the [fleet guide](../design/Photorealistic-Fleet.md) describe the current visuals and inspection controls. Earlier procedural illustrations remain reference and fallback implementations. See the [current keyboard map](../../README.md#keyboard-shortcuts).
+
 > Format (PRD §7): `- **ID** {Mn} [UI] [M][W][P] statement (source)`. `[M]` Modern, `[W]` Windows 2.01, `[P]` Palm 1.2.2. `[UI]` = verified by app tests (`SpaceTraderMacTests`, hosted in the app) or XCUITest (`SpaceTraderMacUITests`). Bullets without `[UI]` are pure functions of the app target, unit-tested in `SpaceTraderMacTests`. `[manual]` = a `docs/QA-REPORT.md` row.
 > Milestone: everything here is {M16} (`docs/PRD-1.1.md` §6 M16).
 > Normative inputs: `docs/PRD-1.1.md` §3 (Apple HIG as updated on 28 October 2026 for Touch on Mac), §4 D9, §6 M16; UX-VISION §1.4 ("Pointer and touch first, keyboard complete"), §4.2, §4.3, §4.4, §4.7, §10.

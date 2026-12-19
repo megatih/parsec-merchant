@@ -1462,9 +1462,6 @@
     "All %@ high scores will be removed." : {
 
     },
-    "All artwork, icons and sounds are new and generated in code. None of the original Space Trader pictures are used." : {
-
-    },
     "All for One" : {
 
     },
@@ -1846,6 +1843,9 @@
     "Audio couldn't start" : {
 
     },
+    "Auto" : {
+
+    },
     "Auto-repair system" : {
 
     },
@@ -2008,6 +2008,9 @@
 
     },
     "Binary Stream" : {
+
+    },
+    "Blender models and ImageGen art accompany the procedural planets, effects and sound. No original Space Trader pictures are used." : {
 
     },
     "Board" : {
@@ -2565,6 +2568,9 @@
         }
       }
     },
+    "Cockpit" : {
+
+    },
     "Code" : {
 
     },
@@ -2780,6 +2786,9 @@
     "Crowding penalty" : {
 
     },
+    "Current debt relative to the trading limit" : {
+
+    },
     "Current events" : {
 
     },
@@ -2808,6 +2817,9 @@
 
     },
     "Cycle Through Windows" : {
+
+    },
+    "DOCKED" : {
 
     },
     "Daily premium" : {
@@ -3277,6 +3289,12 @@
         }
       }
     },
+    "Examine your ship in the berth" : {
+
+    },
+    "Expand" : {
+
+    },
     "Experiment Failed" : {
 
     },
@@ -3293,6 +3311,9 @@
 
     },
     "Extends your ship's range." : {
+
+    },
+    "Exterior" : {
 
     },
     "Extra Extra Large" : {
@@ -3905,6 +3926,9 @@
     "Hull strength. Repair on the Bridge" : {
 
     },
+    "INDEPENDENT TRADE FLEET" : {
+
+    },
     "Ignore" : {
 
     },
@@ -3953,6 +3977,9 @@
     "In encounter" : {
 
     },
+    "In hold" : {
+
+    },
     "In range" : {
 
     },
@@ -3994,6 +4021,9 @@
       }
     },
     "Inline reason" : {
+
+    },
+    "Inspect cargo and local prices" : {
 
     },
     "Install Hidden Compartments" : {
@@ -4292,6 +4322,9 @@
 
     },
     "Logbook search: clear" : {
+
+    },
+    "Look out across the port" : {
 
     },
     "Lord of the Moon" : {
@@ -5051,6 +5084,9 @@
     "Over 100% of the maximum units." : {
 
     },
+    "PARSEC\nMERCHANT" : {
+
+    },
     "Pacifist State" : {
 
     },
@@ -5324,6 +5360,9 @@
 
     },
     "Poor Soil" : {
+
+    },
+    "Port" : {
 
     },
     "Portrait of %@" : {
@@ -5750,6 +5789,9 @@
     "Reset all achievements?" : {
 
     },
+    "Reset inspection angle" : {
+
+    },
     "Resolve" : {
 
     },
@@ -5789,10 +5831,16 @@
     "Return %@ to Galvon.\nShe is becoming anxious to arrive at home, and is no longer of any help in engineering functions." : {
 
     },
+    "Return to cargo and the chart" : {
+
+    },
     "Return to the Bridge (Esc)" : {
 
     },
     "Return to the game summary" : {
+
+    },
+    "Return to the view across the port" : {
 
     },
     "Revert" : {
@@ -5823,6 +5871,12 @@
 
     },
     "Robots" : {
+
+    },
+    "Rotate" : {
+
+    },
+    "Rotate ship or drag to inspect" : {
 
     },
     "Round %lld: %@, %@." : {
@@ -6238,9 +6292,6 @@
 
     },
     "Show trade recommendations" : {
-
-    },
-    "Silhouette" : {
 
     },
     "Since you cannot pay your insurance while you're in prison, it is retracted." : {
@@ -6679,6 +6730,9 @@
 
     },
     "Sweetwater Oceans" : {
+
+    },
+    "Switch between automatic, cockpit and exterior views" : {
 
     },
     "System Backup Rescheduled." : {
@@ -7365,6 +7419,9 @@
         }
       }
     },
+    "Toggle close inspection" : {
+
+    },
     "Total" : {
 
     },
@@ -7410,6 +7467,9 @@
     "Trade" : {
 
     },
+    "Trade & navigate" : {
+
+    },
     "Trade Intelligence" : {
 
     },
@@ -7423,6 +7483,9 @@
 
     },
     "Trade the quantity shown" : {
+
+    },
+    "Trade this good on the Bridge" : {
 
     },
     "Trade-in" : {
@@ -8240,6 +8303,9 @@
     "Your score didn't make the high-score table." : {
 
     },
+    "Your ship" : {
+
+    },
     "Your ship comes to rest in low orbit as the sun sets behind the planet." : {
 
     },
@@ -8324,6 +8390,9 @@
       }
     },
     "Your value; in brackets the ship's value with crew and gadgets" : {
+
+    },
+    "Zoom" : {
 
     },
     "Zoom In" : {
@@ -8915,6 +8984,9 @@
 
     },
     "±0 cr" : {
+
+    },
+    "·" : {
 
     },
     "“Space Trader” is used only to credit the original work. Parsec Merchant is not affiliated with HermitWorks Entertainment or any owner of that name." : {

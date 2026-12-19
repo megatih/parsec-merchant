@@ -1,5 +1,7 @@
 # Bridge
 
+Select **Port** (⌥⌘P) to look out across the berth. Choose **Your ship** to rotate or zoom the current hull. Choose **Cargo** to examine a good and its local price, then **Trade** to select its market row. **Trade & navigate** brings the instruments back.
+
 The Bridge (⌘1) is the one screen you need for trading. It has four panels, and all four are always on screen.
 
 - **System Information** shows the system you are docked at: its size, tech level, government, resources, and police and pirate activity. It holds the fuel and hull gauges with **Fill Tank** (⇧⌘F) and **Repair Hull** (⇧⌘R), and the buttons for the newspaper, a special event, mercenaries for hire and open quests.

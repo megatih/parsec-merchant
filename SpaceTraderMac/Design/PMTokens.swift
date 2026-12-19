@@ -38,20 +38,20 @@ nonisolated enum PMColor {
 
     static func rgb(_ token: Token) -> RGB {
         switch token {
-        case .space: RGB(0x070A12)
-        case .panel: RGB(0x111827)
-        case .panelRaised: RGB(0x1A2436)
-        case .panelInset: RGB(0x0C1220)
-        case .hairline: RGB(0x2A3650)
-        case .strongLine: RGB(0x5A6E94)
-        case .textPrimary: RGB(0xE8EEF8)
-        case .textSecondary: RGB(0xA9B6CC)
-        case .textDisabled: RGB(0x7C89A1)
-        case .accent: RGB(0xE0B050)
-        case .profit: RGB(0x5BD68A)
-        case .loss: RGB(0xFF7A6B)
-        case .caution: RGB(0xF5B942)
-        case .info: RGB(0x6CB6FF)
+        case .space: RGB(0x090C0E)
+        case .panel: RGB(0x151A1D)
+        case .panelRaised: RGB(0x222A2D)
+        case .panelInset: RGB(0x0D1113)
+        case .hairline: RGB(0x364044)
+        case .strongLine: RGB(0x697C82)
+        case .textPrimary: RGB(0xF5F2E9)
+        case .textSecondary: RGB(0xB7C4C5)
+        case .textDisabled: RGB(0x8B999B)
+        case .accent: RGB(0xFFB652)
+        case .profit: RGB(0x6BE3B8)
+        case .loss: RGB(0xFF8671)
+        case .caution: RGB(0xFFC566)
+        case .info: RGB(0x86D5F5)
         case .rolePolice: RGB(0x5AA0FF)
         case .rolePirate: RGB(0xFF6B5E)
         case .roleTrader: RGB(0x7FD1AE)
@@ -168,6 +168,8 @@ nonisolated enum PMFont {
     }
 
     /// The newspaper's masthead: the one serif display face in the game.
+    static let compactLogotype = Font.system(size: 28, weight: .black, design: .default).width(.expanded)
+    static let logotype = Font.system(size: 66, weight: .black, design: .default).width(.expanded)
     static let masthead = Font.system(size: 34, weight: .black, design: .serif)
 
     /// A11Y-040: how much smaller the type is set in a language whose words run longer than the English the layout was
@@ -191,7 +193,8 @@ nonisolated enum PMFont {
     }
 
     static func font(_ style: Style, scale: CGFloat) -> Font {
-        let font = Font.system(size: (style.size * scale * languageFit).rounded(), weight: style.weight)
+        let font = Font.system(size: (style.size * scale * languageFit).rounded(), weight: style.weight,
+                               design: style == .panelTitle ? .monospaced : .default)
         return style == .value || style == .valueLarge ? font.monospacedDigit() : font
     }
 }

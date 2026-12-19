@@ -45,19 +45,12 @@ final class ReadmeScreenshotUITests: ParsecUITestCase {
         shoot("readme-achievements")
         selectLogbookTab("Captain's Log")
 
-        // The Shipyard picture needs a system that sells ships; the first Quick Start seed that has some is used.
-        for seed in [UITestFixtures.mapFlowSeed, 1, 2, 3, 4, 5, 6] {
-            relaunch(UITestFixtures.launchArguments(seed: seed) + ["-PMAppearance", "light"])
-            click(AXID.Welcome.quickStart)
-            expect("the Quick Start game runs") { subtitle.hasPrefix("Day 0") }
-                        openPage("shipyard")
-            waitFor("shipyard.root")
-            let offers = app.descendants(matching: .any)
-                .matching(NSPredicate(format: "identifier BEGINSWITH 'shipyard.ship.' AND identifier ENDSWITH '.buy'"))
-            if offers.count >= 3 { break }
-        }
-        let designer = element("shipyard.designer")
-        if designer.waitForExistence(timeout: 3) { designer.click() }
+        // Use a shipyard that sells hulls and supports the designer.
+        relaunch(["-PMResetState", "-PMScenario", "fleetYard", "-PMAudio", "off", "-PMFlavor", "template", "-PMAppearance", "light"])
+        waitFor(AXID.Bridge.root)
+        openPage("shipyard")
+        click("shipyard.designer")
+        waitFor("designer.root")
         shoot("readme-shipyard-designer")
 
         relaunch(UITestFixtures.ambushLaunchArguments + ["-PMAppearance", "light"])

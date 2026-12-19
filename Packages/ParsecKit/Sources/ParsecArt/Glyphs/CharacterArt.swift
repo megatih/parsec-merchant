@@ -32,20 +32,29 @@ public struct TribbleSprite: View {
             let side = min(size.width, size.height)
             let c = CGPoint(x: size.width / 2, y: size.height / 2)
             let r = side * 0.36
-            ctx.fill(Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r * 0.9, width: 2 * r, height: 1.8 * r)), with: .color(color.color))
+            let lit = CGPoint(x: c.x - r * 0.28, y: c.y - r * 0.34)
+            let body = Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r * 0.9, width: 2 * r, height: 1.8 * r))
+            ctx.fill(body, with: .radialGradient(Gradient(colors: [color.shade(1.3).color, color.color, color.shade(0.19).color]),
+                                                 center: lit, startRadius: 0, endRadius: r * 1.29))
             var rng = ArtRandom(seed: ArtSeed.of(index, 0x5452))
-            var fur = Path()
             for k in 0..<24 {
-                let a = Double(k) / 24 * 2 * .pi + rng.range(-0.1...0.1)
-                let len = r * rng.range(0.25...0.45)
-                fur.move(to: ArtGeometry.polar(c, r * 0.75, a))
-                fur.addLine(to: ArtGeometry.polar(c, r * 0.75 + len, a + rng.range(-0.25...0.25)))
+                let a = Double(k) / 24 * 2 * .pi
+                let light = 0.72 - 0.26 * sin(a) - 0.18 * cos(a)
+                var fur = Path()
+                for _ in 0..<10 {
+                    let start = rng.range(0.1...0.83)
+                    let angle = a + rng.range(-0.21...0.21)
+                    let root = ArtGeometry.polar(c, r * start, angle)
+                    let tip = ArtGeometry.polar(c, r * (start + rng.range(0.23...0.4)), angle + rng.range(-0.22...0.22))
+                    fur.move(to: root)
+                    fur.addQuadCurve(to: tip, control: CGPoint(x: tip.x, y: root.y))
+                }
+                ctx.stroke(fur, with: .color(color.shade(light * rng.range(0.69...1.4)).color.opacity(0.76)), lineWidth: side * 0.019)
             }
-            ctx.stroke(fur, with: .color(color.shade(0.75).color), style: StrokeStyle(lineWidth: max(0.6, side * 0.035), lineCap: .round))
             for dx in [-0.32, 0.32] {
-                let e = CGPoint(x: c.x + dx * r, y: c.y - r * 0.15)
-                ctx.fill(Path(ellipseIn: CGRect(x: e.x - r * 0.14, y: e.y - r * 0.14, width: r * 0.28, height: r * 0.28)), with: .color(.white))
-                ctx.fill(Path(ellipseIn: CGRect(x: e.x - r * 0.07, y: e.y - r * 0.05, width: r * 0.14, height: r * 0.14)), with: .color(.black))
+                let e = CGPoint(x: c.x + dx * r, y: c.y - r * 0.08)
+                ctx.fill(Path(ellipseIn: CGRect(x: e.x - r * 0.13, y: e.y - r * 0.13, width: r * 0.26, height: r * 0.26)), with: .color(.black))
+                ctx.fill(Path(ellipseIn: CGRect(x: e.x - r * 0.08, y: e.y - r * 0.1, width: r * 0.1, height: r * 0.1)), with: .color(.white))
             }
         }
         .rotationEffect(.degrees(w.rotation))

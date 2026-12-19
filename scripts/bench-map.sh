@@ -9,7 +9,7 @@ cd "$ROOT"
 mkdir -p build/logs
 LOG="build/logs/bench-map.log"
 rm -rf build/results/bench-map.xcresult
-xcodebuild -project SpaceTraderMac.xcodeproj -scheme SpaceTraderMac -destination 'platform=macOS' \
+xcodebuild -project SpaceTraderMac.xcodeproj -scheme SpaceTraderMac -destination 'platform=macOS,arch=arm64' \
   -configuration Release -derivedDataPath build/DD-release -resultBundlePath build/results/bench-map.xcresult \
   ENABLE_TESTABILITY=YES ENABLE_HARDENED_RUNTIME=NO \
   test -only-testing:SpaceTraderMacTests/MapRenderBenchmarkTests > "$LOG" 2>&1

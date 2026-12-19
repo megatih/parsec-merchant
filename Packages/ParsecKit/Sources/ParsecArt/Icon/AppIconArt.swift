@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import SwiftUI
 
-/// ART-053: the app icon from code: "a brass-rimmed parsec ring around a cargo-hauler silhouette on deep indigo".
+/// ART-053: the app icon from code: "a brass-rimmed parsec ring around a cargo-hauler silhouette on graphite".
 /// Three transparent layers on a 1024 × 1024 canvas plus a background fill.
 public enum AppIconArt {
     public enum Layer: String, CaseIterable, Sendable {
@@ -13,9 +13,9 @@ public enum AppIconArt {
 
     public static let canvas = 1024.0
 
-    /// The background fill (top and bottom of the indigo gradient) for a scheme.
+    /// The background fill (top and bottom of the graphite gradient) for a scheme.
     public static func fill(scheme: ColorScheme) -> (top: ArtRGB, bottom: ArtRGB) {
-        let top = ArtPalette.rgb(.spaceTop, scheme: .light), bottom = ArtPalette.rgb(.spaceBottom, scheme: .light)
+        let top = ArtRGB(0.11, 0.22, 0.26), bottom = ArtRGB(0.023, 0.039, 0.05)
         return scheme == .dark ? (top.shade(0.55), bottom.shade(0.4)) : (top, bottom)
     }
 
@@ -121,7 +121,7 @@ public struct AppIconComposite: View {
 enum AppIconRenderer {
     static func draw(_ layer: AppIconArt.Layer, in ctx: inout GraphicsContext, side: Double, simplified: Bool) {
         let s = side / AppIconArt.canvas
-        let brass = ArtPalette.rgb(.brass, scheme: .light)
+        let brass = ArtRGB(1, 0.64, 0.24)
         switch layer {
         case .stars:
             for sp in AppIconArt.sparkles {
@@ -131,16 +131,32 @@ enum AppIconRenderer {
             }
         case .ring:
             let band = AppIconArt.ringBand(scale: s)
-            ctx.fill(band, with: .linearGradient(Gradient(colors: [brass.shade(1.3).color, brass.color, brass.shade(0.7).color]),
+            ctx.fill(band, with: .linearGradient(Gradient(colors: [brass.shade(0.8).color, .white, brass.color,
+                                                                                      brass.shade(0.68).color, brass.color]),
                                                  startPoint: CGPoint(x: 150 * s, y: 150 * s), endPoint: CGPoint(x: 880 * s, y: 880 * s)))
             if !simplified {
+                ctx.stroke(band, with: .color(.white.opacity(0.5)), lineWidth: 3 * s)
                 ctx.fill(AppIconArt.ticks(scale: s), with: .color(brass.shade(0.45).color))
             }
         case .hauler:
             let path = AppIconArt.hauler(scale: s, simplified: simplified)
             let cream = ArtPalette.rgb(.cream, scheme: .light)
-            ctx.fill(path, with: .linearGradient(Gradient(colors: [ArtRGB(1, 1, 1).color, cream.color]),
-                                                 startPoint: CGPoint(x: 300 * s, y: 250 * s), endPoint: CGPoint(x: 720 * s, y: 780 * s)))
+            ctx.fill(path, with: .linearGradient(Gradient(colors: [.white, cream.color, ArtRGB(0.56, 0.66, 0.7).color,
+                                                                                      ArtRGB(0.16, 0.23, 0.26).color]),
+                                                 startPoint: CGPoint(x: 300 * s, y: 250 * s), endPoint: CGPoint(x: 635 * s, y: 674 * s)))
+            if !simplified {
+                var deck = ctx
+                deck.clip(to: path)
+                deck.translateBy(x: 512 * s, y: 512 * s)
+                deck.rotate(by: .degrees(-35))
+                for i in -3...3 {
+                    let x = CGFloat(i) * 54 * s
+                    deck.fill(Path(CGRect(x: x, y: -180 * s, width: (i == 1 ? 35 : 5) * s, height: 360 * s)),
+                              with: .color(i == 1 ? brass.color : .black.opacity(0.28)))
+                }
+                deck.fill(Path(CGRect(x: -224 * s, y: -6 * s, width: 390 * s, height: 10 * s)), with: .color(.white.opacity(0.64)))
+                ctx.stroke(path, with: .color(.white.opacity(0.72)), lineWidth: 3 * s)
+            }
         }
     }
 }

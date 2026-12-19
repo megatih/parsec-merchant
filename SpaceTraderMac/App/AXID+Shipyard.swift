@@ -28,7 +28,6 @@ nonisolated extension AXID {
         static let root = "designer.root"
         static let name = "designer.name"
         static let size = "designer.size"
-        static let silhouette = "designer.silhouette"
         static func increment(_ f: DesignerField) -> String { "designer.\(f.rawValue).increment" }
         static func decrement(_ f: DesignerField) -> String { "designer.\(f.rawValue).decrement" }
         static func value(_ f: DesignerField) -> String { "designer.\(f.rawValue).value" }
@@ -36,7 +35,7 @@ nonisolated extension AXID {
         static let construct = "designer.construct"
         static let template = "designer.template"
         static let saveTemplate = "designer.saveTemplate"
-        static let all: [String] = [root, name, size, silhouette, units, construct, template, saveTemplate]
+        static let all: [String] = [root, name, size, units, construct, template, saveTemplate]
             + DesignerField.allCases.flatMap { [increment($0), decrement($0), value($0)] }
     }
 

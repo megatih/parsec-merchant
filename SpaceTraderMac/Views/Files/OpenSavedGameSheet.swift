@@ -44,6 +44,12 @@ struct OpenSavedGameSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Open Saved Game")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(PMSpace.m)
+                .background {
+                    Plate(.rooms, 3)
+                    LinearGradient(colors: [PMColor.space, .clear], startPoint: .leading, endPoint: .trailing)
+                }
                 .pmFont(.title)
             if model.rows.isEmpty {
                 Text("No saved games yet.")

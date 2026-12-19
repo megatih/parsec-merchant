@@ -126,6 +126,10 @@ enum CombatEffectRenderer {
         var line = Path()
         line.move(to: a)
         line.addLine(to: head)
+        for width in [16.0, 8.0, 4.0] {
+            ctx.stroke(line, with: .color(c.color.opacity(0.7 / width)), style: StrokeStyle(lineWidth: width, lineCap: .round))
+        }
+        glow(&ctx, at: head, radius: hit && travel == 1 ? 32 : 11, tint: c.color, intensity: fade)
         switch weapon {
         case .pulse:
             ctx.stroke(line, with: .color(c.color), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, dash: [8, 6], dashPhase: -u * 40))
@@ -181,23 +185,40 @@ enum CombatEffectRenderer {
             streaks.move(to: ArtGeometry.polar(c, len * 0.3, a))
             streaks.addLine(to: ArtGeometry.polar(c, len, a))
         }
+        ctx.stroke(streaks, with: .color(.orange.opacity(0.18 * (1 - u))), lineWidth: 6)
+        glow(&ctx, at: center(r), radius: max(8, r.height * 0.32), tint: .orange, intensity: 0.66 * (1 - u))
         ctx.stroke(streaks, with: .color(ink.rgb(.spark).opacity(1 - u * 0.8).color), style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
+    }
+
+    private static func glow(_ ctx: inout GraphicsContext, at p: CGPoint, radius: CGFloat, tint: Color, intensity: Double) {
+        let rect = CGRect(x: p.x - radius, y: p.y - radius, width: radius * 2, height: radius * 2)
+        var light = ctx
+        light.blendMode = .plusLighter
+        light.opacity = intensity
+        light.fill(Path(ellipseIn: rect), with: .radialGradient(Gradient(colors: [.white, tint.opacity(0.56), .clear]),
+                                                                 center: p, startRadius: 0, endRadius: radius))
     }
 
     static func explosion(_ ctx: inout GraphicsContext, rect r: CGRect, u: Double, seed: Int, ink: ArtInk) {
         let c = center(r)
         let ring = max(r.width, r.height) * 0.7 * u
-        ctx.stroke(Path(ellipseIn: CGRect(x: c.x - ring, y: c.y - ring, width: 2 * ring, height: 2 * ring)),
-                   with: .color(ink.rgb(.engineGlow).opacity(1 - u).color), lineWidth: 3)
-        let core = max(r.width, r.height) * 0.35 * (u < 0.3 ? u / 0.3 : 1 - (u - 0.3) / 0.7)
-        ctx.fill(Path(ellipseIn: CGRect(x: c.x - core, y: c.y - core, width: 2 * core, height: 2 * core)), with: .color(.white.opacity(0.9)))
+        let size = max(r.width, r.height)
+        glow(&ctx, at: c, radius: max(1, size * (0.19 + 0.44 * sqrt(u))), tint: .orange, intensity: pow(1 - u, 2))
         var rng = ArtRandom(seed: ArtSeed.of(seed, 0xDEB))
-        for _ in 0..<10 {
-            let a = rng.unit() * 2 * .pi, speed = rng.range(0.3...0.8) * max(r.width, r.height)
+        for i in 0..<86 {
+            let a = rng.unit() * 2 * .pi, speed = rng.range(0.13...0.86) * size
             let p = ArtGeometry.polar(c, speed * u, a)
-            ctx.fill(ArtGeometry.star(center: p, points: 3, outer: 4, inner: 1.5, rotation: a + u * 6),
-                     with: .color(ink.rgb(.steel).opacity(1 - u * 0.5).color))
+            if i < 22 {
+                glow(&ctx, at: p, radius: 2 + 0.13 * speed * sqrt(1 - u), tint: .orange, intensity: (1 - u) * (1 - u))
+            }
+            var streak = Path()
+            streak.move(to: p)
+            streak.addLine(to: ArtGeometry.polar(c, (speed + 12) * u, a))
+            let tint = i.isMultiple(of: 3) ? ink(.steel) : Color.orange
+            ctx.stroke(streak, with: .color(tint.opacity(1 - u)), lineWidth: i.isMultiple(of: 3) ? 2.5 : 0.9)
         }
+        ctx.stroke(Path(ellipseIn: CGRect(x: c.x - ring, y: c.y - ring, width: 2 * ring, height: 2 * ring)),
+                   with: .color(.white.opacity(0.35 * (1 - u))), lineWidth: 0.8)
     }
 
     static func flash(_ ctx: inout GraphicsContext, on: CombatSide, tone: FlashTone, t: Double, start: Double, g: CombatGeometry, ink: ArtInk) {

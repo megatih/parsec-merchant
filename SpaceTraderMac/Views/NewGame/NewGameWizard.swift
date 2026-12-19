@@ -14,6 +14,13 @@ struct NewGameWizard: View {
         VStack(alignment: .leading, spacing: 0) {
             if let draft {
                 header
+                    .background(PMColor.panelInset)
+                    .overlay(alignment: .bottomLeading) {
+                        GeometryReader { geo in
+                            Rectangle().fill(PMColor.accent)
+                                .frame(width: geo.size.width * CGFloat(step.rawValue + 1) / CGFloat(NewGameDraft.Step.allCases.count), height: 2)
+                        }.frame(height: 2).accessibilityHidden(true)
+                    }
                 Divider()
                 ScrollView {
                     page(draft)
@@ -161,6 +168,7 @@ struct NewGameWizard: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("What's your name, Commander?").pmFont(.title).accessibilityAddTraits(.isHeader)
             TextField("Commander name", text: Binding { d.commanderName } set: { v in update { $0.commanderName = v } })
+                .autocorrectionDisabled()
                 .textFieldStyle(.roundedBorder)
                 .frame(maxWidth: 320)
                 .accessibilityLabel(Text("Commander name"))  // A11Y-003

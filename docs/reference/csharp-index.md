@@ -1,6 +1,6 @@
 # C# 2.01 game-logic index
 
-> Index of every method and property in the C# port ("Space Trader for Windows 2.01", read-only at `/Users/megatih/Downloads/SpaceTraderSource201`) that contains game logic, as required by PRD §7.3.
+> Index of every method and property in the C# port ("Space Trader for Windows 2.01", read-only at `$PM_CSHARP_SOURCE`) that contains game logic, as required by PRD §7.3.
 > Line numbers were taken with `grep -n` on the CRLF source and point at the declaration line (or the `case` label for cheat codes and the first statement for inline logic). The arrow names the spec area that owns the behaviour (`docs/specs/<AREA>.md`). Pure WinForms layout, painting and designer code are omitted. `Strings.cs` holds text only and is not indexed; `Enums.cs` holds enums only.
 > Format: `- \`File.cs:LINE\` \`Class.Member\` — purpose (→ AREA)`.
 

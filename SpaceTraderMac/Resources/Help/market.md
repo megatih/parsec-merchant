@@ -1,5 +1,7 @@
 # Cargo and Trading
 
+Open **Port** (⌥⌘P) and choose **Cargo** to examine individual goods. Choose **Trade** to select the matching row on the Bridge.
+
 The Cargo panel of the Bridge lists the ten trade goods. For each good it shows what you hold, what you paid per unit, the local sell and buy prices, the stock, the price at your target system and the profit per unit there.
 
 - Type a number in a row's **Quantity** field and click **Buy** or **Sell**. An empty field means 1.

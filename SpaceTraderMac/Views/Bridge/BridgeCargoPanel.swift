@@ -17,7 +17,7 @@ nonisolated enum CargoColumns {
     static let maxButton: CGFloat = 44
     static let sellButton: CGFloat = 50
     static let allButton: CGFloat = 40
-    static let gap: CGFloat = 6
+    static let gap: CGFloat = 4
     static let actionGap: CGFloat = 4
     static let leading: CGFloat = 8
 }
@@ -218,7 +218,7 @@ struct BridgeCargoRow: View {
         }
         .padding(.leading, CargoColumns.leading * scale)
         .frame(height: height)
-        .background(selected ? PMColor.panelRaised : (hovering ? PMColor.panelRaised.opacity(0.5) : .clear))
+        .background(selected ? PMColor.accent.opacity(0.14) : (hovering ? PMColor.info.opacity(0.1) : .clear))
         .overlay(alignment: .leading) {
             if selected { Rectangle().fill(PMColor.accent).frame(width: 3 * scale) }
         }
@@ -251,6 +251,9 @@ struct BridgeCargoRow: View {
 
     private var good: some View {
         HStack(spacing: PMSpace.xs * scale) {
+            Plate(.cargo, item.rawValue)
+                .frame(width: 24 * scale, height: 24 * scale)
+                .clipShape(RoundedRectangle(cornerRadius: PMRadius.control))
             Text(Names.item(item)).pmFont(.body).foregroundStyle(PMColor.textPrimary)
             if market.isIllegal {
                 // UI-BRG-009: the symbol and the word, never colour alone.

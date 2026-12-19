@@ -2,7 +2,7 @@
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `[M]` Modern, `[W]` Windows 2.01, `[P]` Palm 1.2.2. A bullet carries only the tags of the rulesets for which it holds; differing values get separate bullets.
 > Milestones: Windows 2.01 baseline and shared behaviour {M3}; Palm-only variants {M5}; quest-dependent headlines are exercised by QST scenarios in {M4} but their composition rules are specified here.
-> C# sources are relative to `/Users/megatih/Downloads/SpaceTraderSource201`; Palm sources are `docs/reference/palm-src/Src/…`. Every value was re-read from source on 2026-11-16; `[verify]` marks what could not be confirmed from source alone.
+> C# sources are relative to `$PM_CSHARP_SOURCE`; Palm sources are `docs/reference/palm-src/Src/…`. Every value was re-read from source on 2026-11-16; `[verify]` marks what could not be confirmed from source alone.
 > **Modern = Windows 2.01** for the newspaper (no MOD entry touches it). Flag names come from RUL.md (`newsVillainThreshold`, `newsHeroRule`, `newsDistantRange`, `newsCannedBound`, `newsPageLimit`); flags not yet in RUL.md are listed in §6.
 > Notation: `D` = difficulty 0…4; `cur` = current system; `GetRandom2(n)` = `PieterRand.rand() % n` (RNG.md §5), never the game RNG; `TL` = tech level 0…7; `N` = number of systems.
 > **The engine emits no strings.** It produces typed headline records; the app formats them from the string tables cited below (C# `Strings.cs`; Palm reuses the C# texts per PRD §4.4 and RUL-018).

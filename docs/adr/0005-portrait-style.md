@@ -1,5 +1,7 @@
 # ADR 0005: portrait style for release 2.0
 
+> The [approved cockpit redesign](../design/Parsec-Merchant-Redesign.md) supersedes the prior visual direction and code-only art restriction for the new app presentation. Planet protection and game rules remain in force. [Production sources](../design/FlightArt.md) describe the assets and fallbacks.
+
 - **Status:** accepted, 2026-11-19 (M19)
 - **Requirement:** ART-FACE-009 (`docs/PRD-UI-Revamp.md` §5.2)
 

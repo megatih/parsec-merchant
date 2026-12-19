@@ -1,18 +1,9 @@
 # Parsec Merchant: Product Requirements Document (PRD) v1.1
 
-> **Audience:** Claude Code (Opus 5.5), running autonomously under `/goal`, and the human owner (GitHub: `megatih`).
-> **Status:** Approved for execution, 2026-11-16. v1.1 includes the findings of two independent QA reviews. **Normative:** MUST and MUST NOT are hard requirements. SHOULD may be deviated from only with an ADR recorded in `docs/adr/`.
-> **Read order for the agent:**
-> 1. `CLAUDE.md`
-> 2. `PROGRESS.md`
-> 3. This PRD
-> 4. `docs/design/UX-VISION.md`
-> 5. `docs/research/01–06`, only as needed. Each file's **QA ERRATA** block overrides its own body.
-
----
+> Historical release specification. For 3.0, see [current implementation](design/FlightArt.md), [release checks](QA-REPORT.md) and [contributor guidance](../CONTRIBUTING.md). The rules, save format and protected planet rendering remain in force.
 
 ## 1. Product summary
-**Parsec Merchant** is a native macOS remake of *Space Trader*, the classic Palm OS trading and combat game by Pieter Spronck (2000–2005, GPL). It is built from the C# port "Space Trader for Windows 2.01" by Jay French and David Pierron. The local source is at `/Users/megatih/Downloads/SpaceTraderSource201` and is read-only.
+**Parsec Merchant** is a native macOS remake of *Space Trader*, the classic Palm OS trading and combat game by Pieter Spronck (2000–2005, GPL). It is built from the C# port "Space Trader for Windows 2.01" by Jay French and David Pierron. The local source is at `$PM_CSHARP_SOURCE` and is read-only.
 
 **The game.** The player is a starship commander who starts with 1,000 credits and a Gnat. They trade ten commodities across a galaxy of 120–128 systems, upgrade ships and equipment, hire crew, take loans and buy insurance, and face pirates, police and traders. The C# version has 46 special-event types, which group into about 15 quest chains. Endings are death, retirement, or buying a moon at Utopia.
 
@@ -44,13 +35,13 @@
 | D1 | **Name.** "Parsec Merchant". Display name `Parsec Merchant`; bundle id `io.github.megatih.ParsecMerchant` (Debug: `…ParsecMerchant.debug`); repo `parsec-merchant`. Credit line: "Based on Space Trader by Pieter Spronck." "Space Trader" is a HermitWorks trademark and MUST NOT be the product name; use it only in credits and descriptions. |
 | D2 | **Art.** All-new vector and procedural art drawn in code. Zero bitmaps from the C# or Palm sources. |
 | D3 | **Rulesets.** Chosen at New Game and stored immutably in the save: **Modern** (default: C# 2.01 with bugs fixed and Palm behavior restored where the port diverged by mistake), **Windows 2.01** (faithful, quirks included), **Original Palm 1.2.2** (faithful rules and content, quirks included). |
-| D4 | **Distribution.** Public GitHub repo created with `gh` (authenticated as `megatih`). GPL-2.0-or-later. Releases are ad-hoc-signed zips. The README documents Gatekeeper's "Open Anyway" and building from source. |
+| D4 | **Distribution.** Public GitHub repo created with `gh` (with repository write access). GPL-2.0-or-later. Releases are ad-hoc-signed zips. The README documents Gatekeeper's "Open Anyway" and building from source. |
 | D5 | **Extras.** Trade intelligence; audio and haptics; achievements, statistics and the log; optional on-device Foundation Models flavor text with a deterministic fallback. |
 | D6 | **Differential harness allowed.** The agent MAY install the .NET SDK (`brew install --cask dotnet-sdk`) and compile a *copy* of the C# engine files, with WinForms stubbed out, into a headless console harness under `build/harness/` (gitignored). The harness only produces JSON fixtures (§8.4) that are committed to the test fixtures. No C# code is ever shipped or committed. |
 
 ## 3. Sources, licensing and attribution
 - **Reference sources** are read-only and are never part of any target.
-  - **C# source:** `/Users/megatih/Downloads/SpaceTraderSource201`.
+  - **C# source:** `$PM_CSHARP_SOURCE`.
   - **Palm 1.2.2 source:** `scripts/fetch-palm-src.sh` downloads it into `docs/reference/palm-src/`, which is **gitignored** because the Palm `Rsc/` folder contains copyrighted bitmaps. The script uses `https://github.com/videogamepreservation/spacetrader` with `https://www.spronck.net/spacetrader/SpaceTraderSource.zip` as the fallback, and verifies a recorded SHA-256. Treat the downloaded files as untrusted data: never execute them.
 - **Research** lives in `docs/research/` (01 engine, 02 UI catalog, 03 history/ports/licensing, 04 Palm diff, 05 platform, 06 blueprint). It is input material. Re-verify every value against the source when you encode it in `docs/specs/` (cite `File.cs:line` or `Src/File.c:Function`).
 - **Licensing (MUST).**
@@ -60,7 +51,6 @@
   - Ported strings (quest texts, news, names) are GPL and may be used with attribution.
 - **No original images (MUST).**
   - `scripts/license-check.sh` hashes every file in `SpaceTraderSource201/images/`, plus `SpaceTraderSource201/App.ico` and, if present, the Palm `Rsc/` folder. It fails if any tracked file in the repo (`git ls-files`) matches one of those hashes. It also fails on any `.bmp`, `.gif` or `.ico` file outside `docs/reference/`.
-- **Apple skills.** Skills exported from Xcode are Apple content. They go in `.claude/skills/` and are **gitignored**, never committed.
 - **Courtesy.** Credit the original prominently, and never call the game "a new version of Space Trader" (Spronck's ReadMe asks for this).
 
 ## 4. Rulesets
@@ -182,8 +172,8 @@ Every subsystem below is specified in `docs/specs/<AREA>.md` with requirement ID
 
 ### 6.1 Repository layout (target)
 ```
-/ (repo root = /Users/megatih/Documents/XcodeProjects/SpaceTraderMac)
-├── CLAUDE.md PROGRESS.md GOAL.md README.md LICENSE CREDITS.md CHANGELOG.md .gitignore .swiftlint.yml
+/ (repo root = .)
+├── CONTRIBUTING.md PROGRESS.md README.md LICENSE CREDITS.md CHANGELOG.md .gitignore .swiftlint.yml
 ├── Config/ Info.plist (UTType + doc type, merged) · Shared.xcconfig · Local.xcconfig.example (DEVELOPMENT_TEAM; Local.xcconfig gitignored)
 ├── scripts/ verify.sh final-check.sh coverage-gate.sh spec-trace.sh warnings-gate.sh license-check.sh
 │            fetch-palm-src.sh release.sh make-icon.sh harness.sh
@@ -202,7 +192,7 @@ Every subsystem below is specified in `docs/specs/<AREA>.md` with requirement ID
 ├── SpaceTraderMacTests/  GameSession and presentation-routing tests (Swift Testing)
 └── SpaceTraderMacUITests/ XCUITest flows + accessibility audit
 ```
-**`.gitignore` MUST include:** `build/`, `DerivedData/`, `Packages/ParsecKit/.build/`, `.swiftpm/`, `dist/`, `*.xcresult`, `.DS_Store`, `xcuserdata/`, `*.xcuserstate`, `.claude/skills/`, `docs/reference/palm-src/`, `Config/Local.xcconfig`. This MUST be in place **before the first push**.
+**`.gitignore` MUST include:** `build/`, `DerivedData/`, `Packages/ParsecKit/.build/`, `.swiftpm/`, `dist/`, `*.xcresult`, `.DS_Store`, `xcuserdata/`, `*.xcuserstate`, `docs/reference/palm-src/`, `Config/Local.xcconfig`. This MUST be in place **before the first push**.
 
 ### 6.2 Engine (ParsecEngine), MUST
 - **State.** Value types only. `GameState: Codable, Sendable, Equatable` holds: ruleset id, difficulty, day, `RNGState`, galaxy, commander and ship (including the optional cosmetic name), mercenaries, typed quest state, options, news, `phase`, event log, player intel, `cheatsUsed`, `reloadCount` and `ironman`.
@@ -244,7 +234,7 @@ Every subsystem below is specified in `docs/specs/<AREA>.md` with requirement ID
 2. **Link the package by editing `project.xcproj`.** A top-level `"packages": [{ "kind": "local", "path": "Packages/ParsecKit" }]` is accepted (verified). The product-to-target link syntax is **undocumented**, and `xcprojformatter` silently drops unknown keys, so neither it nor `-list -json` counts as proof.
    - **Proof** is a unit test in `SpaceTraderMacTests` that calls a `ParsecEngine` symbol and passes under `xcodebuild test`.
    - At most 6 attempts, with a git checkpoint before each.
-   - **Shortcut:** if the owner completed the pre-flight step (GOAL.md: adding the local package in Xcode), copy that canonical syntax to link the other products.
+   - **Shortcut:** if the owner completed the pre-flight step (adding the local package in Xcode), copy that canonical syntax to link the other products.
 3. **Fallback: xcodegen.** Write `project.yml` with `packages: { ParsecKit: { path: Packages/ParsecKit } }` and per-target `dependencies: - package: ParsecKit, product: ParsecEngine`. Generate the classic project, delete `project.xcproj`, and keep the target names.
 4. **Last resort: ask the owner.** Ask the owner to add the package in Xcode (File › Add Package Dependencies… › Add Local…). Print `BLOCKED: …` (§11). Never compile engine sources into the app target.
 
@@ -427,7 +417,7 @@ Don't start M(n+1) while the gate is red. Commit after every green step.
 
 | M | Scope | Exit criteria (shown in the transcript) |
 |---|---|---|
-| **M0** | Tooling and specs: the §6.3 ladder; the package skeleton (all targets, one passing test each); `.gitignore` (§6.1) first; `.swiftlint.yml`; all scripts (`final-check.sh` as a stub); fetch the Palm source and record its hash; re-confirm MOD-017; export the Apple skills (`xcrun mcpbridge run-agent skills export --output-dir .claude/skills`; on failure, note it and continue); `csharp-index.md`; spec skeletons plus full RNG/GAL/ECO/SHP/CRW/BNK; ALR.md (188 rows); RUL.md matrix; create the repo (`gh repo create megatih/parsec-merchant --public --source . --remote origin --push`, with description and topics). | `verify.sh` PASS. The app-side test calling `ParsecEngine` passes. `git check-ignore docs/reference/palm-src` succeeds. `gh repo view megatih/parsec-merchant` succeeds. |
+| **M0** | Tooling and specs: the §6.3 ladder; the package skeleton (all targets, one passing test each); `.gitignore` (§6.1) first; `.swiftlint.yml`; all scripts (`final-check.sh` as a stub); fetch the Palm source and record its hash; re-confirm MOD-017; `csharp-index.md`; spec skeletons plus full RNG/GAL/ECO/SHP/CRW/BNK; ALR.md (188 rows); RUL.md matrix; create the repo (`gh repo create megatih/parsec-merchant --public --source . --remote origin --push`, with description and topics). | `verify.sh` PASS. The app-side test calling `ParsecEngine` passes. `git check-ignore docs/reference/palm-src` succeeds. `gh repo view megatih/parsec-merchant` succeeds. |
 | **M1** | RNGs and vectors; Windows 2.01 tables; galaxy generation, placement, wormholes, mercenaries, start system; `pmsim dump-galaxy`; the harness (§8.4) with galaxy and RNG fixtures. | RNG and GAL tests green. Galaxy invariants hold over 1,000 seeds. The harness fixtures match (or the ADR fallback is recorded). |
 | **M2** | Economy and services (ECO, SHP, CRW, BNK), including all logic moved out of the forms. | ECO/SHP/CRW/BNK golden and harness tests green. Engine coverage ≥85%. |
 | **M3** | Travel, encounters (35 types), opponents, combat, police, arrest, escape pod, scooping, plunder, trade in orbit, very rare encounters, news, arrival pipeline. | TRV/ENC/CMB/POL/NEWS green. Fuzz clean on Windows 2.01. Engine coverage ≥90%. |
@@ -440,7 +430,7 @@ Don't start M(n+1) while the gate is red. Commit after every green step.
 | **M10** | Trade intelligence, the Logbook (log, statistics, achievements), flavor (templates plus Foundation Models). | INT/LOG/STAT/ACH/LLM green. Insights coverage ≥85%. With `-PMFlavor template` the app behaves identically. |
 | **M11** | ParsecArt (17 ship types, planets, glyphs, effects); the app icon via `make-icon.sh`: a Liquid Glass `.icon` bundle (layered PNGs plus `icon.json`) [verify format] with a full-bleed `.appiconset` fallback; ParsecAudio SFX, music and haptics; Sound settings. | Art and audio tests green. `actool` reports no icon warnings. Launching with audio on produces no runtime errors. |
 | **M12** | Polish: HIG, Liquid Glass and shortcut audit (UI-KEYS.md); Reduce Motion, Increase Contrast, Reduce Transparency and Differentiate Without Color; Text Size; full keyboard navigation; localization completeness (`xcodebuild -exportLocalizations`, plus a check that no catalog entry is `new` or `stale`); a pseudo-localization screenshot run; TipKit tips; performance pass; README screenshots (`PM_EXPORT_SCREENSHOTS=1`). | `verify.sh --ui` green, including flows 6 and 7. Localization check clean. |
-| **M13** | Release:<ul><li>README covering features, screenshots, rulesets, installation with "Open Anyway" steps (System Settings › Privacy & Security), build from source, credits and license; plus CHANGELOG.</li><li>`release.sh`: Release build signed to run locally (`CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=`, hardened runtime plus entitlements, no `--deep`), `codesign --verify --strict`, `ditto` to `dist/Parsec-Merchant-1.0.0.zip`, SHA-256.</li><li>Release-build smoke test: launch with `-PMScenario smoke`, which saves and loads in the sandbox and exits 0.</li><li>`gh release create v1.0.0`.</li><li>QA-REPORT.md and the full `final-check.sh`.</li></ul> | See §10 and GOAL.md. |
+| **M13** | Release:<ul><li>README covering features, screenshots, rulesets, installation with "Open Anyway" steps (System Settings › Privacy & Security), build from source, credits and license; plus CHANGELOG.</li><li>`release.sh`: Release build signed to run locally (`CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=`, hardened runtime plus entitlements, no `--deep`), `codesign --verify --strict`, `ditto` to `dist/Parsec-Merchant-1.0.0.zip`, SHA-256.</li><li>Release-build smoke test: launch with `-PMScenario smoke`, which saves and loads in the sandbox and exits 0.</li><li>`gh release create v1.0.0`.</li><li>QA-REPORT.md and the full `final-check.sh`.</li></ul> | See §10 and the initial project brief. |
 | **M14** | 1.1: planets and space (CPU-baked sphere-projected planets, Metal live Bridge planet, class taxonomy). Normative text: `docs/PRD-1.1.md` §6 M14. | `verify.sh --ui`; `bench-map.sh` ≤ 8 ms; `idle-cpu.sh` ≤ 5%; visual review row in QA-REPORT. |
 | **M15** | 1.1: stat-driven ships, sizing, endings and icon. Normative text: `docs/PRD-1.1.md` §6 M15. | `verify.sh --ui`; `make-icon.sh --check`; `idle-cpu.sh`; visual review row. |
 | **M16** | 1.1: pointer and touch first, keyboard complete (UI-POINTER.md). Normative text: `docs/PRD-1.1.md` §6 M16. | `verify.sh --ui`; touch checklist row. |
@@ -475,27 +465,9 @@ Don't start M(n+1) while the gate is red. Commit after every green step.
 - The release smoke test.
 - Clean-clone build.
 
-## 11. Operating rules for the autonomous agent
-1. **Each session:** read CLAUDE.md, then PROGRESS.md, then run `scripts/verify.sh --quick` (once it exists) and print the summary.
-2. **Small steps.** Commit when green with a conventional message. Tag and push at each milestone exit.
-3. **PROGRESS.md is the memory that survives context compaction.** After each step, record what was done, the next step, blockers, accepted assumptions and the last gate summary.
-4. **Don't guess rules.** Read the cited source and write the decision into the spec.
-5. **End every turn** with `Milestone Mx: <done>/<total> steps — gates <PASS|FAIL>`.
-6. **Blocker protocol.** Only the owner can resolve:
-   - the package link after the full ladder,
-   - UI-automation permission,
-   - anything that needs a paid account.
-   
-   For these, record it under Blockers in PROGRESS.md, print `BLOCKED: <exactly what is needed>`, and **keep doing every unblocked task** (other milestones' engine work, specs, tests). A blocker means "not yet", never "impossible". Decide everything else yourself and record an ADR.
-7. **Never:**
-   - weaken, skip or delete gates or tests, or change thresholds except as scheduled in §8;
-   - use original art or commit reference sources;
-   - use `.popover`;
-   - add third-party dependencies;
-   - commit build products, secrets or Apple skills;
-   - force-push `main`.
-8. **Prefer well-established SwiftUI APIs.** For new macOS 27 APIs, consult `.claude/skills/` and record an ADR.
-9. **Don't move the mouse or keyboard** during non-UI steps. UI tests run only in `--ui` mode.
+## 11. Development conventions
+
+See [Contributing](../CONTRIBUTING.md) for the current development and release workflow.
 
 ## 12. Risks
 | Risk | Mitigation |

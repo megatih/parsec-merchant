@@ -278,13 +278,13 @@ nonisolated enum ArtAdapters {
         ShipArtInput(kind: shipKind(type), stats: shipStats(spec: spec), role: .yard, liverySeed: liverySeed)
     }
 
-    /// The designer draft's live preview: the chosen class style's design, shaped by the draft's statistics (ART-SHIP-002).
-    static func designInput(_ design: ShipDesign, style: ShipType, price: Int, liverySeed: UInt64? = nil) -> ShipArtInput {
+    /// The designer draft's live preview: generated from the same capacities retained on the purchased ship (ART-SHIP-002).
+    static func designInput(_ design: ShipDesign, price: Int, liverySeed: UInt64? = nil) -> ShipArtInput {
         let stats = ShipArtStats(sizeClass: design.size.rawValue, cargoBays: design.cargoBays, weaponSlots: design.weaponSlots,
                                  shieldSlots: design.shieldSlots, gadgetSlots: design.gadgetSlots, crewQuarters: design.crewQuarters,
                                  fuelTanks: design.fuelTanks, hullStrength: design.hull, priceTier: ShipArtStats.priceTier(price: price),
                                  techTier: 7)
-        return ShipArtInput(kind: .custom, stats: stats, role: .yard, liverySeed: liverySeed, style: shipKind(style))
+        return ShipArtInput(kind: .custom, stats: stats, role: .yard, liverySeed: liverySeed)
     }
 }
 

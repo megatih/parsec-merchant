@@ -14,7 +14,13 @@ struct BridgePanel<Content: View>: View {
         content()
             .padding(PMSpace.s * scale)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(PMColor.panel, in: RoundedRectangle(cornerRadius: PMRadius.panel * scale))
+            .background {
+                if identifier == BridgeID.system {
+                    BerthWindow()
+                } else {
+                    InstrumentBacking(opacity: 1)
+                }
+            }
             .overlay {
                 RoundedRectangle(cornerRadius: PMRadius.panel * scale)
                     .strokeBorder(PMColor.border(increaseContrast: prefs.increaseContrast),

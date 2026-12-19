@@ -1,19 +1,6 @@
 # Parsec Merchant 2.0: interface revamp PRD
 
-> **What this is.** The complete specification for release 2.0.0: a new interface, new procedural ships, portraits and endings, on unchanged game rules. It extends `docs/PRD.md` and `docs/PRD-1.1.md` and wins where they differ. Milestones M18–M28.
->
-> **Who reads it.** An autonomous agent with no memory of earlier sessions and nobody to ask. Every decision is made here. Where this file says "assumption", act on it; do not stop to confirm.
->
-> **Words.** MUST is a hard requirement. SHOULD may be deviated from only with an ADR in `docs/adr/`. Paths without a prefix are relative to the repository root. `APP/` means `SpaceTraderMac/`, `PA/` means `Packages/ParsecKit/Sources/ParsecArt/`.
-
-## 0. Running it (owner)
-
-1. Pre-flight: `git status` is clean on `main`, `gh auth status` succeeds, and macOS has granted UI-automation permission to the terminal (needed for `scripts/verify.sh --ui`).
-2. Start the run with:
-   `/goal Implement docs/PRD-UI-Revamp.md from M18 to M28. Done when one turn shows the unedited output of scripts/final-check.sh ending with "FINAL CHECK 10/10 PASS" and "EXIT=0" on a clean tree whose HEAD equals origin/main and is tagged v2.0.0.`
-3. Approved in advance: pushing to `origin/main`, pushing tags `m18-done`…`m28-done` and `v2.0.0`, and publishing the GitHub release `v2.0.0` with `scripts/release.sh`.
-
----
+> Historical release specification. For 3.0, see [current implementation](design/FlightArt.md), [release checks](QA-REPORT.md) and [contributor guidance](../CONTRIBUTING.md). The rules, save format and protected planet rendering remain in force.
 
 ## 1. Summary, goals, non-goals, protected assets
 
@@ -97,7 +84,7 @@ Consequences:
 - `APP/Art/ArtAdapters.swift` is shared with ships and may be edited, but its `planetInput` function and `SystemText.planetLabel` MUST keep their behaviour (covered by PROT-003).
 - The endings (`PA/Scenes/Endings.swift`) are **not** protected. The owner decided on 2026-11-19 that all four endings are redesigned (§5.3).
 
-**Game-logic freeze (not art, but equally off-limits):** `Packages/ParsecKit/Sources/ParsecEngine`, `Sources/ParsecInsights`, `Sources/ParsecPersistence` and their test targets `Tests/ParsecEngineTests`, `Tests/ParsecInsightsTests`, `Tests/ParsecPersistenceTests`, `Tests/ParsecScenarioTests`, the shared `Tests/Fixtures`, and `Sources/pmsim`, are byte-identical to tag `v1.1.0`. The reference sources in `/Users/megatih/Downloads/SpaceTraderSource201` and `docs/reference/` stay read-only as before.
+**Game-logic freeze (not art, but equally off-limits):** `Packages/ParsecKit/Sources/ParsecEngine`, `Sources/ParsecInsights`, `Sources/ParsecPersistence` and their test targets `Tests/ParsecEngineTests`, `Tests/ParsecInsightsTests`, `Tests/ParsecPersistenceTests`, `Tests/ParsecScenarioTests`, the shared `Tests/Fixtures`, and `Sources/pmsim`, are byte-identical to tag `v1.1.0`. The reference sources in `$PM_CSHARP_SOURCE` and `docs/reference/` stay read-only as before.
 
 - **PROT-001** {M18} `scripts/protected-check.sh` exits 0 only if `git diff --exit-code 296ad2c6729fa626fd826b44f112ac2c959eb870 -- <every path in lists A, B, C>` reports nothing and every listed path exists.
 - **PROT-002** {M18} `scripts/logic-frozen.sh` exits 0 only if `git diff --exit-code v1.1.0 -- <the frozen package paths above>` reports nothing and the behaviour fingerprints of §8.2 match.
@@ -911,7 +898,7 @@ All four ending scenes are redrawn in the realistic style, in `PA/Scenes/Endings
 | Scripts | `scripts/protected-check.sh`, `scripts/logic-frozen.sh`; edits to `verify.sh`, `final-check.sh`, `release.sh`, `spec-trace.sh`, `export-screenshots.sh` | — |
 | Specs | `docs/specs/UI-BRIDGE.md` (UI-BRG, UI-SB), `UI-NAV.md` (UI-NAV, UI-PG, UI-FAIR), `UI-DESIGN.md` (UI-DS, UI-HIG), `ART-SHIP.md`, `ART-FACE.md`, `ART-END.md`, `PROT.md`; rewrites in `UI-SHELL.md`, `UI-ENC.md`, `UI-KEYS.md`, `MENU.md`, `UI-POINTER.md`, `MAP.md`, `A11Y.md`, `ART.md` | retired IDs |
 
-Synchronized folders mean new files need no project-file edit. If the project file must change, back it up with git first (CLAUDE.md).
+Synchronized folders mean new files need no project-file edit. If the project file must change, back it up with git first (CONTRIBUTING.md).
 
 ### 6.3 Identifiers and old specs
 
@@ -950,7 +937,7 @@ Order and dependencies: M18 → M19 → M20 → M21 → M22 → M23 → M24 → 
 5. `PlanetFrozenTests.swift` (PROT-003): fingerprints of `PlanetRenderer.image` for 10 planet classes × 2 seeds × LODs mini, still and hero, of `PlanetOverlayArt` for 3 inputs, and of the app's `planetInput` mapping for 5 systems of seed 1001 (app test). Record the values from the first run as literals.
 6. Create the new spec files with every requirement of this PRD, each tagged with its milestone.
 7. `scripts/final-check.sh`: `TAG=v2.0.0`, `ASSET=Parsec-Merchant-2.0.0.zip`, milestone regex `M([0-9]|1[0-9]|2[0-8])` and count 29, new checks 9 (`scripts/protected-check.sh`) and 10 (`scripts/logic-frozen.sh`), summary `FINAL CHECK n/10 PASS`. Required QA-REPORT rows: keep the 17 existing ones and add "Bridge layout", "Ship liveries", "Portraits", "Endings", "Keyboard-only loop". `scripts/release.sh`: `VERSION="2.0.0"`. `MARKETING_VERSION` 2.0.0 in `project.xcproj`.
-8. `CLAUDE.md`: add this PRD to "Source of truth" (it wins for M18–M28), the two new scripts to "Commands", `--ui` at the end of M21–M28, and the protected list pointer.
+8. `CONTRIBUTING.md`: add this PRD to "Source of truth" (it wins for M18–M28), the two new scripts to "Commands", `--ui` at the end of M21–M28, and the protected list pointer.
 
 **Exit checks.** `scripts/verify.sh` → `ALL GATES PASSED`; `scripts/protected-check.sh; echo $?` → 0; `scripts/logic-frozen.sh; echo $?` → 0; `git diff --stat v1.1.0 -- SpaceTraderMac Packages/ParsecKit/Sources` shows only the two UI commits already on `main` plus the version bump.
 
@@ -1111,23 +1098,6 @@ The work is done when this single condition holds:
 13. The MacBook Neo's default scaled mode is assumed to be exactly 2× (1204 × 753 pt); Apple publishes only its pixel size. The minimum window is derived from the content budget and merely checked against that display, so it stands either way.
 14. The dock bar and the status bar are at the top of the window, following the HIG's advice for macOS against controls and critical information at the bottom edge.
 
-### 10.3 Working rules
-
-- Everything in `CLAUDE.md`, `docs/PRD.md` §11 and `docs/PRD-1.1.md` §8 applies: no weakened, skipped or deleted gates or tests except the rewrites this file names (each replaced in the same commit); evidence over claims; small green conventional commits; no `.popover`; SPDX headers; every string localized; every interactive view identified; `/usr/bin/grep`; no pointer or keyboard use outside `--ui` runs; ignore `.claude/worktrees/`.
-- Do not edit a file in §1.4. If a task seems to need it, the task is wrong: find another way and note it in `PROGRESS.md`.
-- Do not add features, rules or information beyond this file. Do not refactor engine-facing code that the revamp does not touch.
-- Reuse before writing: the helpers listed in PRD-1.1 §8, plus `TradeIntel`, `IntelSnapshot`, `MenuRules`, `ReasonText`, `ColorSignal`, `PointerButtonStyle`, `ArtSnapshot`, `UISurfaceCatalog`.
-- For new macOS 27 SwiftUI APIs consult `.claude/skills/` (swiftui-whats-new-27, swiftui-specialist) and record an ADR.
-- Blockers: `docs/PRD.md` §11.6. Record, print `BLOCKED: …`, continue with unblocked work. Design questions are never blockers: this file or its assumptions decide.
-- End every turn with `Milestone Mx: <done>/<total> steps — gates <PASS|FAIL>`.
-
-### 10.4 Start or resume
-
-1. Read `CLAUDE.md`, `PROGRESS.md`, then this file's section for the current milestone and §1.4.
-2. `git status`, `git log --oneline -15`.
-3. `scripts/verify.sh --quick` and print its summary.
-4. Continue from "Next step" in `PROGRESS.md`; update it after every step.
-
-### 10.5 Research appendix
+### 10.3 Research appendix
 
 Sources, with what was read on the page and what could not be verified, are in `docs/research/10-ui-revamp-research.md`. The codebase audit is `docs/research/09-ui-audit.md`. Mechanics are cited from the repository's own sources and specs, which stay the ground truth.

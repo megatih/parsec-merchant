@@ -14,17 +14,20 @@ struct EquipmentPage: View {
         GamePage(section: .outfitter) {
             if let state = session.state {
                 let model = OutfitterModel.make(state: state)
-                PMFitScroll {
-                    VStack(alignment: .leading, spacing: PMSpace.s * scale) {
-                        if !model.hasEquipmentForSale {
-                            PMNote(text: "No equipment for sale here.", tone: .info, identifier: "outfitter.nothingForSale")
+                VStack(alignment: .leading, spacing: PMSpace.s * scale) {
+                    PMFitScroll {
+                        VStack(alignment: .leading, spacing: PMSpace.s * scale) {
+                            if !model.hasEquipmentForSale {
+                                PMNote(text: "No equipment for sale here.", tone: .info, identifier: "outfitter.nothingForSale")
+                            }
+                            HStack(alignment: .top, spacing: PMSpace.s * scale) {
+                                ForEach(model.groups) { g in group(g, state: state) }
+                            }
+                            .fixedSize(horizontal: false, vertical: true)
                         }
-                        HStack(alignment: .top, spacing: PMSpace.s * scale) {
-                            ForEach(model.groups) { g in group(g, state: state) }
-                        }
-                        .fixedSize(horizontal: false, vertical: true)
-                        shipPanel(model, state: state)
                     }
+                    // Keep the ship and sell target visible when there are more fittings than will fit.
+                    shipPanel(model, state: state).fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
@@ -141,7 +144,7 @@ struct EquipmentPage: View {
     private func shipPanel(_ model: OutfitterModel, state: GameState) -> some View {
         PMPanel("Your Ship", identifier: "outfitter.ship") {
             HStack(spacing: PMSpace.m * scale) {
-                ShipPortrait(input: ArtAdapters.playerShipInput(state))
+                HullInspection(input: ArtAdapters.playerShipInput(state))
                     .frame(maxWidth: .infinity)
                     .frame(height: 150 * scale)
                 // UI-PTR-010: the sell well: drop an installed item here to sell it (the slot's Sell button is the click path).

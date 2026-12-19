@@ -70,7 +70,7 @@ Coupling to remember: the endings, the app icon, the achievement emblems (`ShipA
 - **Source audits in tests:** no `.popover`, glass only in three files, every `.disabled` has a `.help`, pointer targets of 36 pt, localization rules, identifier pattern.
 - **Art tests:** no golden images. Tests render twice and compare SHA-256 fingerprints (`Packages/ParsecKit/Tests/ParsecArtTests/ArtSnapshot.swift`).
 - **Layout tests:** `LargestTextSizeUITests` checks clipping at the minimum window with the largest Text Size.
-- **Build and test commands:** see `CLAUDE.md`.
+- **Build and test commands:** see `CONTRIBUTING.md`.
 
 ## 6. Usability problems
 

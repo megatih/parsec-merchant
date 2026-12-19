@@ -1,7 +1,7 @@
 # BNK: Bank, debt, insurance, daily costs and worth
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `[M]` Modern, `[W]` Windows 2.01, `[P]` Palm 1.2.2.
-> C# paths are relative to `/Users/megatih/Downloads/SpaceTraderSource201`. Palm paths are relative to `docs/reference/palm-src/`.
+> C# paths are relative to `$PM_CSHARP_SOURCE`. Palm paths are relative to `docs/reference/palm-src/`.
 > **Modern = Windows 2.01 plus the closed MOD list (PRD §4.3).** A Windows quirk that no MOD entry fixes is tagged `[M][W]`.
 > All amounts are integer credits (Int32 in C#, `long` (32-bit) on Palm). C# insurance uses `double` arithmetic with a final truncating `(int)` cast. Per MOD-021, Modern keeps that double formula and truncates explicitly.
 > `[verify]` marks a statement that could not be confirmed fully from the source.

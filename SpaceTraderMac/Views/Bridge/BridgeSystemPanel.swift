@@ -27,13 +27,14 @@ struct BridgeSystemPanel: View {
                         services
                         notices
                     }
+                    .background(PMColor.panel)
                 }
             }
         }
     }
 
     private func planet(_ model: SystemCardModel) -> some View {
-        PlanetHero(input: ArtAdapters.planetInput(system: model.index, state: state, showPressure: true))
+        PlanetPortrait(input: ArtAdapters.planetInput(system: model.index, state: state, showPressure: true))
             .clipShape(RoundedRectangle(cornerRadius: PMRadius.control * scale))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(SystemText.planetLabel(model)))

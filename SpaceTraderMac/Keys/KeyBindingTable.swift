@@ -36,6 +36,8 @@ nonisolated struct KeyActionID: RawRepresentable, Hashable, Sendable, Comparable
     /// The main window's Esc, routed by `EscapeRouter` (levels 3–8).
     static let escape = KeyActionID("window.escape")
     static let encounterDefault = KeyActionID("encounter.defaultAction")
+    static let visitPort = KeyActionID("port.visit")
+    static let flightCamera = KeyActionID("flight.camera")
     static let transitSkip = KeyActionID("transit.skip")
 
     /// A sheet or dialog button (§2.3).
@@ -260,6 +262,12 @@ nonisolated enum WindowKeys {
                        titleKey: "Welcome: Quick Start"),
             KeyBinding(action: .menu(.newGame), shortcut: returnKey, context: .mainWindow(.gameOver), owner: .view(.gameOverCard),
                        titleKey: "Game over: New Game…"),
+            KeyBinding(action: .visitPort, shortcut: MenuShortcut("p", [.command, .option]), context: .mainWindow(.docked),
+                       owner: .view(.windowRoot), titleKey: "Look out across the port"),
+            KeyBinding(action: .flightCamera, shortcut: MenuShortcut("v", [.command, .option]), context: .transit,
+                       owner: .view(.transit), titleKey: "Switch between automatic, cockpit and exterior views"),
+            KeyBinding(action: .flightCamera, shortcut: MenuShortcut("v", [.command, .option]), context: .encounter,
+                       owner: .view(.encounterView), titleKey: "Switch between automatic, cockpit and exterior views"),
             KeyBinding(action: .transitSkip, shortcut: returnKey, context: .transit, owner: .view(.transit), titleKey: "Transit: Skip"),
             KeyBinding(action: .transitSkip, shortcut: escapeKey, context: .transit, owner: .view(.windowRoot), titleKey: "Transit: Skip"),
             KeyBinding(action: .menu(.encounterStop), shortcut: escapeKey, context: .encounter, owner: .view(.windowRoot),

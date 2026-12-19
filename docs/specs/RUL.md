@@ -6,7 +6,7 @@
 >
 > **Engine rule (hard).** Every row below is exposed as data on `Ruleset` (`tables`, `flags: RuleFlags`, `content: ContentPacks`, `rngKind`). Engine systems read the flag or content value; they **never** branch on `ruleset.id`.
 >
-> **Reading the tables.** Each value column names the behaviour that ruleset uses. Unless a row cites a MOD or the PRD "kept as designed" list, **Modern equals Windows 2.01** (PRD §4.3). Sources: C# lines are in `/Users/megatih/Downloads/SpaceTraderSource201` (`File.cs:line`); Palm citations are `Src/File.c:Function` (or `Src/spacetrader.h:MACRO`) in the local Palm 1.2.2 copy. Every value was re-read in the source on 2026-11-16; anything that could not be confirmed is marked **[verify]**. Research docs 01/04 and their QA ERRATA were the starting checklist; discrepancies found while verifying are listed at the end.
+> **Reading the tables.** Each value column names the behaviour that ruleset uses. Unless a row cites a MOD or the PRD "kept as designed" list, **Modern equals Windows 2.01** (PRD §4.3). Sources: C# lines are in `$PM_CSHARP_SOURCE` (`File.cs:line`); Palm citations are `Src/File.c:Function` (or `Src/spacetrader.h:MACRO`) in the local Palm 1.2.2 copy. Every value was re-read in the source on 2026-11-16; anything that could not be confirmed is marked **[verify]**. Research docs 01/04 and their QA ERRATA were the starting checklist; discrepancies found while verifying are listed at the end.
 >
 > **Notation.** `D` = difficulty (Beginner 0 … Impossible 4); `rec` = police record score; `rand(n)` = uniform integer in `[0, n)`; `floor`/`trunc` = integer truncation as in the source. Requirement IDs in tables are plain text; the bold IDs live in the Requirements section.
 

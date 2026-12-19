@@ -1,16 +1,16 @@
 # QA: Independent Review of the PRD Package
 
-> Independent review 2026-11-16 of PRD v1.0, UX-VISION, CLAUDE.md and GOAL.md. All Critical and Major findings are resolved in PRD v1.1, UX-VISION, CLAUDE.md and GOAL.md (owner decision: differential harness allowed, D6). GameController support was deferred out of v1.
+> Independent review 2026-11-16 of PRD v1.0, UX-VISION, the original development notes. All Critical and Major findings are resolved in PRD v1.1, UX-VISION, the original development notes (owner decision: differential harness allowed, D6). GameController support was deferred out of v1.
 
 ---
 
-## Plan review: Parsec Merchant (GOAL.md, CLAUDE.md, PROGRESS.md, docs/PRD.md, docs/design/UX-VISION.md, research 01–06)
+## Plan review: Parsec Merchant (PROGRESS.md, docs/PRD.md, docs/design/UX-VISION.md, research 01–06)
 
 I edited nothing. All my experiments ran in copies inside the scratchpad, and I deleted them afterwards except `goal.txt`.
 
 **What I checked locally:**
 - **Toolchain:** Xcode 27.2, Swift 6.4.2, xcodegen 2.46.0, swiftlint 0.65.1, gh 2.x logged in. `xcprojformatter` and `mcpbridge run-agent skills export --output-dir` both exist.
-- **Template build:** the template builds and tests headlessly. It is signed with "Apple Development … (W23HRVT3KD)", team FVX2F2KV5M, and took about 13 s.
+- **Template build:** the template builds and tests headlessly. It took about 13 s.
 - **SwiftPM in Swift 6.4:** `.treatAllWarnings(as: .error)` works, and `swift test --enable-code-coverage` writes `.build/debug/codecov/ParsecKit.json`.
 
 ---
@@ -44,7 +44,7 @@ I edited nothing. All my experiments ran in copies inside the scratchpad, and I 
 - Don't hard-code `ParsecKitPackageTests.xctest`. Swift 6.4 builds one `.xctest` per test target (verified), so that path no longer exists.
 
 **C4. M8 needs UI tests but the gate never runs them there.**
-- The M8 exit requires "UI flow 5 green", but GOAL.md and PRD §8.1 run `--ui` only at M7, M9, M12 and M13.
+- The M8 exit requires "UI flow 5 green", but the initial project brief and PRD §8.1 run `--ui` only at M7, M9, M12 and M13.
 - **Fix:** add M8 to both lists, or make the GOAL say "wherever PRD §8.1 requires it" and list M8 in the PRD.
 
 **C5. The completion evaluator may lose evidence to context compaction.**
@@ -61,7 +61,6 @@ I edited nothing. All my experiments ran in copies inside the scratchpad, and I 
   - `.swiftpm/`
   - `dist/` (the release zip)
   - `*.xcresult`
-  - `.claude/skills/`
   - `docs/reference/palm-src/`
 - M12 has a UI test write `docs/screenshots/`. If that runs inside `verify.sh --ui`, the PNGs are regenerated with different bytes after the final commit.
 - The Palm `Rsc/` folder fetched into `docs/reference/palm-src/` contains original bitmaps:
@@ -85,19 +84,6 @@ I edited nothing. All my experiments ran in copies inside the scratchpad, and I 
   - Best of all, add a pre-flight step for the owner (30 s in Xcode): File › Add Package Dependencies › Add Local, link ParsecEngine to the app, commit. The JSON then shows the canonical syntax for adding the other products (ParsecPersistence, ParsecInsights, ParsecArt).
   - Also: in xcodegen `project.yml` the syntax is `packages: ParsecKit: {path: Packages/ParsecKit}`. `XCLocalSwiftPackageReference` is a pbxproj object name, not yml.
 
-**C8. Blockers lead to loops or an "impossible" verdict.**
-- A turn that ends asking for UI-automation permission gets judged "not met", re-prompted, and burns turns. It may also be judged "impossible".
-- **Fix:**
-  - Add pre-flight owner steps before `/goal`:
-    1. `gh auth setup-git`. git has only the Xcode `osxkeychain` helper and no token, so `git push` and `gh repo create --push` may hang.
-    2. Run the template UI test once and grant the Accessibility/Automation prompts.
-    3. Link the package (C7).
-    4. Disable screen lock and run `caffeinate -dimsu`.
-    5. Answer the open decisions (Major #1).
-  - In the GOAL, say blockers mean "not yet, never impossible" and that the agent should keep doing unblocked work.
-
----
-
 ### MAJOR
 
 **Gaps against the owner's request**
@@ -120,7 +106,7 @@ I edited nothing. All my experiments ran in copies inside the scratchpad, and I 
    - **Localization completeness:** parse `Localizable.xcstrings` for `"state":"new"` or `stale`, or use `xcodebuild -exportLocalizations`.
    - **Economy sanity:** a greedy-trader `pmsim` bot reaches the moon within N days under every ruleset.
    - **Real tests for `[UI]` IDs:** require each `[UI]` ID to be referenced by an XCUITest or app test, or by a QA-REPORT row with a screenshot. Today they are untested.
-4. **Fidelity has no differential oracle.** `dotnet` isn't installed and CLAUDE.md forbids compiling the C# source. Ask the owner now whether a copy outside the repo may be compiled as a headless harness (with WinForms stubs) to produce golden vectors. It's the biggest single fidelity lever. Otherwise, write "hand-computed goldens only" into the PRD as an accepted risk.
+4. **Fidelity has no differential oracle.** `dotnet` isn't installed and CONTRIBUTING.md forbids compiling the C# source. Ask the owner now whether a copy outside the repo may be compiled as a headless harness (with WinForms stubs) to produce golden vectors. It's the biggest single fidelity lever. Otherwise, write "hand-computed goldens only" into the PRD as an accepted risk.
 
 **Gates that can't be verified or run as written**
 
@@ -166,8 +152,7 @@ I edited nothing. All my experiments ran in copies inside the scratchpad, and I 
 
 **Contradictions between documents**
 
-19. **Apple skills export directory:** research 06 says `.claude/skills-apple`, the PRD says `.claude/skills`.
-20. **Audio launch argument:** research 06 says `-PMAudio on`, the PRD and CLAUDE.md say `-PMAudio off`.
+20. **Audio launch argument:** research 06 says `-PMAudio on`, the PRD and CONTRIBUTING.md say `-PMAudio off`.
 21. **AlertType count:** the docs say "~149 AlertTypes", but Enums.cs has 188 cases.
 22. **M4 scope:** research 06 says "all 46 types", the PRD says "about fifteen chains". Clarify that it's 46 SpecialEventTypes grouped into about 15 chains.
 23. **Skill points:** UX §11 says "20 points, each 1–10". The C# UI gives 16 to distribute (each skill starts at 1, total 20).
@@ -217,29 +202,3 @@ I edited nothing. All my experiments ran in copies inside the scratchpad, and I 
 - **GameController support** for encounter keys and menus.
 - **A Dock tile progress bar** during transit.
 - **Use real TipKit** rather than "TipKit-style" tips.
-
----
-
-### Proposed GOAL condition (2,396 characters; saved to `/private/tmp/claude-501/-Users-megatih-Documents-XcodeProjects-SpaceTraderMac/41153429-8b01-41f4-b2f9-1edc30fcbfec/scratchpad/goal.txt`)
-
-```
-/goal Build "Parsec Merchant", the native macOS 27 remake of Space Trader, in this repo as specified by docs/PRD.md (normative) and docs/design/UX-VISION.md. CLAUDE.md is project memory; docs/research/01-06 are inputs; /Users/megatih/Downloads/SpaceTraderSource201 is read-only.
-Every turn: (1) read PROGRESS.md and continue from "Next step"; (2) work milestones M0→M13 in order (PRD §9), spec-first (IDs in docs/specs, tests named by ID, then code); (3) run scripts/verify.sh (with --ui wherever PRD §8.1 requires it) and paste its PASS/FAIL lines plus "EXIT=<code>"; (4) commit when green; at each milestone exit tag mN-done and push; (5) update PROGRESS.md; (6) end with one line: "Milestone Mx: <done>/<total> steps — gates <PASS|FAIL>".
-Hard constraints (PRD §2, §3, §11): three rulesets (Modern default, Windows 2.01, Original Palm 1.2.2); all-new vector art, zero original images; GPL-2.0-or-later headers and credits; Swift 6, zero warnings; no third-party dependencies; no .popover; ParsecEngine pure, deterministic, UI-free; never weaken, skip or delete gates or tests, and never edit a gate's thresholds except as scheduled in PRD §8.
-Blockers: if something truly needs the owner (UI-automation permission, package linking after the §6.3 ladder, a paid account), record it under Blockers in PROGRESS.md, print "BLOCKED: <what is needed>", and keep doing any unblocked work. A blocker means "not yet", never "impossible".
-Done: the goal is met only when a single turn, after all of M0–M13 are checked, shows the complete unedited output of the committed script scripts/final-check.sh, which prints one PASS/FAIL line for each check below and ends with "FINAL CHECK 6/6 PASS" and "EXIT=0". Evidence from earlier turns, summaries or paraphrases do not count.
-1. scripts/verify.sh --ui ends with "ALL GATES PASSED", exit 0, on the current HEAD.
-2. PROGRESS.md has all 14 milestones M0–M13 marked [x] and no open blockers.
-3. gh release view v1.0.0 --repo megatih/parsec-merchant lists Parsec-Merchant-1.0.0.zip.
-4. docs/QA-REPORT.md contains every PRD §10 item, each marked ✓, and no ✗ or TODO.
-5. The release zip, downloaded with gh release download into a new temp folder and unzipped with ditto, launches with open -n; pgrep -f finds that exact path; it is then quit.
-6. git status --porcelain prints nothing and git rev-parse HEAD equals git rev-parse origin/main.
-```
-
-Optionally add "or stop after 600 turns" as a cost bound. Pair this with PRD edits for C1–C4, C6, M8 `--ui` and the coverage and spec-trace schedules, plus a "Pre-flight (owner)" section in GOAL.md:
-1. `gh auth setup-git`
-2. Grant UI-test permissions
-3. Link the package in Xcode
-4. Disable screen lock
-5. Answer the open decisions: Moon-girl ending, bug dispositions #6/#9/#14/#15, and permission for a dotnet differential harness
-

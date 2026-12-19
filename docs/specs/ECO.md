@@ -2,7 +2,7 @@
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. Tags: `[M]` Modern, `[W]` Windows 2.01, `[P]` Palm 1.2.2. A bullet carries only the tags of rulesets for which the statement holds; differing values get separate bullets.
 > Milestones: Windows 2.01 baseline and shared behaviour {M2}; Palm-only and Modern-only variants {M5}; preview/command API {M2}.
-> C# sources are relative to `/Users/megatih/Downloads/SpaceTraderSource201`; Palm sources are `docs/reference/palm-src/Src/…`. Every number below was re-read from those lines on 2026-11-16. Items marked [verify] could not be confirmed from source alone.
+> C# sources are relative to `$PM_CSHARP_SOURCE`; Palm sources are `docs/reference/palm-src/Src/…`. Every number below was re-read from those lines on 2026-11-16. Items marked [verify] could not be confirmed from source alone.
 > Integer arithmetic: `/` is truncating integer division (Swift, C#, C agree). `GetRandom(n)` = uniform `0..n-1`; `GetRandom(a,b)` = uniform `a..b-1` (one RNG draw each; C# `rand.Next`, Palm `SysRandom(0)%n`).
 
 ## 1. Reference data

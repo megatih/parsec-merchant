@@ -1,7 +1,7 @@
 # CRW: Crew, skills and commander
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `[M]` Modern, `[W]` Windows 2.01, `[P]` Palm 1.2.2.
-> C# paths are relative to `/Users/megatih/Downloads/SpaceTraderSource201`. Palm paths are relative to `docs/reference/palm-src/`.
+> C# paths are relative to `$PM_CSHARP_SOURCE`. Palm paths are relative to `docs/reference/palm-src/`.
 > **Modern = Windows 2.01 plus the closed MOD list (PRD §4.3).** A Windows quirk that no MOD entry fixes is tagged `[M][W]` and needs a keep row in RUL.md.
 > Skill indices are Pilot 0, Fighter 1, Trader 2, Engineer 3 (Enums.cs:594). Difficulty is Beginner 0, Easy 1, Normal 2, Hard 3, Impossible 4 (Enums.cs:320; Palm: Src/spacetrader.h:75-80).
 > `[verify]` marks a statement that could not be confirmed fully from the source.

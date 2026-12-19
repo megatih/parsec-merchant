@@ -8,4 +8,4 @@ Parsec Merchant is based on Space Trader by Pieter Spronck.
 - **Jay French**: Space Trader for Windows 2.01 (C# port).
 - **David Pierron**: additional coding.
 
-Parsec Merchant is free software under the GNU General Public License, version 2 or later. All artwork is new and generated in code; none of the original Space Trader pictures are used. See **Credits & License** in the Help menu.
+Parsec Merchant is free software under the GNU General Public License, version 2 or later. This edition combines original ImageGen artwork with Blender models, Metal effects and procedural planets. It uses no original Space Trader pictures. See **Credits & License** in the Help menu.

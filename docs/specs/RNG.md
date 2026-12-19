@@ -3,7 +3,7 @@
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. Ruleset tags: [M] Modern, [W] Windows 2.01, [P] Original Palm 1.2.2.
 > - A bullet with several ruleset tags carries the milestone of its earliest ruleset. Palm and Modern must satisfy it by M5.
 > - Sources:
->   - C#: `/Users/megatih/Downloads/SpaceTraderSource201` (cited as `File.cs:line`).
+>   - C#: `$PM_CSHARP_SOURCE` (cited as `File.cs:line`).
 >   - Palm: `docs/reference/palm-src/Src` (cited as `Src/File.c:Function`).
 >   - .NET: the reference source <https://referencesource.microsoft.com/#mscorlib/system/random.cs> and, for modern .NET, `src/libraries/System.Private.CoreLib/src/System/Random.Net5CompatImpl.cs` in <https://github.com/dotnet/runtime>.
 > - `[verify]` marks a value that can't be confirmed from the available sources. Each one must be closed, or logged as an accepted assumption, by the end of M5 (PRD §9).

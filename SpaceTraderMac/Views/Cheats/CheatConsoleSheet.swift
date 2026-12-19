@@ -11,7 +11,11 @@ struct CheatConsoleSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Cheat Console").pmFont(.title).accessibilityAddTraits(.isHeader)
+            Label("Cheat Console", systemImage: "terminal")
+                .pmFont(.title).foregroundStyle(PMColor.caution).accessibilityAddTraits(.isHeader)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(PMSpace.m)
+                .background { Plate(.rooms).overlay(PMColor.space.opacity(0.77)) }
             Label {
                 Text("Cheats are on. This game is flagged and stays off the high-score table.")
             } icon: {

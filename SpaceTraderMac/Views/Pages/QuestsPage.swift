@@ -60,11 +60,17 @@ private struct QuestPanel: View {
 
     var body: some View {
         PMPanel(identifier: AXID.Quests.entry(card.index)) {
-            Text(QuestText.title(for: card.entry.kind, state: state))
-                .pmFont(.valueLarge)
-                .foregroundStyle(PMColor.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
+            HStack(spacing: PMSpace.m * scale) {
+                QuestIllustration(kind: card.entry.kind, state: state)
+                    .frame(width: 88 * scale, height: 60 * scale)
+                    .clipShape(RoundedRectangle(cornerRadius: PMRadius.control))
+                    .accessibilityHidden(true)
+                Text(QuestText.title(for: card.entry.kind, state: state))
+                    .pmFont(.valueLarge)
+                    .foregroundStyle(PMColor.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+            }
             if let steps = card.steps { stepsView(steps) }
             if let days = card.entry.daysLeft, let span = card.deadlineSpan {
                 PMGauge(label: "Deadline", fraction: Double(days) / Double(max(1, span)),

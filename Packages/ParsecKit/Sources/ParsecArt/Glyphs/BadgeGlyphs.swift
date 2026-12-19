@@ -141,11 +141,19 @@ public struct AchievementBadgeArt: View {
                 rim = rim.saturation(0)
                 field = field.saturation(0).shade(0.9)
             }
-            ctx.fill(hex, with: .linearGradient(Gradient(colors: [rim.shade(1.3).color, rim.shade(0.7).color]), startPoint: o,
+            ctx.fill(hex, with: .linearGradient(Gradient(colors: [rim.shade(0.65).color, rim.shade(1.55).color,
+                                                                       rim.shade(0.76).color, rim.shade(1.28).color, rim.shade(0.52).color]),
+                                                startPoint: o,
                                                 endPoint: CGPoint(x: o.x + side, y: o.y + side)))
-            ctx.fill(inner, with: .color(field.color))
+            ctx.fill(inner, with: .radialGradient(Gradient(colors: [field.shade(2).color, field.color, .black]),
+                                                  center: CGPoint(x: size.width / 2, y: size.height / 2), startRadius: 0, endRadius: side * 0.39))
+            ctx.stroke(inner, with: .color(rim.shade(0.4).color), lineWidth: side * 0.018)
             let e = emblem.applying(CGAffineTransform(a: 0.5, b: 0, c: 0, d: 0.5, tx: 0.25, ty: 0.25)).applying(t)
-            ctx.fill(e, with: .color((locked ? ArtRGB(0.6, 0.6, 0.62) : rim.shade(1.25)).color))
+            ctx.stroke(e, with: .color(.black.opacity(0.66)), lineWidth: side * 0.032)
+            let metal = locked ? ArtRGB(0.6, 0.6, 0.62) : rim.shade(1.25)
+            ctx.fill(e, with: .linearGradient(Gradient(colors: [metal.shade(0.64).color, metal.color, metal.shade(1.3).color, metal.shade(0.72).color]),
+                                               startPoint: CGPoint(x: o.x + side * 0.28, y: o.y + side * 0.25),
+                                               endPoint: CGPoint(x: o.x + side * 0.62, y: o.y + side * 0.77)))
             if locked {
                 let body = GlyphKit.rect(0.6, 0.66, 0.24, 0.18, corner: 0.03).applying(t)
                 let shackle = GlyphKit.arc(0.72, 0.66, 0.07, from: 180, to: 360, width: 0.04).applying(t)

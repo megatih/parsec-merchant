@@ -21,6 +21,7 @@ struct PortraitSeedTests {
         let second = try SaveCodec.decode(try SaveCodec.encode(first))
         for id in 0..<CrewID.count {
             #expect(ArtAdapters.portraitSeed(crewID: id, state: first.state) == ArtAdapters.portraitSeed(crewID: id, state: second.state))
+            #expect(CrewPhoto(crewID: id, state: first.state).index == CrewPhoto(crewID: id, state: second.state).index)
             #expect(ArtAdapters.portraitGenome(crewID: id, state: first.state) == ArtAdapters.portraitGenome(crewID: id, state: second.state))
         }
     }

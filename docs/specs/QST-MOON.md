@@ -1,7 +1,7 @@
 # QST-MOON: Buying a moon and retiring to Utopia
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `{M4}` is C# 2.01 behaviour, kept in Modern, plus anything shared with Palm. `{M5}` is a Palm-only variant or a Modern-only fix that needs a ruleset flag.
-> Sources: C# 2.01 at `/Users/megatih/Downloads/SpaceTraderSource201`, Palm 1.2.2 at `docs/reference/palm-src/Src`, re-read on 2026-11-17. Shared rules are QST-INDEX §3. Placement: `Moon` is placed randomly 4 times (GAL-037); `MoonRetirement` sits at Utopia (109) (GAL §10.1). The score formula, its display and the high-score table are owned by SCORE.md.
+> Sources: C# 2.01 at `$PM_CSHARP_SOURCE`, Palm 1.2.2 at `docs/reference/palm-src/Src`, re-read on 2026-11-17. Shared rules are QST-INDEX §3. Placement: `Moon` is placed randomly 4 times (GAL-037); `MoonRetirement` sits at Utopia (109) (GAL §10.1). The score formula, its display and the high-score table are owned by SCORE.md.
 > Status constants: `QuestStatus.Moon` = notStarted 0, bought 1, done 2; `QuestStatus.moonCost = 500000`.
 
 ## 1. Buying the moon

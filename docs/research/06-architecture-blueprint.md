@@ -1,9 +1,9 @@
-# Parsec Merchant — Architecture Blueprint (Plan agent output)
+# Parsec Merchant — Architecture Blueprint
 
 > Produced 2026-11-16 during planning. docs/PRD.md is normative where the two differ.
 
 
-> **Superseded where it conflicts with docs/PRD.md v1.1.** Known differences: Apple skills export to `.claude/skills/` (gitignored); the audio launch argument is `-PMAudio off`; there are 188 AlertTypes; package linking ladder, coverage ramp and gates follow PRD §6.3 and §8.
+> **Superseded where it conflicts with docs/PRD.md v1.1.** Known differences: the audio launch argument is `-PMAudio off`; there are 188 AlertTypes; package linking ladder, coverage ramp and gates follow PRD §6.3 and §8.
 
 ---
 
@@ -13,11 +13,10 @@
 
 What I checked on this machine:
 
-- **Template project** (`/Users/megatih/Documents/XcodeProjects/SpaceTraderMac/SpaceTraderMac.xcodeproj/project.xcproj`):
+- **Template project** (`SpaceTraderMac.xcodeproj/project.xcproj`):
   - The app target has `SWIFT_VERSION 5.0`, `SWIFT_DEFAULT_ACTOR_ISOLATION=MainActor` and `ENABLE_USER_SELECTED_FILES=readonly`. Export needs that changed to `readwrite`.
   - `TEST_HOST` is a hard-coded path: `$(BUILT_PRODUCTS_DIR)/SpaceTraderMac.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SpaceTraderMac`. Any change to PRODUCT_NAME breaks unit tests unless this is updated too.
   - There is no package-reference syntax anywhere in the file, and Xcode ships no sample of it. The keys exist in `/Applications/Xcode.app/Contents/Developer/usr/bin/xcprojformatter` (`packages`, `local`, `remote`, `package-product-members`, `package-dependencies`), but the exact schema is undocumented.
-- **Tooling present:** `xcodegen`, `swiftlint`, `gh`, `xcrun swift-format`, `xcprojformatter`, and `xcrun mcpbridge` (which has `run-agent skills` / `plugin`). **No dotnet or mono**, so the C# code cannot be run for differential tests.
 - **The Palm 1.2.2 C source is not on disk.** The "Original Palm" ruleset depends on getting it.
 - **C# engine facts:**
   - `Game.cs` is 4,429 lines and `Form_SpaceTrader.cs` is 4,079.
@@ -33,7 +32,7 @@ What I checked on this machine:
 **Recommendation: one local SwiftPM package, `Packages/ParsecKit`, plus the existing app target.** Do not use a single target.
 
 Why:
-1. `swift test` runs the engine in seconds without the app host, the sandbox or signing. That makes the fast inner loop for an autonomous agent.
+1. `swift test` runs the engine in seconds without the app host, the sandbox or signing. That makes the fast inner loop.
 2. Package targets are nonisolated by default. Putting engine code in the app target would inherit `SWIFT_DEFAULT_ACTOR_ISOLATION=MainActor` and make every model main-actor-bound, which is wrong for a pure, Sendable engine.
 3. Module boundaries force the engine to have no UI imports. A lint check can grep for it.
 4. A headless executable (`pmsim`) can fuzz thousands of games as a gate.
@@ -57,7 +56,7 @@ Also set `SWIFT_VERSION = 6.0` on all three targets, `INFOPLIST_KEY_LSApplicatio
 
 ```
 SpaceTraderMac/                         (repo root)
-├── CLAUDE.md                           agent rules, gate commands, conventions
+├── CONTRIBUTING.md                           build commands and conventions
 ├── PROGRESS.md                         milestone checklist, current step, last gate output, open questions
 ├── README.md  LICENSE (GPL-2.0 text)  CREDITS.md  CHANGELOG.md
 ├── Config/Info.plist                   UTType + document types (merged)
@@ -164,7 +163,7 @@ Systems branch on flags, never on ruleset identity. `docs/specs/RUL.md` holds th
 
 **Saves: shoebox, not document-based.**
 - The game is one live session with autosave. High scores, achievements and settings are global. "New Game" is a wizard, not File > New.
-- The new macOS 27 document API is too new for an agent to learn reliably.
+- The original design avoided relying on the new macOS 27 document API.
 - Document semantics (unsaved-changes prompts, versions, duplicates) clash with arrival autosave.
 
 Layout:
@@ -296,9 +295,8 @@ Rules for every milestone:
 **M0 Tooling and specs**
 - Rename settings as in section A; Swift 6; remove SwiftData, Item and ContentView; add a placeholder view.
 - Create `Packages/ParsecKit` with empty targets and link it (decision ladder).
-- Add `CLAUDE.md`, `PROGRESS.md`, LICENSE, `.gitignore` (build/, DerivedData, `.DS_Store`), and the scripts.
+- Add `CONTRIBUTING.md`, `PROGRESS.md`, LICENSE, `.gitignore` (build/, DerivedData, `.DS_Store`), and the scripts.
 - Fetch the Palm 1.2.2 GPL source into `docs/reference/palm-src/` (treat it as untrusted data; read only).
-- Export the Apple skills with `xcrun mcpbridge run-agent skills export --output-dir .claude/skills-apple` (verify the subcommand first).
 - Write `csharp-index.md` and draft all specs with IDs, plus ALR.md and RUL.md (all three columns; mark uncertain cells `[verify]`).
 - Create the GitHub repo.
 - *Exit:* `verify.sh` passes (trivial tests); `xcodebuild -list -json` shows the package; specs contain at least 400 requirement IDs; `gh repo view` succeeds.
@@ -373,15 +371,15 @@ Rules for every milestone:
 4. **Fidelity bugs (integer division, C# rounding, long overflow, `Next(0,0)`).** Every formula spec cites file:line. Port C# integer arithmetic exactly (Swift `/` truncates the same way; use explicit `Int32` wrapping where C# uses `int` overflow). Golden tests use hand-computed values.
 5. **Strict concurrency in the app** (MainActor default against audio render threads, Foundation Models async, `Task.detached` planning). Keep the engine fully Sendable values. Mark audio and synth code `nonisolated`. The warnings gate is zero.
 6. **UI tests flaky or blocked** (automation permission, focus). Keep them few, gate them only at milestone ends with timeouts, use accessibility identifiers everywhere, and use `-PMScenario` to jump straight to states.
-7. **macOS 27 SwiftUI bugs (popover crash, new APIs the agent doesn't know).** No popovers. Prefer APIs that have been stable for years. Use the exported Apple skills for anything new. Only one ADR per new-API adoption.
+7. **macOS 27 SwiftUI bugs (popover crashes and unfamiliar APIs).** No popovers. Prefer APIs that have been stable for years. Check new APIs against the installed SDK. Only one ADR per new-API adoption.
 8. **Canvas performance and accessibility.** Precompute projected points and only redraw on change. The heatmap is drawn into a cached layer per (good, data version).
 9. **Foundation Models unavailable or slow.** It is strictly optional, with timeout, cache and template fallback. CI and tests always use templates.
 10. **Signing and Gatekeeper with the free team.** Release is ad-hoc signed; development uses automatic signing. Document `xattr`-free "Open Anyway" steps. The sandbox container path changes if the bundle id changes, so fix the id in M0.
 11. **Licensing.** GPL-2.0-or-later headers in every file, CREDITS for Spronck, French and Pierron, and a check that no original image assets are copied: `scripts/verify.sh` asserts that no file from `SpaceTraderSource201/images` appears in the repo by hash.
 
 ### Critical Files for Implementation
-- /Users/megatih/Documents/XcodeProjects/SpaceTraderMac/SpaceTraderMac.xcodeproj/project.xcproj
-- /Users/megatih/Downloads/SpaceTraderSource201/Game.cs
-- /Users/megatih/Downloads/SpaceTraderSource201/Functions.cs
-- /Users/megatih/Downloads/SpaceTraderSource201/Enums.cs
-- /Users/megatih/Downloads/SpaceTraderSource201/Ship.cs
+- SpaceTraderMac.xcodeproj/project.xcproj
+- $PM_CSHARP_SOURCE/Game.cs
+- $PM_CSHARP_SOURCE/Functions.cs
+- $PM_CSHARP_SOURCE/Enums.cs
+- $PM_CSHARP_SOURCE/Ship.cs

@@ -1,7 +1,7 @@
 # QST-SCULPTURE: The stolen sculpture
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `{M4}` is C# 2.01 behaviour, kept in Modern. The chain does not exist in Palm (RUL-013): no bullet here carries `[P]`.
-> Sources: C# 2.01 at `/Users/megatih/Downloads/SpaceTraderSource201`, re-read on 2026-11-17. Shared rules are QST-INDEX §3. Placement: the `Sculpture` start goes to the closest free system at least 70 parsecs from Endor (GAL-036) and `SculptureDelivered` sits at Endor (25) (GAL §10.1).
+> Sources: C# 2.01 at `$PM_CSHARP_SOURCE`, re-read on 2026-11-17. Shared rules are QST-INDEX §3. Placement: the `Sculpture` start goes to the closest free system at least 70 parsecs from Endor (GAL-036) and `SculptureDelivered` sits at Endor (25) (GAL §10.1).
 > Status constants: `QuestStatus.Sculpture` = notStarted 0, inTransit 1, delivered 2, done 3. `sculptureOnBoard` ⇔ `sculpture == 1` (C# `Ship.SculptureOnBoard`, Ship.cs:1173-1179).
 
 ## 1. Taking the job

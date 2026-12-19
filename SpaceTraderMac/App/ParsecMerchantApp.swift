@@ -125,6 +125,7 @@ struct ParsecMerchantApp: App {
     var body: some Scene {
         Window("Parsec Merchant", id: SceneMetrics.mainWindowID) {
             RootView()
+                .modifier(WindowRestoration())
                 .modifier(FileTransferHost())
                 .modifier(SceneAccessibility())
                 .background {

@@ -43,11 +43,21 @@ private struct PMButtonBody: View {
             .padding(.horizontal, (compact ? 6 : PMSpace.s) * scale)
             .frame(maxWidth: fillsWidth ? .infinity : nil)
             .frame(minHeight: 28 * scale)
-            .background(fill, in: shape)
+            .background {
+                shape.fill(LinearGradient(colors: [fill, fill, fill.opacity(0.87)], startPoint: .top, endPoint: .bottom))
+                    .overlay {
+                        if kind != .quiet && isEnabled {
+                            shape.strokeBorder(LinearGradient(colors: [.white.opacity(0.23), .clear, .black.opacity(0.34)],
+                                                              startPoint: .top, endPoint: .bottom), lineWidth: 2)
+                        }
+                    }
+                    .shadow(color: .black.opacity(configuration.isPressed ? 0 : 0.31), radius: 2, y: 1)
+            }
             .overlay { shape.strokeBorder(stroke, lineWidth: 1) }
             // UI-PTR-002: the visible button keeps its size; the target reaches 36 pt.
             .frame(minWidth: PointerTarget.minimum * scale, minHeight: PointerTarget.minimum * scale)
             .contentShape(Rectangle())
+            .offset(y: configuration.isPressed ? 1 : 0)
             .onHover { hovering = $0 }
             .animation(.easeOut(duration: PMMotion.hover), value: hovering)
     }
@@ -75,7 +85,7 @@ private struct PMButtonBody: View {
         guard isEnabled else { return PMColor.hairline }
         switch kind {
         case .primary: return PMColor.accent
-        case .standard: return PMColor.strongLine
+        case .standard: return hovering ? PMColor.accent : PMColor.hairline
         case .quiet: return hovering ? PMColor.hairline : .clear
         case .danger: return PMColor.loss
         }
@@ -128,6 +138,7 @@ struct PMField: View {
 
     var body: some View {
         TextField(text: $text, prompt: Text(prompt)) { Text(label) }
+            .autocorrectionDisabled()
             .textFieldStyle(.plain)
             .pmFont(.value)
             .multilineTextAlignment(.trailing)

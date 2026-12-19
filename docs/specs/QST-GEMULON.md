@@ -1,7 +1,7 @@
 # QST-GEMULON: The Gemulon invasion
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `{M4}` is C# 2.01 behaviour, kept in Modern, plus anything shared with Palm. `{M5}` is a Palm-only variant or a Modern-only fix that needs a ruleset flag.
-> Sources: C# 2.01 at `/Users/megatih/Downloads/SpaceTraderSource201`, Palm 1.2.2 at `docs/reference/palm-src/Src`, re-read on 2026-11-17. Shared rules (availability, consent, price check, removal, `specialEventCompleted`) are QST-INDEX §3. Placement: the `Gemulon` start event goes to the closest free system at least 70 parsecs from Gemulon (GAL-036; Palm GAL-045) and `GemulonRescued` sits at Gemulon (32) (GAL §10.1).
+> Sources: C# 2.01 at `$PM_CSHARP_SOURCE`, Palm 1.2.2 at `docs/reference/palm-src/Src`, re-read on 2026-11-17. Shared rules (availability, consent, price check, removal, `specialEventCompleted`) are QST-INDEX §3. Placement: the `Gemulon` start event goes to the closest free system at least 70 parsecs from Gemulon (GAL-036; Palm GAL-045) and `GemulonRescued` sits at Gemulon (32) (GAL §10.1).
 > Status constants: `QuestStatus.Gemulon` = notStarted 0, started 1 (counts 1…7), date 7, tooLate 8, fuel 9, done 10.
 
 ## 1. Start

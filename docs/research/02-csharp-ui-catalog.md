@@ -7,7 +7,7 @@
 
 ---
 
-I've cataloged all 27 forms, the full alert set, every file in `images/` and all nine ImageLists. I decoded the ImageList headers in the .resx files to get image counts, and read the chart and continuous icon pixels to get their colors. I couldn't view the BMPs themselves without writing temporary files, so the descriptions of ships, logos and other larger art come from file names and how the code uses them. Paths below are relative to `/Users/megatih/Downloads/SpaceTraderSource201/`.
+I've cataloged all 27 forms, the full alert set, every file in `images/` and all nine ImageLists. I decoded the ImageList headers in the .resx files to get image counts, and read the chart and continuous icon pixels to get their colors. I couldn't view the BMPs themselves without writing temporary files, so the descriptions of ships, logos and other larger art come from file names and how the code uses them. Paths below are relative to `$PM_CSHARP_SOURCE/`.
 
 ---
 

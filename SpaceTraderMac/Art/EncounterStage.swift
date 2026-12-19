@@ -53,6 +53,7 @@ struct EncounterStage: View {
     private var reduceMotion: Bool { a11yPrefs.reduceMotion }
     @Environment(\.appearsActive) private var appearsActive
     @State private var settledStart: Date?
+    @AppStorage("flight.camera") private var camera = 0
 
     private var planRunning: Bool { planStart != nil && settledStart != planStart }
 
@@ -61,23 +62,27 @@ struct EncounterStage: View {
             let ambient = timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 600)
             let t = planStart.map { timeline.date.timeIntervalSince($0) } ?? 1_000
             let motion = EncounterMotion.make(plan: plan, reduceMotion: reduceMotion, at: t)
+            let cockpit = (FlightCamera(rawValue: camera) ?? .auto).showsCockpit(action: t < 0.83, reduced: reduceMotion)
+            let size = max(player.art.stats.sizeClass, opponent.art.stats.sizeClass)
+            let width = FleetScale.metresPerUnit(size) * 8.2
             HStack(alignment: .top, spacing: 24) {
                 ShipPaneView(model: player, identifiers: .player, phase: reduceMotion ? 0 : ambient, offset: motion.playerOffset,
-                             visible: motion.playerVisible)
+                             visible: motion.playerVisible, cockpit: cockpit, comparisonWidth: width)
                 ShipPaneView(model: opponent, identifiers: .opponent, phase: reduceMotion ? 0 : ambient + 0.13,
-                             offset: motion.opponentOffset, visible: motion.opponentVisible)
+                             offset: motion.opponentOffset, visible: motion.opponentVisible, cockpit: cockpit, comparisonWidth: width)
+            }
+            .background {
+                Plate(.sky)
+                if cockpit { Plate(.canopy, stretch: true).blendMode(.screen) }
             }
             .offset(motion.shake)
-            .overlay {
-                Color.clear
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
-            }
             .overlayPreferenceValue(ShipPaneArtKey.self) { anchors in
                 GeometryReader { geo in
                     let fallback = EncounterMotion.portraitRects(stage: geo.size)
-                    let playerArt = anchors[AXID.Encounter.player].map { geo[$0] } ?? fallback.player
-                    let opponentArt = anchors[AXID.Encounter.opponent].map { geo[$0] } ?? fallback.opponent
+                    let source = anchors[AXID.Encounter.player].map { geo[$0] } ?? fallback.player
+                    let target = anchors[AXID.Encounter.opponent].map { geo[$0] } ?? fallback.opponent
+                    let playerArt = cockpit ? CGRect(x: source.midX * 0.6, y: source.maxY - 12, width: 32, height: 24) : source
+                    let opponentArt = cockpit ? target.offsetBy(dx: -target.width * 0.46, dy: 0) : target
                     CombatEffectsLayer(effects: motion.effects, phase: t,
                                        geometry: EncounterMotion.geometry(playerArt: playerArt, opponentArt: opponentArt,
                                                                           player: player.art, opponent: opponent.art))

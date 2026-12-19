@@ -1,173 +1,92 @@
-<div align="center">
-
-<img src="SpaceTraderMac/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="128" height="128" alt="Parsec Merchant app icon">
-
 # Parsec Merchant
 
-**A native macOS remake of Space Trader, Pieter Spronck's classic Palm OS trading game.**<br>
-Buy low, sell high, dodge pirates and police, take on quests, and earn enough to retire to a moon of your own.
+A single-player space trading game for **Apple silicon Macs running macOS 27 or later**. Start with a small ship, follow a good price across the galaxy and try to earn enough to retire on your own moon.
 
-[![Latest release](https://img.shields.io/github/v/release/megatih/parsec-merchant?label=release&color=4c1d95)](https://github.com/megatih/parsec-merchant/releases/latest)
-[![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](LICENSE)
-[![Platform: macOS 27](https://img.shields.io/badge/platform-macOS%2027%2B-lightgrey?logo=apple)](#install)
-[![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)](https://www.swift.org)
-[![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](#build-from-source)
+**[Download 3.0.0 for Mac](https://github.com/megatih/parsec-merchant/releases/download/v3.0.0/Parsec-Merchant-3.0.0.dmg)** · [ZIP](https://github.com/megatih/parsec-merchant/releases/download/v3.0.0/Parsec-Merchant-3.0.0.zip) · [All releases and checksums](https://github.com/megatih/parsec-merchant/releases/latest) · [What changed](CHANGELOG.md)
 
-[**Download**](https://github.com/megatih/parsec-merchant/releases/latest) ·
-[Screenshots](#screenshots) ·
-[Install](#install) ·
-[Build from source](#build-from-source) ·
-[How it's built](#how-its-built) ·
-[Credits](#credits)
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/readme-bridge-dark.png">
-  <img src="docs/screenshots/readme-bridge.png" width="880" alt="The Bridge: System Information, the Cargo market, the Short-Range Chart and the Target System on one screen">
-</picture>
-
-</div>
-
-## Highlights
-
-- **The original rules, three ways.** Pick a ruleset when you start a new game (see [Rulesets](#rulesets)).
-- **One screen for the whole trade run.** The Bridge shows the system, the cargo market with ten goods, the Short-Range Chart and the Target System at once: buy, sell, refuel, repair, compare destinations and warp without leaving it. A dock bar opens the other pages (Shipyard, Equipment, Personnel, Bank, Commander Status, Quests, Galactic Chart, Logbook, Options), and a status bar always shows cash, debt, bays, fuel, hull and shields.
-- **A cargo table that does the arithmetic.** Each row shows what you hold and paid, the prices here and at your target, and the profit per unit. A Quantity field with Buy, Max, Sell and All on every row does the trading, and Sell All Cargo empties the hold in one click.
-- **Made for the pointer, complete from the keyboard.** Every action is a visible button with a 36-point target and its key printed on it; the same commands are in the menu bar (File, Edit, View, Trade, Game, Encounter). The whole trade loop also works without the pointer: arrows, B and S, ⌘] and ⌘J.
-- **A zoomable Galactic Chart** with price and danger heatmaps, filters, a route planner and a detachable window. Click a system to see its facts and known prices in the Selected System panel, with Set as Target, Track and Plot Route; pinch or turn the wheel to zoom.
-- **Encounters you can see.** Two large ships, each class with its own hull design and each role (police, pirate, trader) in its own livery, hull and shield bars, an action bar with key caps and a combat log. Each arrival gathers everything that happened into a single report instead of a chain of alerts, and the newspaper is a styled page.
-- **Trade intelligence, Captain's Log, career statistics and 36 achievements.** Everything is stored locally.
-- **Optional on-device log entries** written by Apple's Foundation Models when Apple Intelligence is available. A deterministic template fallback covers every other case.
-- **Art and sound, all made in code.** Sphere-projected planets in ten classes that turn live on the Bridge; ten distinct ship classes shaped by their statistics, with visible weapons, shields and gadgets; illustrated portraits for your commander and every mercenary; four lit ending scenes; a Liquid Glass app icon; synthesized audio and haptics.
-- **Built for every Mac user:**
-  - pointer and trackpad first, with a full keyboard map;
-  - VoiceOver labels, announcements and custom rotors;
-  - Text Size;
-  - Reduce Motion, Increase Contrast, Reduce Transparency and Differentiate Without Color.
-- **Saves:** shoebox save slots with autosave, rotating backups, import/export and an Ironman mode.
-
-## Rulesets
-
-| Ruleset | What you get |
-|---|---|
-| **Modern** (default) | The Windows 2.01 rules with their known bugs fixed: no infinite-money ship trade-ins, no negative fines, and so on. |
-| **Windows 2.01** | Faithful to Space Trader for Windows 2.01, quirks included. Checked bit-exact against fixtures from a differential harness built from the C# source. |
-| **Original Palm 1.2.2** | The Palm rules: 120 systems, 37 special events, and Palm police, tribbles, newspaper and scoring. Quirks kept. |
-
-## Screenshots
-
-| | |
-|:---:|:---:|
-| ![Personnel: the crew and the mercenaries for hire, with portraits](docs/screenshots/readme-personnel.png)<br>**Personnel** | ![The Galactic Chart with a route, a heatmap and the Selected System panel](docs/screenshots/readme-galaxy.png)<br>**Galactic Chart** |
-| ![A pirate encounter with hull and shield bars and the combat log](docs/screenshots/readme-encounter.png)<br>**Encounter** | ![The styled newspaper page](docs/screenshots/readme-newspaper.png)<br>**Newspaper** |
-| ![The Shipyard: ships for sale, each drawn from its statistics](docs/screenshots/readme-shipyard-designer.png)<br>**Shipyard** | ![The Logbook statistics view](docs/screenshots/readme-logbook-statistics.png)<br>**Logbook statistics** |
-| ![The arrival report](docs/screenshots/readme-arrival.png)<br>**Arrival report** | ![Achievements](docs/screenshots/readme-achievements.png)<br>**Achievements** |
+![A ship at the Kaylon landing bay with shortcuts to trade, ship services and crew](docs/screenshots/flight-port.png)
 
 ## Install
 
-Requires **macOS 27** or later on a Mac with Apple silicon.
+1. Download the **DMG** and the matching **[DMG checksum](https://github.com/megatih/parsec-merchant/releases/download/v3.0.0/Parsec-Merchant-3.0.0.dmg.sha256)**. If you prefer the ZIP, use the **[ZIP checksum](https://github.com/megatih/parsec-merchant/releases/download/v3.0.0/Parsec-Merchant-3.0.0.zip.sha256)**.
+2. Verify the download in Terminal. From the folder containing both files, run `shasum -a 256 -c Parsec-Merchant-3.0.0.dmg.sha256`. Substitute `zip` for `dmg` if needed. Expect `OK`. Stop if verification fails.
+3. Open the disk image, drag **Parsec Merchant** onto **Applications**, then eject the disk. For the ZIP, double-click to expand it and move the app into Applications.
+4. Open **Parsec Merchant** from Applications. Choose **Quick Start** to play or **New Game** to choose a ruleset, skills and galaxy.
 
-1. Download **`Parsec-Merchant-1.0.0.zip`** from the [latest release](https://github.com/megatih/parsec-merchant/releases/latest). Optionally, verify it against the `.sha256` file that sits next to it:
-   ```sh
-   shasum -a 256 -c Parsec-Merchant-1.0.0.zip.sha256
-   ```
-2. Unzip it and move **Parsec Merchant.app** to your Applications folder.
-3. Open it. The app is **ad-hoc signed**, not notarized, because the project has no paid Apple developer account. macOS therefore blocks the first launch:
-   1. Open the app once and dismiss the warning.
-   2. Open **System Settings › Privacy & Security**, scroll to **Security**, and click **Open Anyway** next to the message about Parsec Merchant.
-   3. Confirm with your password or Touch ID, then click **Open**.
+**First open** — The app is ad-hoc signed and sandboxed. It has no Apple Developer ID signature or Apple notarization. macOS may block it. If you trust this download and verified it, attempt to open it once, then go to **System Settings → Privacy & Security → Open Anyway** and confirm. Follow [Apple’s guidance](https://support.apple.com/en-us/102445). Leave system security settings enabled. Stop if macOS reports damage or malware.
 
-After that, the app opens normally. If you'd rather not do this, [build it from source](#build-from-source).
+**Upgrading from 2.x** — Export a copy of any career you want to back up, quit the old game and replace the app in Applications. Release builds keep the same save location and file format. Open your existing slot from the welcome screen. A Debug build uses its own separate storage.
 
-### Keyboard at a glance
+## Your first trip
 
-Everything can be done with clicks or taps; these shortcuts are the fast lane.
+On the **Bridge**, pick a nearby target and compare its prices with the local market. Choose a quantity, buy cargo, check fuel and warp. The arrival summary at the top opens the trip report. Sell your cargo, fill the tank and look for your next route.
+
+![Bridge with local prices, hold quantities, short-range chart and selected destination](docs/screenshots/readme-bridge-dark.png)
+
+Visit **Port** to inspect freight, turn your ship around in 3D, compare hulls or hire crew. In flight, switch between cockpit, exterior and automatic camera views. The **Galactic Chart** plans longer routes. The **Logbook** tracks trades, encounters, career statistics and 36 achievements.
+
+| Ruleset | How it plays |
+| --- | --- |
+| **Modern** | The default. Windows rules with fixes for exploits and calculation errors. |
+| **Windows 2.01** | Preserves the Windows version’s behavior, including its quirks. |
+| **Original Palm 1.2.2** | 120 systems and 37 special events, with Palm policing, newspapers and scoring. |
+
+Saves, autosaves and rotating backups stay on your Mac. You can import or export a career and choose Ironman when starting one. Play works offline. Optional Apple Intelligence log entries use the on-device model where available, with templates as a fallback. The game supports VoiceOver, adjustable text size, Reduce Motion and increased contrast.
+
+## Screenshots
+
+| Cockpit view | Exterior view |
+| --- | --- |
+| ![A pirate Bumblebee viewed through the canopy](docs/screenshots/flight-cockpit.png) | ![Both ships in the same encounter](docs/screenshots/flight-exterior.png) |
+| **Shipyard** | **Hull inspection** |
+| ![Compare a Flea with the current Gnat](docs/screenshots/flight-hangar.png) | ![Expanded 3D view of the commander’s ship](docs/screenshots/fleet-inspection.png) |
+| **Cargo hold** | **Personnel** |
+| ![Inspecting a shipment of ore](docs/screenshots/flight-cargo.png) | ![Commander and prospective crew member](docs/screenshots/readme-personnel.png) |
+| **Galactic Chart** | **Arrival report** |
+| ![Plotting a route to Esmee](docs/screenshots/readme-galaxy.png) | ![Reading the outcome of a pirate encounter](docs/screenshots/readme-arrival.png) |
+
+[More screenshots](docs/screenshots) · [How the ships and environments are made](docs/design/FlightArt.md)
+
+## Keyboard shortcuts
 
 | Keys | Action |
-|---|---|
-| <kbd>⌘1</kbd> … <kbd>⌘9</kbd>, <kbd>⌥⌘O</kbd> | Bridge, Shipyard, Equipment, Personnel, Bank, Commander Status, Quests, Galactic Chart, Logbook, Options |
-| <kbd>⌘[</kbd> / <kbd>⌘]</kbd> | Previous / next target system |
-| <kbd>⌘J</kbd> | Warp to the target |
-| <kbd>⇧⌘M</kbd> | Galactic Chart in its own window |
-| <kbd>⇧⌘N</kbd> | Read the newspaper |
-| <kbd>⌘F</kbd> | Find a system by name (on the Logbook: search the log) |
-| <kbd>B</kbd> / <kbd>S</kbd>, <kbd>⇧B</kbd> / <kbd>⇧S</kbd> | Buy / sell the selected good; buy the maximum / sell all |
-| <kbd>⌥⌘S</kbd> | Sell All Cargo |
-| <kbd>⇧⌘F</kbd> / <kbd>⇧⌘R</kbd> | Fill Tank / Repair Hull |
-| <kbd>⎋</kbd> | Back to the Bridge; close the topmost sheet or overlay |
+| --- | --- |
+| ⌘1 … ⌘9 | Bridge, Shipyard, Equipment, Personnel, Bank, Commander Status, Quests, Galactic Chart, Logbook |
+| ⌥⌘O | Options |
+| ⌘[ / ⌘] | Previous / next target |
+| B / S · ⇧B / ⇧S | Buy / sell the selected good · buy maximum / sell all of that good |
+| ⌥⌘S | Sell all cargo |
+| ⇧⌘F / ⇧⌘R | Fill tank / repair hull |
+| ⌥⌘P | Visit port |
+| ⌘J | Warp |
+| ⌥⌘V | Change flight camera |
+| ⇧⌘M / ⇧⌘N | Open a separate chart / read the newspaper |
+| ⌘F | Find a system or search the Logbook |
+| Esc | Close the topmost sheet or overlay, or return to the Bridge |
 
-The full map is in **Help › Keyboard Shortcuts**.
+See **Help → Keyboard Shortcuts** for the full list.
 
 ## Build from source
 
-Requires **Xcode 27.2** or later. There are no third-party dependencies, and no Apple account is needed.
+Use **Xcode 27.2 or later** with the macOS 27 SDK on Apple silicon. The app uses a local Swift package. No Apple developer account or third-party runtime is required.
 
 ```sh
 git clone https://github.com/megatih/parsec-merchant.git
 cd parsec-merchant
 xcodebuild -project SpaceTraderMac.xcodeproj -scheme SpaceTraderMac \
-  -destination 'platform=macOS' -derivedDataPath build/DD build
+  -configuration Debug -destination 'platform=macOS,arch=arm64' \
+  -derivedDataPath build/DD clean build
 open "build/DD/Build/Products/Debug/Parsec Merchant.app"
 ```
 
-You can also open `SpaceTraderMac.xcodeproj` in Xcode and run the **SpaceTraderMac** scheme. No development team is set, so Xcode signs the app to run locally. To use your own team, choose it under Signing & Capabilities, and keep that change out of your commits.
+In Xcode, open `SpaceTraderMac.xcodeproj`, select the **SpaceTraderMac** scheme and **My Mac**, then press **⌘R**. For a local distribution, install [uv](https://docs.astral.sh/uv/) and run `scripts/release.sh`. The checked DMG, ZIP and SHA-256 files appear in `dist/`.
 
-### Development commands
+The rules engine, persistence, audio and simulation tools live in [ParsecKit](Packages/ParsecKit). The [Mac app](SpaceTraderMac) uses SwiftUI, AppKit and Metal. See the [contributor guide](CONTRIBUTING.md) for tests and packaging, the [specifications](docs/specs) for gameplay rules and the [QA report](docs/QA-REPORT.md) for release checks and remaining manual coverage.
 
-| Command | What it does |
-|---|---|
-| `scripts/verify.sh` | Every quality gate (see below). `--quick` for a fast loop, `--ui` adds the UI tests. |
-| `swift test --package-path Packages/ParsecKit` | Engine, art, audio and persistence tests |
-| `swift run --package-path Packages/ParsecKit -c release pmsim` | Headless simulator: `fuzz`, `bench`, `bot`, `scenario` |
-| `scripts/harness.sh` | Regenerates the Windows 2.01 differential fixtures from a copy of the C# source |
-| `scripts/release.sh` | Builds the release zip and its checksum |
+## Credits and license
 
-## How it's built
+Based on **Space Trader** by Pieter Spronck, with additional coding by Sam Anderson and Samuel Goldstein, and **Space Trader for Windows 2.01** by Jay French and David Pierron. See [the full credits](CREDITS.md) and the About window.
 
-```text
-Packages/ParsecKit/
-  ParsecEngine        pure, deterministic Swift: rules, RNGs, economy, encounters, quests, scoring
-  ParsecPersistence   versioned JSON saves with migrations, autosave, backups
-  ParsecInsights      trade intelligence and route planning
-  ParsecArt           every image, drawn in code
-  ParsecAudio         allocation-free synthesizer
-  pmsim · pmart       headless simulator and fuzzer · icon and art renderer
-SpaceTraderMac/       the SwiftUI app (product name "Parsec Merchant")
-docs/                 PRD, UX vision, specs with requirement IDs, ADRs, QA report
-```
+The game combines original ImageGen artwork, Blender models, Metal rendering and procedural planets, icons and sound. It uses no original Space Trader images. This project is unaffiliated with HermitWorks Entertainment.
 
-- **Engine.** The engine is a resumable state machine: `perform(Command)` returns events and a pending decision, and the app turns that decision into UI. It has no UI imports, no singletons and no user-facing strings. Rulesets differ only by data tables and behaviour flags.
-- **Spec-driven.** About 2,450 requirement IDs live in [`docs/specs/`](docs/specs). Tests are named after the IDs they cover, and a traceability gate fails if any requirement has no test.
-- **Quality gates** (`scripts/verify.sh`):
-  - more than 1,800 Swift Testing tests, with at least 90% engine coverage;
-  - a fuzz run of 6,000 games (2,000 per ruleset) that checks game invariants;
-  - an app build with zero warnings;
-  - SwiftLint;
-  - a license check that rejects any original Space Trader image;
-  - an icon check;
-  - with `--ui`, 47 XCUITest flows, including an accessibility audit in light and dark mode.
-- **Design documents:**
-  - [`docs/PRD.md`](docs/PRD.md): the product requirements, which are normative;
-  - [`docs/design/UX-VISION.md`](docs/design/UX-VISION.md): the design direction for every screen;
-  - [`docs/adr/`](docs/adr): architecture decisions;
-  - [`docs/QA-REPORT.md`](docs/QA-REPORT.md): the release QA record;
-  - [`CHANGELOG.md`](CHANGELOG.md): the release history.
-
-## Contributing
-
-Bug reports and ideas are welcome in [Issues](https://github.com/megatih/parsec-merchant/issues). For a code change, please:
-
-- run `scripts/verify.sh` before opening a pull request;
-- reference the requirement IDs you touch;
-- start every source file with `// SPDX-License-Identifier: GPL-2.0-or-later`.
-
-## Credits
-
-Parsec Merchant is based on **Space Trader** by **Pieter Spronck**, with additional coding by Sam Anderson and Samuel Goldstein. It also draws on **Space Trader for Windows 2.01** by **Jay French** and David Pierron. Full credits are in [CREDITS.md](CREDITS.md) and in the app's About window.
-
-All artwork, icons and sounds are new and made in code; none of the original Space Trader images are used. "Space Trader" is named only to credit the original work. This project is not affiliated with HermitWorks Entertainment.
-
-## License
-
-Parsec Merchant is free software under the **GNU General Public License, version 2 or (at your option) any later version**. See [LICENSE](LICENSE).
+Free software under the [GNU General Public License, version 2 or later](LICENSE).

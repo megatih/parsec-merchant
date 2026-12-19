@@ -1,7 +1,7 @@
 # QST-ONEOFFS: Cargo for sale, Erase record, Skill increase, Lottery
 
 > Format (PRD §7): `- **ID** {Mn} [M][W][P] statement (source)`. `{M4}` is C# 2.01 behaviour, kept in Modern, plus anything shared with Palm. `{M5}` is a Palm-only variant or a Modern-only fix that needs a ruleset flag.
-> Sources: C# 2.01 at `/Users/megatih/Downloads/SpaceTraderSource201`, Palm 1.2.2 at `docs/reference/palm-src/Src`, re-read on 2026-11-17. Shared rules are QST-INDEX §3. Placement: CargoForSale, EraseRecord and Skill are placed randomly 3 times each (GAL-037); Lottery is put on the start system on Beginner and Easy only (GAL-060; Palm GAL-061). None of these events has a quest status.
+> Sources: C# 2.01 at `$PM_CSHARP_SOURCE`, Palm 1.2.2 at `docs/reference/palm-src/Src`, re-read on 2026-11-17. Shared rules are QST-INDEX §3. Placement: CargoForSale, EraseRecord and Skill are placed randomly 3 times each (GAL-037); Lottery is put on the start system on Beginner and Easy only (GAL-060; Palm GAL-061). None of these events has a quest status.
 > Trade-item indices: Water 0, Furs 1, Food 2, Ore 3, Games 4, Firearms 5, Medicine 6, Machines 7, Narcotics 8, Robots 9 (Enums.cs:842-855).
 
 ## 1. Cargo for sale (sealed canisters)

@@ -25,7 +25,7 @@ struct ShipPortrait: View {
 
     var body: some View {
         ArtAccessibilityReader { a11y in
-            ShipArt(Self.with(input, a11y), scaleMode: mode)
+            FlightHull(input: Self.with(input, a11y), comparisonWidth: mode == .relative ? 60 : 0)
         }
         .accessibilityHidden(true)
     }
@@ -45,7 +45,7 @@ struct CrewAvatarView: View {
 
     var body: some View {
         if let state = session.state {
-            CharacterPortrait(genome: ArtAdapters.portraitGenome(crewID: crewID, state: state))
+            CrewPhoto(crewID: crewID, state: state)
                 .frame(width: side, height: side)
                 // ART-FACE-010: a labelled picture; it takes no keyboard focus.
                 .accessibilityElement(children: .ignore)
@@ -68,8 +68,8 @@ struct EquipmentIcon: View {
     }
 
     var body: some View {
-        EquipmentGlyph(kind: Self.kind(item))
-            .foregroundStyle(.tint)
+        Plate(.fittings, EquipmentGlyphKind.allCases.firstIndex(of: Self.kind(item)) ?? 0)
+            .clipShape(RoundedRectangle(cornerRadius: PMRadius.control))
             .accessibilityHidden(true)
     }
 }
@@ -87,8 +87,9 @@ struct GameOverArt: View {
     var body: some View {
         ArtAccessibilityReader { a11y in
             TimelineView(.animation(minimumInterval: 1.0 / 30, paused: finished || a11y.reduceMotion)) { timeline in
-                GameOverScene(end: ArtAdapters.gameEnd(end), phase: appeared.map { timeline.date.timeIntervalSince($0) } ?? 0,
-                              ship: ArtAdapters.shipKind(ship), accessibility: a11y, shipInput: shipInput)
+                let elapsed = appeared.map { timeline.date.timeIntervalSince($0) } ?? 0
+                EndingFilm(end: ArtAdapters.gameEnd(end), elapsed: elapsed, accessibility: a11y,
+                           ship: shipInput ?? ShipArtInput(kind: ArtAdapters.shipKind(ship)))
             }
         }
         .onAppear { appeared = .now }

@@ -98,12 +98,12 @@ struct EffectsIconTests {
         }
     }
 
-    @Test("ART-053 the icon: three layers (stars without glass, ring and hauler with glass) and an indigo fill with a darker dark variant")
+    @Test("ART-053 the icon: three layers (stars without glass, ring and hauler with glass) and a graphite fill with a darker dark variant")
     func iconLayers() {
         #expect(AppIconArt.Layer.allCases.map(\.rawValue) == ["stars", "ring", "hauler"])
         #expect(!AppIconArt.Layer.stars.glass && AppIconArt.Layer.ring.glass && AppIconArt.Layer.hauler.glass)
         let light = AppIconArt.fill(scheme: .light), dark = AppIconArt.fill(scheme: .dark)
-        #expect(light.top == ArtPalette.rgb(.spaceTop, scheme: .light))
+        #expect(light.top == ArtRGB(0.11, 0.22, 0.26) && light.bottom == ArtRGB(0.023, 0.039, 0.05))
         #expect(dark.top.r < light.top.r && dark.bottom.b < light.bottom.b)
         let hauler = AppIconArt.hauler(scale: 1)
         #expect(!hauler.isEmpty && hauler.boundingRect.midX > 400 && hauler.boundingRect.midX < 624)

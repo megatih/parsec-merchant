@@ -14,6 +14,7 @@ struct DeveloperTesterSheet: View {
                 list
                     .frame(minWidth: 260, idealWidth: 280)
                 preview
+                    .background { Plate(.sky).overlay(PMColor.space.opacity(0.68)) }
                     .frame(minWidth: 320, maxWidth: .infinity, maxHeight: .infinity)
             }
             Divider()

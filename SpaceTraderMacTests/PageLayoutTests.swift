@@ -302,8 +302,13 @@ struct PageLayoutTests {
         while let file = files?.nextObject() as? URL {
             guard file.pathExtension == "swift" else { continue }
             let text = try String(contentsOf: file, encoding: .utf8)
-            uses += text.components(separatedBy: "CharacterPortrait(").count - 1
-            #expect(!text.contains("Button { } label: { CharacterPortrait") && !text.contains("CharacterPortrait(genome: genome).focusable("))
+            uses += text.components(separatedBy: "CrewPhoto(").count - 1
+            #expect(!text.contains("CharacterPortrait("), "All in-game portraits use the current roster")
+            #expect(!text.contains("Button { } label: { CrewPhoto"))
+            for site in text.components(separatedBy: "CrewPhoto(").dropFirst() {
+                let modifiers = String(site.prefix(750))
+                #expect(modifiers.contains(".accessibilityAddTraits(.isImage)") && !modifiers.contains(".focusable("))
+            }
         }
         #expect(uses == 2, "CrewAvatarView and the famous captain: \(uses)")
     }

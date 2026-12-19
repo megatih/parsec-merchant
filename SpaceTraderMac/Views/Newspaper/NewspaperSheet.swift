@@ -25,6 +25,10 @@ struct NewspaperSheet: View {
                     Rectangle().frame(height: 1)
                 }
                 ScrollView {
+                    LocationScene(section: .bridge, system: SystemCardModel.make(state: state, system: state.commander.currentSystem))
+                        .frame(height: 108)
+                        .saturation(0.34)
+                        .overlay(alignment: .bottom) { Rectangle().fill(PMColor.accent).frame(height: 2) }
                     HStack(alignment: .top, spacing: 18) {
                         ForEach(Array(model.columns.enumerated()), id: \.offset) { column, lines in
                             if column > 0 { Divider() }
@@ -55,7 +59,7 @@ struct NewspaperSheet: View {
         .frame(width: 560)
         // UI-KEYS-021: Esc and ⌘. press the only button.
         .sheetEscape { session.dismissPresentation() }
-        .background(Color(nsColor: .textBackgroundColor))
+        .background { InstrumentBacking() }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AXID.Newspaper.sheet)
     }

@@ -1,5 +1,7 @@
 # Travel
 
+Use the camera control (⌥⌘V) to cycle through **Auto**, **Cockpit** and **Exterior**. Auto changes angle during flight and combat. Either manual angle stays selected across trips. Reduce Motion keeps Auto in the cockpit.
+
 Warping uses fuel: one unit per parsec. A wormhole takes you to a distant system for a tax, without using fuel.
 
 - The **Short-Range Chart** on the Bridge is the quick way: click a system in range, then **Warp** (⌘J).

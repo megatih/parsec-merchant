@@ -81,6 +81,8 @@
 | Logbook search (`logbook.search`) | ⎋ | clear | LOG-032 |
 | Encounter view | ↩ | the default action (never Attack or Surrender) or Continue Decision | UI-ENC-029, UI-ENC-036 |
 | | ⎋ | Stop when `canStop` (menu item; otherwise nothing) | UI-ENC-032, UI-ENC-040 |
+| Bridge | ⌥⌘P | Open the docked port view. Esc returns to trading | UI-KEYS-018 |
+| Transit or encounter | ⌥⌘V | Cycle Auto, Cockpit and Exterior | UI-KEYS-001 |
 | Transit view | ↩ / ⎋ | Skip the playback | UI-ENC-008 |
 | Welcome | ↩ | Quick Start | UI-SHELL-019 |
 | Game-over card (`gameOver.card`) | ↩ | New Game… | UI-ENC-082 |
@@ -154,7 +156,7 @@ Mouse modifiers are accelerators only; each has a visible control that does the 
 
 ## 6. Full keyboard navigation
 
-- **UI-KEYS-025** {M12} [UI] [M][W][P] Every control is reachable: with Full Keyboard Access on (UI tests launch with `-AppleKeyboardUIMode 2` [verify the value on macOS 27]), pressing ⇥ repeatedly from the window's first control visits every interactive element of each surface in A11Y's surface catalog (A11Y-028) before cycling. The UI test records the identifier of the focused element after each ⇥ (`value(forKey: "hasKeyboardFocus")`) until it repeats and checks the set contains every interactive element the identifier walk finds on that surface (UI-SHELL-127), excluding disabled controls and menu-bar items. (source: UX-VISION §9 "Keyboard: full traversal"; PRD §9 M12 "full keyboard navigation")
+- **UI-KEYS-025** {M12} [UI] [M][W][P] Every control is reachable: with Full Keyboard Access on (the test requests `-AppleKeyboardUIMode 2` for its own process and skips the traversal check when the system still limits Tab to text fields), pressing ⇥ repeatedly from the window's first control visits every interactive element of each surface in A11Y's surface catalog (A11Y-028) before cycling. The UI test records the identifier of the focused element after each ⇥ (`value(forKey: "hasKeyboardFocus")`) until it repeats and checks the set contains every interactive element the identifier walk finds on that surface (UI-SHELL-127), excluding disabled controls and menu-bar items. (source: UX-VISION §9 "Keyboard: full traversal"; PRD §9 M12 "full keyboard navigation")
 - **UI-KEYS-026** {M12} [UI] [M][W][P] Focus order: the main window has three `.focusSection()`s (sidebar, detail, inspector), entered in that order; the toolbar is reached with ⌃F5 (system). Within the detail area the order is the visual reading order (top to bottom, leading to trailing). Golden orders are checked by the UI test for two sections:
   - Bridge: the target card's controls (`bridge.target.previous`, `bridge.target.next`, `bridge.target.track`, `bridge.target.plotRoute`, `bridge.target.showOnMap`, `bridge.target.jump` when shown, `bridge.target.warp`) are consecutive, in their visual order, before the fuel (`bridge.fuel.*`), repair (`bridge.repair.*`), newspaper (`bridge.newspaper.read`), special-event (`bridge.special.*`) and galaxy-code (`bridge.galaxyCode.copy`) controls, which follow the card layout top to bottom;
   - Market: `market.filter`, `market.table`, the selected row's controls (`market.row.<item>.sell`, `.quantity`, `.buy`), then `market.recommendations`, `market.why` and the footer.

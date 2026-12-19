@@ -22,6 +22,8 @@ struct DesignerView: View {
                     allocation(draft, quote: quote, state: state)
                         .frame(minWidth: 340, maxWidth: 420)
                     summary(draft, quote: quote)
+                        .padding(PMSpace.m)
+                        .background(PMColor.panelInset, in: RoundedRectangle(cornerRadius: PMRadius.panel))
                 }
                 .padding()
             } else {
@@ -38,8 +40,7 @@ struct DesignerView: View {
         guard let state = session.state else { return }
         let current = DesignTemplates.list(state: state, yard: yard, saved: []).first?.design
             ?? Designer.minimumDesign(size: Designer.sizes(for: yard).first ?? .small, yard: yard)
-        let ship = state.commander.ship.type
-        draft = DesignerDraft(yard: yard, design: current, silhouette: ship)
+        draft = DesignerDraft(yard: yard, design: current)
     }
 
     // MARK: Left: allocation
@@ -57,10 +58,6 @@ struct DesignerView: View {
                     }
                 }
                 .accessibilityIdentifier(AXID.ShipDesigner.size)
-                Picker("Silhouette", selection: binding(\.silhouette)) {
-                    ForEach(ShipType.buyable, id: \.self) { Text(Names.ship($0)).tag($0) }
-                }
-                .accessibilityIdentifier(AXID.ShipDesigner.silhouette)
             }
             SwiftUI.Section("Allocation") {
                 ForEach(DesignerField.allCases, id: \.self) { f in stepper(f, draft: draft) }
@@ -138,10 +135,12 @@ struct DesignerView: View {
         VStack(alignment: .leading, spacing: 12) {
             VStack {
                 // D7: the preview fills its box.
-                ShipPortrait(input: ArtAdapters.designInput(draft.design, style: draft.silhouette, price: quote?.spec.price ?? 0))
+                HullInspection(input: ArtAdapters.designInput(quote?.design ?? draft.design, price: quote?.spec.price ?? 0,
+                                                                 liverySeed: session.state.map(ArtAdapters.playerLiverySeed)))
                     .frame(maxWidth: .infinity, minHeight: 130, maxHeight: 220)
                     .padding(.horizontal, PMSpace.m)
-                Text(Names.ship(draft.silhouette)).foregroundStyle(PMColor.textSecondary)
+                Text(draft.name.isEmpty ? String(localized: Names.size(draft.size)) : draft.name)
+                    .lineLimit(1).foregroundStyle(PMColor.textSecondary)
             }
             .padding(.vertical, PMSpace.s)
             .frame(maxWidth: .infinity, minHeight: 180)

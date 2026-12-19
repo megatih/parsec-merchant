@@ -15,17 +15,20 @@ public struct GameOverScene: View {
     public var accessibility: ArtAccessibility
     /// The player's own ship (statistics and equipment); nil = the kind's reference design.
     public var shipInput: ShipArtInput?
+    /// The Metal host supplies the foreground. The planet projector is common to both paths.
+    public var sceneryOnly: Bool
     @Environment(\.displayScale) private var displayScale
 
     public static let duration = EndingScenes.duration
 
     public init(end: GameEndArt, phase: Double = duration, ship: ShipArtKind = .gnat, accessibility: ArtAccessibility = .standard,
-                shipInput: ShipArtInput? = nil) {
+                shipInput: ShipArtInput? = nil, sceneryOnly: Bool = false) {
         self.end = end
         self.phase = phase
         self.ship = ship
         self.accessibility = accessibility
         self.shipInput = shipInput
+        self.sceneryOnly = sceneryOnly
     }
 
     /// The scene time (clamped to 0…4 s; the final frame under Reduce Motion).
@@ -36,7 +39,7 @@ public struct GameOverScene: View {
     public var body: some View {
         let t = Self.time(phase: phase, reduceMotion: accessibility.reduceMotion)
         let u = t / Self.duration
-        let end = end, scale = displayScale
+        let end = end, scale = displayScale, backdrop = sceneryOnly
         // Space is dark in both appearances.
         let ink = ArtInk(scheme: .dark, contrast: accessibility.increaseContrast)
         // ART-END-003: the player's own ship as it was at the end of the game (statistics, equipment and livery).
@@ -48,9 +51,10 @@ public struct GameOverScene: View {
         return Canvas { ctx, size in
             switch end {
             case .killed: EndingScenes.killed(&ctx, size: size, t: t, cast: cast, ink: ink)
-            case .retired: EndingScenes.retired(&ctx, size: size, u: u, scale: scale, cast: cast, ink: ink)
+            case .retired: EndingScenes.retired(&ctx, size: size, u: u, scale: scale, cast: cast, ink: ink, sceneryOnly: backdrop)
             case .boughtMoon, .boughtMoonGirl:
-                EndingScenes.moon(&ctx, size: size, u: u, scale: scale, princess: end == .boughtMoonGirl, cast: cast, ink: ink)
+                EndingScenes.moon(&ctx, size: size, u: u, scale: scale, princess: end == .boughtMoonGirl, cast: cast,
+                                  ink: ink, sceneryOnly: backdrop)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -175,7 +179,8 @@ enum EndingScenes {
 
     /// Low orbit at sunset: the sun sinks behind the planet's limb through layered atmosphere while the stars come out, and
     /// the player's ship, small against the planet, drifts to a stop with its engines dying.
-    static func retired(_ ctx: inout GraphicsContext, size: CGSize, u: Double, scale: Double, cast: EndingCast, ink: ArtInk) {
+    static func retired(_ ctx: inout GraphicsContext, size: CGSize, u: Double, scale: Double, cast: EndingCast, ink: ArtInk,
+                        sceneryOnly: Bool = false) {
         let w = size.width, h = size.height
         space(&ctx, size: size, seed: 0x5245_5449, stars: 0.15 + 0.85 * u, ink: ink)
         let radius = w * 1.25
@@ -222,6 +227,7 @@ enum EndingScenes {
         g.fill(Path(ellipseIn: CGRect(x: -glare, y: -glare, width: 2 * glare, height: 2 * glare)),
                with: .radialGradient(Gradient(colors: [ArtRGB(1, 0.92, 0.75, 0.75).color, ArtRGB(1, 0.6, 0.3, 0.2).color, ArtRGB(1, 0.5, 0.2, 0).color]),
                                      center: .zero, startRadius: 0, endRadius: glare))
+        guard !sceneryOnly else { return }
         // The ship: small against the planet, coasting in from the right and coming to rest high on the left of the sun.
         // It is lit from below and behind, so it reads as a dark hull with a warm rim towards the sun.
         let s = settle(u)
@@ -247,7 +253,8 @@ enum EndingScenes {
 
     /// The surface of the moon at Utopia: cratered regolith to a close horizon under a low sun, a pressurised habitat with
     /// lit windows, a landing pad with the player's ship on it, and the parent planet large in the black sky.
-    static func moon(_ ctx: inout GraphicsContext, size: CGSize, u: Double, scale: Double, princess: Bool, cast: EndingCast, ink: ArtInk) {
+    static func moon(_ ctx: inout GraphicsContext, size: CGSize, u: Double, scale: Double, princess: Bool, cast: EndingCast, ink: ArtInk,
+                     sceneryOnly: Bool = false) {
         let w = size.width, h = size.height
         space(&ctx, size: size, seed: 0x4D4F_4F4E, stars: 1, ink: ink)
         // The parent planet, large in the sky, lit by the same sun.
@@ -273,6 +280,7 @@ enum EndingScenes {
         ctx.fill(Path(CGRect(x: 0, y: horizon, width: w, height: h - horizon)),
                  with: .linearGradient(Gradient(colors: [.black.opacity(0), .black.opacity(0.38)]), startPoint: CGPoint(x: 0, y: horizon),
                                        endPoint: CGPoint(x: w * 0.4, y: h)))
+        guard !sceneryOnly else { return }
         // The base stands on the plain between the viewer and the horizon.
         let floor = horizon + h * 0.20
         let unit = h * 0.070
