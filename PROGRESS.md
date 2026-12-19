@@ -3,8 +3,12 @@
 ## Status
 
 - **Current milestone:** M36. The cockpit and fleet redesign is implemented. M37 tracks full manual coverage separately from the 3.0 release checks.
-- **Version:** 3.0.0, build 2. See [release notes](CHANGELOG.md), [QA evidence](docs/QA-REPORT.md) and the [roadmap](docs/design/Parsec-Merchant-Roadmap.md).
+- **Version:** 3.0.1, build 3. See [release notes](CHANGELOG.md), [QA evidence](docs/QA-REPORT.md) and the [roadmap](docs/design/Parsec-Merchant-Roadmap.md).
 - **Blockers:** none
+
+## Window layout and distribution
+
+[3.0.1](docs/releases/v3.0.1.md) fits all four endings in the standard minimum window, keeps chart and purchase actions visible and updates Help and the public gallery. The [layout review](docs/design/WindowFit.md) lists the tested windows, sheets and text sizes. The [QA report](docs/QA-REPORT.md) separates release checks from the remaining manual work.
 
 ## Cockpit and fleet
 

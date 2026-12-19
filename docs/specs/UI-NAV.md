@@ -1,6 +1,6 @@
 # UI-NAV: navigation, pages and fair information
 
-> **3.0 update.** [Flight art](../design/FlightArt.md) and the [fleet guide](../design/Photorealistic-Fleet.md) describe the current visuals and inspection controls. Earlier procedural illustrations remain reference and fallback implementations. See the [current keyboard map](../../README.md#keyboard-shortcuts).
+> **3.0.1 update.** See [window layouts and test coverage](../design/WindowFit.md). [Flight art](../design/FlightArt.md) and the [fleet guide](../design/Photorealistic-Fleet.md) describe the current visuals and inspection controls. Earlier procedural illustrations remain reference and fallback implementations. See the [current keyboard map](../../README.md#keyboard-shortcuts).
 
 > Format (PRD §7): `- **ID** {Mn} [UI] [M][W][P] statement`. `[M]` Modern, `[W]` Windows 2.01, `[P]` Palm 1.2.2. `[UI]` = verified by app tests hosted in the app or by XCUITest.
 > Milestones: M18–M28 (`docs/PRD-UI-Revamp.md` §7). The first number on the PROGRESS status line is the last finished milestone; an ID becomes due when its milestone is finished.
@@ -25,12 +25,12 @@
 - **UI-PG-002** {M23} [UI] [M][W][P] Each page opens with keyboard focus on its first control, restores its last selection during a session, and has an identifier `page.‹name›`.
 - **UI-PG-003** {M23} [UI] [M][W][P] Every page reads its content from the existing `…Model.make(state:)` types; a page shows only what its engine preview offers under the active ruleset (for example the Designer panel appears only when `designQuote` is available here).
 - **UI-PG-010** {M23} [UI] [M][W][P] Selecting is one click; buying is the button; double-click is only an accelerator. The Compare toggle is removed (the comparison is always shown).
-- **UI-PG-020** {M23} [UI] [M][W][P] Buy and Sell are buttons; drag and drop stays as an accelerator. The 280 pt detail form is removed; item details are in each row and its help tag.
+- **UI-PG-020** {M23} [UI] [M][W][P] Buy and Sell are buttons; drag and drop stays as an accelerator. The 280 pt detail form is removed; item details are in each row and its help tag. Longer inventories scroll above the ship and sell target.
 - **UI-PG-030** {M23} [UI] [M][W][P] Police Record, Reputation and kills are removed from this page (they are on Commander Status).
-- **UI-PG-040** {M23} [UI] [M][W][P] The page shows every field the 1.1.0 inspector showed (a test compares against `InspectorModel`). The "Show Commander Status" App Intent opens this page.
+- **UI-PG-040** {M23} [UI] [M][W][P] The page shows every field the 1.1.0 inspector showed (a test compares against `InspectorModel`). The "Show Commander Status" App Intent opens this page. Show Statistics stays in the header above the commander, crew, ship, cargo, finances and quest panels.
 - **UI-PG-050** {M23} [UI] [M][W][P] Options that a ruleset does not have are not shown; the list comes from the ruleset's option flags.
 - **UI-PG-060** {M24} [UI] [M][W][P] Clicking a system selects it and fills the Selected System panel, including the ten average prices from `TradeIntel.quote` with their tags (this replaces the "Find Prices" sheet and the pinned card). **Set as Target** changes the Target System; selecting alone does not. (This differs from the Short-Range Chart, where one click sets the target, because the Galactic Chart is for looking around.)
-- **UI-PG-061** {M24} [UI] [M][W][P] One search: the Find System sheet (⌘F everywhere, ⌥⌘F kept as an alias). The inline map search is removed; the filters stay in the left panel. The cheat-code entry through Find stays.
+- **UI-PG-061** {M24} [UI] [M][W][P] One search: the Find System sheet (⌘F everywhere, ⌥⌘F kept as an alias). Filters sit on the left in the main chart. The narrow separate chart places them below the selected system in its sidebar. The cheat-code entry through Find stays.
 - **UI-PG-062** {M24} [UI] [M][W][P] Wormholes, tracking (Track / Stop Tracking button, and ⌥-click as an accelerator), Plot Route, heatmaps, legend, zoom, the singularity **Jump…** button (only where the engine offers it) and the keyboard map keys keep their behaviour.
 - **UI-PG-063** {M24} [UI] [M][W][P] MAP-097 and the intel fairness tests stay green unchanged.
 - **UI-PG-070** {M26} [UI] [M][W][P] After M26 no view under `APP/Views/` uses a pre-revamp container or style (the audits UI-DS-021…023 enforce this at M27; M26 removes the last users).

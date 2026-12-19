@@ -14,7 +14,7 @@ struct SettingsView: View {
                 Tab(value: tab) {
                     content(tab)
                         .frame(width: 520)
-                        .frame(minHeight: 260)
+                        .frame(minHeight: 480)
                         .tint(PMColor.accent)
                         .scrollContentBackground(.hidden)
                         .background(PMColor.panel)

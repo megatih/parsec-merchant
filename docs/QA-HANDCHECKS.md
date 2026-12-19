@@ -1,12 +1,18 @@
-# Manual checks for Parsec Merchant 3.0.0
+# Manual checks for Parsec Merchant 3.0.1
 
 Use the [installation instructions](../README.md#install) and a separate test account or Mac. Record the build, macOS version, display size, ruleset and outcome for each check in [the QA report](QA-REPORT.md). Restore any system settings you change. These checks supplement the automated suite and the [redesign roadmap](design/Parsec-Merchant-Roadmap.md).
 
 ## Installation and upgrades
 
 - Download the DMG and its checksum in a browser on another Mac. Verify the checksum, open the image, inspect the Finder layout and drag the app to Applications. Eject, open the app and verify the first-open instructions. Repeat with the ZIP. Check the icon and About window.
-- In a disposable account, export a backup and quit 2.0.0 with a normal career and an Ironman career. Replace the app. Confirm slots, autosaves, scores, journals, achievements and settings survive. Check import, export and backup recovery using copies.
+- In a disposable account, export a backup and quit 2.0.0 or 3.0.0 with a normal career and an Ironman career. Replace the app. Confirm slots, autosaves, scores, journals, achievements and settings survive. Check import, export and backup recovery using copies.
 - Play a complete graphical career under each ruleset. Exercise all four endings, including standard and custom ships where supported. Review the final score, Logbook, achievements, high scores and the return to the welcome screen.
+
+## Window layout
+
+- At standard text size, resize from 1440 × 860 to 1200 × 680. Check both moon endings, death and retirement. Look for the scene, result, score, badges, career totals and all five actions together without scrolling. Open the Logbook and return. Compare a shared PNG with the career values.
+- Check **Clear** and **Warp** with the legend and a long route open. Shrink the separate chart to 640 × 480 and pan the map. Review the statistics charts with both profit and loss, and inspect a ship purchase with a long list of transfers.
+- Repeat with larger text. Verify that offscreen list entries can be reached and the actions remain accessible. See [automated coverage](design/WindowFit.md).
 
 ## Flight, rendering and performance
 

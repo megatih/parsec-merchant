@@ -13,6 +13,14 @@ enum ScenarioRunner {
         switch name {
         case "smoke": return smoke(session: session) ? 0 : 1
         #if DEBUG
+        case let name where name.hasPrefix("ending:"):
+            guard let end = GameEndType.allCases.first(where: { name == "ending:\($0)" }) else { return 2 }
+            var state = GameState(config: NewGameConfig(commanderName: "Alexandra Montgomery", ruleset: .modern, seed: 24))
+            state.cheatsUsed = true
+            state.commander.shipName = "Morning Star"
+            state.phase = .gameOver(end)
+            session.install(GameEngine(state: state), gameID: SlotStore.newSlotID(), slotID: nil)
+            return nil
         case "fleetYard":
             var state = GameState(config: NewGameConfig(commanderName: "Fleet", ruleset: .modern, seed: 24))
             state.cheatsUsed = true

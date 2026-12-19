@@ -35,10 +35,10 @@
 
 ## 5. Statistics tab (app)
 
-- **STAT-017** {M10} [UI] [M][W][P] The Statistics tab (`logbook.stats`) shows the STAT-014 tiles (`logbook.stats.figure.<StatFigureKind>`), a Swift Charts line of net worth over days (`logbook.stats.worthChart`, `worthSeries(maxPoints: 400)`), signed bars of profit by commodity (`logbook.stats.profitChart`, positive and negative bars also carry "+"/"−" labels), and bars of kills by ship type (`logbook.stats.killsChart`, ship types with zero omitted). Empty charts show "No data yet". (source: UX-VISION §4.10 "Statistics")
+- **STAT-017** {M10} [UI] [M][W][P] The Statistics tab (`logbook.stats`) shows the STAT-014 tiles (`logbook.stats.figure.<StatFigureKind>`), a Swift Charts line of net worth over days (`logbook.stats.worthChart`, `worthSeries(maxPoints: 400)`), signed bars of profit by commodity (`logbook.stats.profitChart`, positive and negative bars also carry "+"/"−" labels), and bars of kills by ship type (`logbook.stats.killsChart`, ship types with zero omitted). The three charts share a row. Signed amounts appear beside commodity names. Empty charts show "No data yet". (source: UX-VISION §4.10 "Statistics")
 - **STAT-018** {M10} [UI] [M][W][P] The tab shows "Statistics since day N" for a partial history (STAT-004) and, for a cheated game, a notice "Cheats were used in this game" without hiding any figure (cheats disable achievements and high scores, not statistics). (source: PRD §8.3; STAT-004)
 - **STAT-019** {M10} [UI] [M][W][P] Edit › Copy with the Statistics tab shown copies `StatsMarkdown.render(stats:, header: (label, value), labels: (StatFigureKind) -> String, values: (StatFigureValue) -> String)` (ParsecInsights, pure: a two-column Markdown table of the figures; header, labels and formatted values supplied by the app) to the pasteboard. Golden test of the renderer with stub labels. (source: UX-VISION §10.1 "Copy is enabled for the log and stats")
-- **STAT-020** {M10} [UI] [M][W][P] The inspector's commander area gains "Show Statistics" (`inspector.showStatistics`), which selects the Logbook's Statistics tab, replacing the classic Commander Status totals that are not already shown. (source: UX-VISION §12 "FormViewCommander / FormViewShip → Inspector (+ Logbook › Statistics)")
+- **STAT-020** {M10} [UI] [M][W][P] **Show Statistics** (`inspector.showStatistics`) in the Commander Status header selects the Statistics tab of the Logbook. It remains visible when long status details scroll.
 
 ## 6. Career card
 

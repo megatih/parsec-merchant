@@ -1,5 +1,25 @@
 # Parsec Merchant QA report
 
+## 3.0.1 · build 3 · 19 December 2026
+
+Tested on Apple silicon with macOS 27.3 and Xcode 27.3. See the [release notes](releases/v3.0.1.md), [window audit](design/WindowFit.md) and [manual checklist](QA-HANDCHECKS.md).
+
+| Area | Results |
+| --- | --- |
+| Build | A clean Debug build and a fresh Release archive used the SpaceTraderMac scheme with Swift warnings treated as errors. The diagnostic check reported zero Xcode warnings or errors. |
+| Hosted tests | Xcode reported 602 passes, including 599 Swift Testing tests in 55 suites. The Release map benchmark skipped in Debug. Replacing the Debug event list fixed two AppKit table warnings. Upgrade tests reopened and resaved slots marked 2.0.0 and 3.0.0 under all three rulesets, checking the game state and journal. |
+| Package and gameplay | All 1,393 Swift package tests passed. Line coverage reached 98.8% for ParsecEngine, 98.5% for ParsecPersistence and 99.0% for ParsecInsights. Fuzz testing completed 2,000 games in each of Modern, Windows 2.01 and Original Palm 1.2.2 without a violation. |
+| Window layouts | The development walks covered 54 screens and states at both standard sizes and 47 at the largest text setting. The running app exposed all five actions at the minimum size on both moon victories, death and retirement. The retirement window resized from 1440 × 860 to 1200 × 680. Logbook, Back to Summary, High Scores and the default Return action worked. |
+| Sheets and charts | The purchase preview, Buy Ship and Cancel were checked at minimum, default and large-text sizes. Other tests included 13 hosted sheets, full inventories, all ten commodities, signed chart values and an 18-hop route in both the main and separate chart windows. |
+| Screenshots | All three flight and README capture tests passed. The review covered 23 screenshots. The gallery includes four new captures and updated views of retirement, the Galactic Chart and Statistics. |
+| Source checks | Strict SwiftLint, localization export, the icon check, the 22 protected files and the gameplay comparisons passed. Specification tracing covered 2,603 requirements. The English catalogs contain 2,286 app entries and two Shortcuts entries. |
+| Release benchmarks | All nine simulated careers ended as expected. The trading bot completed 60 games with no violations. All eight simulator timings met their budgets. Rendering one second of audio took 5.76 ms against a 50 ms budget. Chart medians ranged from 0.257 to 0.429 ms against an 8 ms budget. |
+| Distribution | The DMG mounted read-only with its installer background and Applications link. The ZIP passed integrity checks. The two extracted apps matched and passed strict signature, sandbox, hardened runtime, version, architecture, asset, Help, license and credits checks. Each created, loaded and removed a temporary save. |
+
+The app uses ad-hoc signing. Developer ID signing and notarization remain unavailable for this build. The packaging tool uses deprecated `hdiutil` commands on this Mac. The hosted test process logged system Shortcuts connection messages (Cocoa 4097). [PlanetLiveTests](../SpaceTraderMacTests/PlanetLiveTests.swift) deliberately sends invalid shader source to Metal after comparing three rendered frames. This produces an expected “Compiler failed to build request” message. The production shaders passed, and Xcode reported zero build errors, warnings or analyzer warnings.
+
+Coverage includes targeted UI tests and English screenshot walks for this update. A browser download with quarantine on a second Mac, in-place upgrades, full graphical careers, a VoiceOver review and sustained hardware testing remain manual work. The earlier 3.0.0 report below records the broader UI and pseudo-localization runs for that version.
+
 ## 3.0.0 · build 2 · 19 December 2026
 
 Test environment — Apple silicon, macOS 27.3, Xcode 27.3. See the [release procedure](../CONTRIBUTING.md#release-process) for the commands and [production artwork](design/FlightArt.md) for the asset inventory.

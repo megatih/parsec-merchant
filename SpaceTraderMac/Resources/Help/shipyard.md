@@ -5,7 +5,7 @@ Drag left or right to turn the near side of the hull in that direction. Drag ver
 The Shipyard (⌘2) sells ships when the system's tech level is high enough. Your old ship is traded in, and its value is subtracted from the price.
 
 - Select a ship to see it drawn, with its cargo bays, weapon, shield and gadget slots, crew quarters, fuel range and hull strength compared with your own ship's.
-- Click **Buy Ship…** to review the purchase. Special equipment such as a unique laser or shield can sometimes be moved to the new ship for a fee; anything that doesn't fit is lost.
+- Click **Buy Ship…** to review the purchase. You can transfer some special equipment for a fee. Anything that does not fit is lost. Scroll through long transfer lists and check **Final cost** before you confirm.
 - An **escape pod** saves you (but not your ship) when you are destroyed.
 - In rulesets with custom shipyards, the **Designer** builds a ship to your own specification. Change the allocation to see the hull, tanks, armor and equipment mounts take shape. A saved design recreates the same structure when built to the same specifications.
 

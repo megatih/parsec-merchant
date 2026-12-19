@@ -1,6 +1,6 @@
 # Parsec Merchant implementation roadmap
 
-> **3.0 status.** See [production artwork](FlightArt.md) and [verification and remaining manual checks](../QA-REPORT.md). The milestones below document design targets. The release criteria and actual results are recorded separately.
+> **3.0.1 status.** See [window layout verification](WindowFit.md), [production artwork](FlightArt.md) and [verification and remaining manual checks](../QA-REPORT.md). The milestones below document design targets. The release criteria and actual results are recorded separately.
 
 The first playable result should let a player load cargo, choose a destination, launch, survive an ambush and dock again. It puts photorealism, the trading interface and the camera under real playing conditions before the team builds the rest of the fleet.
 

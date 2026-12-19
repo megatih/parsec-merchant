@@ -140,7 +140,7 @@ final class ManualQAUITests: ParsecUITestCase {
     }
 
     /// A screenshot of `element`, or of the whole screen (Full Screen, where only the app shows) when nil.
-    private func shoot(_ name: String, _ element: XCUIElement?) {
+    func shoot(_ name: String, _ element: XCUIElement?) {
         RunLoop.current.run(until: Date().addingTimeInterval(0.6))
         let shot = element?.screenshot() ?? XCUIScreen.main.screenshot()
         let a = XCTAttachment(screenshot: shot)

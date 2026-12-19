@@ -201,6 +201,9 @@ enum AXID {
 
     enum GameOver {
         static let card = "gameOver.card"
+        static let newGame = "gameOver.newGame"
+        static let share = "gameOver.share"
+        static let showLogbook = "gameOver.showLogbook"
         static let highScores = "gameOver.highScores"
         static let mainMenu = "gameOver.mainMenu"
     }

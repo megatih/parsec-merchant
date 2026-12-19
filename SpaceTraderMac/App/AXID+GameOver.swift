@@ -6,6 +6,7 @@ nonisolated extension AXID {
     enum GameOver {
         static let card = "gameOver.card"
         static let vignette = "gameOver.vignette"
+        static let result = "gameOver.result"
         static let score = "gameOver.score"
         static let highScore = "gameOver.highScore"
         static let career = "gameOver.career"
@@ -13,7 +14,7 @@ nonisolated extension AXID {
         static let mainMenu = "gameOver.mainMenu"
         static let highScores = "gameOver.highScores"
         static let share = "gameOver.share"
-        static let all = [card, vignette, score, highScore, career, newGame, mainMenu, highScores, share]
+        static let all = [card, vignette, result, score, highScore, career, newGame, mainMenu, highScores, share]
     }
 
     enum Scores {

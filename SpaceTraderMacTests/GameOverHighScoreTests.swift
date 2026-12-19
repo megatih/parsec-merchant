@@ -132,7 +132,7 @@ struct GameOverHighScoreTests {
             #expect(AXID.all.contains(id))
         }
         #expect(Set(AXID.all).count == AXID.all.count)
-        #expect(AXID.GameOver.all == ["gameOver.card", "gameOver.vignette", "gameOver.score", "gameOver.highScore",
+        #expect(AXID.GameOver.all == ["gameOver.card", "gameOver.vignette", "gameOver.result", "gameOver.score", "gameOver.highScore",
                                       "gameOver.career", "gameOver.newGame", "gameOver.mainMenu", "gameOver.highScores",
                                       "gameOver.share"])
     }

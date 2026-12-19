@@ -1,6 +1,6 @@
 # Parsec Merchant: UX Vision
 
-> Design brief. See [production artwork](FlightArt.md) for the shipped 3.0 implementation and [screenshots](../../README.md#screenshots) for actual gameplay.
+> Design brief. See [window layouts](WindowFit.md) and [production artwork](FlightArt.md) for the shipped 3.0.1 implementation and [screenshots](../../README.md#screenshots) for actual gameplay.
 
 > **Release 2.0:** `docs/PRD-UI-Revamp.md` §3–§4 supersede this document for the window layout (dock bar, status bar, Bridge with the Cargo market), every page, the encounter screen, the menu bar and the visual design. What it does not cover (principles, the event feed, reports, accessibility goals) still stands here.
 >
@@ -21,7 +21,7 @@
 ## 2. Window and scene structure
 | Scene | Kind | Purpose |
 |---|---|---|
-| Main | `Window("Parsec Merchant", id: "main")`, min 1100×720, default 1320×860, restores frame | The game |
+| Main | `Window("Parsec Merchant", id: "main")`, min 1200×680 at standard text size, default 1440×860, restores frame | The game |
 | Galaxy Chart | `Window(id: "galaxy")`, ⇧⌘M | A large, detachable map, ideal on a second display. It stays in sync with the main window. |
 | Settings | `Settings` (⌘,) | App-wide only. Tabs: General (Text Size, fast travel, arrival report style, tactical readout), Sound, Intelligence (Foundation Models), Advanced (reset tips, achievements and high scores). **Per-save game options are not here.** They live in **Game › Options…** (⌥⌘O), a sheet that is disabled when no game is loaded. |
 | High Scores | `Window(id: "scores")` | Top 10 per ruleset |

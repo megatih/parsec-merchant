@@ -3,6 +3,10 @@ build/
 DerivedData/
 dist/
 *.xcresult
+*.app/
+*.dmg
+*.pkg
+*.log
 Packages/ParsecKit/.build/
 .build/
 .swiftpm/
@@ -26,6 +30,10 @@ Config/Local.xcconfig
 !.env.example
 *.p8
 *.p12
+*.pfx
+*.keychain
+*.keychain-db
+*.csr
 *.pem
 *.key
 *.cer
@@ -34,6 +42,10 @@ Config/Local.xcconfig
 *.xcarchive/
 *.dSYM/
 __pycache__/
+
+# Player exports stay private. The versioned save fixtures are test inputs.
+*.parsecsave
+!Packages/ParsecKit/Tests/Fixtures/saves/**/*.parsecsave
 
 # Historical QA captures live at the release tags
 docs/screenshots/qa/

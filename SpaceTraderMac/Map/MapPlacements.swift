@@ -28,6 +28,7 @@ struct GalaxySectionView: View {
 /// Measures of the Galactic Chart's layout, in design points.
 nonisolated enum ChartMetrics {
     static let selectionWidth: CGFloat = 300
+    static let routeWidth: CGFloat = 320
 }
 
 /// The Galaxy Chart window's content (MAP-076).

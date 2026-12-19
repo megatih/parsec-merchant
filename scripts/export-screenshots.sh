@@ -28,8 +28,8 @@ if [ "$MODE" = "readme" ]; then
   RESULT="build/results/screenshots.xcresult"
   PREFIX="readme-"
   DEST="docs/screenshots"
-  EXPECTED="readme-welcome readme-bridge readme-personnel readme-galaxy readme-shipyard-designer readme-logbook-statistics
-            readme-achievements readme-encounter readme-arrival readme-newspaper readme-gameover readme-bridge-dark
+  EXPECTED="readme-welcome readme-bridge readme-personnel readme-status readme-galaxy readme-shipyard-designer readme-logbook-statistics
+            readme-achievements readme-encounter readme-arrival readme-newspaper readme-gameover readme-moon readme-moon-ziyal readme-killed readme-bridge-dark
             flight-port flight-cargo flight-hangar flight-crew flight-exterior flight-cockpit fleet-inspection"
   rm -rf "$RESULT"
   mkdir -p build/logs build/results
@@ -108,7 +108,7 @@ if not copied:
     sys.exit(1)
 PY
 
-# The QA review set is downscaled to 1320 px wide (1x of the 1100-pt window class) to keep the repository small;
+# The QA review set is downscaled to 1320 px wide to keep the repository small;
 # the public gallery is exported at 1680 px. Original captures remain in the result bundle.
 if [ "$MODE" = "qa" ] || [ "$MODE" = "manual" ]; then
   for f in "$DEST"/qa-*.png; do sips -Z 1320 "$f" > /dev/null; done

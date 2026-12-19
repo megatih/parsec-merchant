@@ -1,6 +1,6 @@
 # Parsec Merchant: Product Requirements Document (PRD) v1.1
 
-> Historical release specification. For 3.0, see [current implementation](design/FlightArt.md), [release checks](QA-REPORT.md) and [contributor guidance](../CONTRIBUTING.md). The rules, save format and protected planet rendering remain in force.
+> Historical release specification. For 3.0.1, see [window layouts](design/WindowFit.md), [production artwork](design/FlightArt.md), [release checks](QA-REPORT.md) and [contributor guidance](../CONTRIBUTING.md). The rules, save format and protected planet rendering remain in force.
 
 ## 1. Product summary
 **Parsec Merchant** is a native macOS remake of *Space Trader*, the classic Palm OS trading and combat game by Pieter Spronck (2000–2005, GPL). It is built from the C# port "Space Trader for Windows 2.01" by Jay French and David Pierron. The local source is at `$PM_CSHARP_SOURCE` and is read-only.

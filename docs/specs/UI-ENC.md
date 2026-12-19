@@ -1,6 +1,6 @@
 # UI-ENC: Encounter, transit and event UX
 
-> **3.0 update.** [Flight art](../design/FlightArt.md) and the [fleet guide](../design/Photorealistic-Fleet.md) describe the current visuals and inspection controls. Earlier procedural illustrations remain reference and fallback implementations. See the [current keyboard map](../../README.md#keyboard-shortcuts).
+> **3.0.1 update.** See [window layouts and test coverage](../design/WindowFit.md). [Flight art](../design/FlightArt.md) and the [fleet guide](../design/Photorealistic-Fleet.md) describe the current visuals and inspection controls. Earlier procedural illustrations remain reference and fallback implementations. See the [current keyboard map](../../README.md#keyboard-shortcuts).
 
 > Format (PRD §7): `- **ID** {Mn} [UI] [M][W][P] statement (source)`. `[M]` Modern, `[W]` Windows 2.01, `[P]` Palm 1.2.2. `[UI]` = verified by app tests that need a window (`SpaceTraderMacTests` hosted in the app) or by XCUITest (`SpaceTraderMacUITests`). Bullets without `[UI]` are pure logic: app-target functions over Sendable values, unit-tested in `SpaceTraderMacTests` without a window, or the engine additions of §15, unit-tested in `ParsecEngineTests`. `[manual]` = a QA-REPORT row.
 > Milestones: everything here is {M9} (PRD §9 M9: "Encounter mode, transit (Dock tile progress), auto-repeat, combat log, tactical readout, plunder/trade/consent sheets, the arrival report card, event feed, newspaper, special-event sheets, game over with the career card, high scores"; exit: `--ui` flow 2 green and "every `PendingDecision` and ALR mapping has a presentation (test)"). Later items are listed in §16 with their own tag: Logbook, statistics, achievements and flavor {M10} (LOG, STAT, ACH, LLM, INT); ship art, animation, audio and haptics {M11} (ART, AUD); accessibility audit, Text Size, keyboard and localization completeness {M12} (A11Y, UI-KEYS).
@@ -270,13 +270,13 @@
 ## 12. Game over and the career card
 
 - **UI-ENC-081** {M9} [M][W][P] `ScoreText.tenths(_ t: Int, ruleset: Ruleset) -> String` is the single score formatter, used by the game-over card, the retire sheet, the career card and the high-score rows. It follows SCORE-024: the integer part is grouped and both parts carry the C# sign ("-596.-9%", "0.-5%"). It follows SCORE-025 for Palm, which prints the integer part ungrouped. It replaces `GameOverModel.scoreText` and `ConfirmationText.tenths`, which used `abs`. Golden values come from SCORE-027/028. (source: SCORE-024, SCORE-025, SCORE-027, SCORE-028)
-- **UI-ENC-082** {M9} [UI] [M][W][P] In `.gameOver(end)` the detail area is a full-window card (`gameOver.card`). Its content, in the SCORE-015 order:
-  1. A vignette placeholder per ending (`gameOver.vignette`): destroyed, retired, moon, or moon-girl (Modern only, `.boughtMoonGirl`). The animations are {M11}.
-  2. The ending title (`Names.ending`) and, for `killed`, the cause line from the final combat log entry ("Your ship was destroyed by the pirate Hornet.").
+- **UI-ENC-082** {M9} [UI] [M][W][P] In `.gameOver(end)` the full-window card (`gameOver.card`) presents the scene and result beside the career record with a fixed action row below. At standard text size everything fits at 1200 × 680. With larger text only the career details may scroll. See [window checks](../design/WindowFit.md). The SCORE-015 reading order is as follows.
+  1. The animated scene for the ending (`gameOver.vignette`): destroyed, retired, moon, or moon-girl (Modern only, `.boughtMoonGirl`). The scene retains its 16∶9 proportions.
+  2. The result (`gameOver.result`) includes the ending title (`Names.ending`) and the cause of death when available, including combat or reactor meltdown.
   3. "You achieved a score of X.Y%" (`gameOver.score`).
   4. The high-score outcome (`gameOver.highScore`, UI-ENC-084) with the Ironman badge and ↺ marker.
   5. The career card (`gameOver.career`, UI-ENC-083).
-  6. The actions New Game… (`gameOver.newGame`, the default), Main Menu (`gameOver.mainMenu`, Close Game), High Scores (`gameOver.highScores`, which opens the scores window at the game's ruleset with the new rank highlighted) and Share (`gameOver.share`).
+  6. Main Menu (`gameOver.mainMenu`), High Scores (`gameOver.highScores`, with the new rank highlighted), Share (`gameOver.share`), Show Logbook (`gameOver.showLogbook`) and New Game… (`gameOver.newGame`, the default). Back to Summary returns from the Logbook.
   
   The sidebar and toolbar are disabled (SCORE-013). (source: UX-VISION §5.5; SCORE-015; ALR-096…103; UI-SHELL-097)
 - **UI-ENC-083** {M9} [M][W][P] `CareerCard.make(state: GameState, end: GameEndType, recorded: RecordedScore?) -> CareerCard` (pure, from state only, so a reopened ended save shows the same card) lists:

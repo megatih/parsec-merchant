@@ -151,7 +151,7 @@ struct LicenseSheet: View {
                 .accessibilityIdentifier(AXID.About.licenseClose)
         }
         .padding(PMSpace.xl)
-        .frame(width: 620, height: 520)
+        .frame(width: 488, height: 520)
         // UI-KEYS-021: Esc and ⌘. press the only button.
         .sheetEscape { dismiss() }
     }

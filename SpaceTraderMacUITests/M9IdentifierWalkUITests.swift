@@ -64,8 +64,9 @@ final class M9IdentifierWalkUITests: ParsecUITestCase {
         walk(card, surface: "game-over card")
         walk(mainWindow, surface: "main window with the game-over card")
 
-        // The career card's M10 statistics rows (STAT-022) can push the actions below the fold.
-        reveal(element(AXID.GameOver.highScores), in: card).click()
+        // UI-ENC-082: the actions stay in view even with all career statistics.
+        XCTAssertTrue(element(AXID.GameOver.highScores).isHittable)
+        click(AXID.GameOver.highScores)
         waitFor(AXID.Scores.window)
         walk(element(AXID.Scores.window), surface: "High Scores window with the retired career")
     }

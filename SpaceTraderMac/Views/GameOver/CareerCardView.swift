@@ -8,17 +8,20 @@ import UniformTypeIdentifiers
 /// UI-ENC-083: the career card. Also rendered as the shared PNG (UI-ENC-085), so it reads only its `CareerCard`.
 struct CareerCardView: View {
     let card: CareerCard
+    // The PNG keeps its original fixed dimensions. The in-game card uses the column width and interface scale.
+    var inGame = false
+    @Environment(\.pmScale) private var scale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: inGame ? PMSpace.s * scale : 10) {
             HStack(alignment: .firstTextBaseline) {
                 Text(verbatim: card.commanderName).scaledFont(.title2, weight: .bold).accessibilityAddTraits(.isHeader)
                 Spacer()
                 Text(verbatim: CareerText.ship(card)).foregroundStyle(PMColor.textPrimary)
             }
             .foregroundStyle(.white)
-            .padding(.horizontal, PMSpace.m)
-            .frame(minHeight: 72)
+            .padding(.horizontal, PMSpace.m * scale)
+            .frame(minHeight: inGame ? 56 * scale : 72)
             .background {
                 Plate(card.end == .killed ? .sky : (card.end == .retired ? .harbor : .base))
                 LinearGradient(colors: [.black.opacity(0.88), .black.opacity(0.45), .black.opacity(0.93)],
@@ -26,7 +29,7 @@ struct CareerCardView: View {
             }
             .overlay(alignment: .bottom) { Rectangle().fill(PMColor.accent).frame(height: 2) }
             Divider()
-            Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 6) {
+            Grid(alignment: .leading, horizontalSpacing: PMSpace.l * scale, verticalSpacing: inGame ? PMSpace.xs * scale : 6) {
                 row("Rules", Text("\(Text(Names.ruleset(card.ruleset))) · \(Text(Names.difficulty(card.difficulty)))"))
                 row("Galaxy code", Text(verbatim: card.galaxyCode))
                 row("Ending", Text(Names.ending(card.end)))
@@ -62,8 +65,8 @@ struct CareerCardView: View {
                 }
             }
         }
-        .padding(PMSpace.xl)
-        .frame(width: 440, alignment: .leading)
+        .padding(inGame ? PMSpace.l * scale : PMSpace.xl)
+        .frame(width: inGame ? nil : 440, alignment: .leading)
     }
 
     private func row(_ label: LocalizedStringResource, _ value: Text) -> some View {

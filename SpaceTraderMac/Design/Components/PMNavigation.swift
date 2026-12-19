@@ -67,6 +67,16 @@ struct PMDockButton: View {
     }
 }
 
+extension View {
+    /// Use the natural height when it fits. Only the variable content scrolls, leaving sibling actions in place.
+    func scrollVerticallyIfNeeded() -> some View {
+        ViewThatFits(in: .vertical) {
+            fixedSize(horizontal: false, vertical: true)
+            ScrollView(.vertical) { self }
+        }
+    }
+}
+
 /// UI-PG-001: the frame of a secondary page: a title row with Back to the Bridge and optional actions, then the content.
 struct PMPage<Actions: View, Content: View>: View {
     let title: LocalizedStringResource

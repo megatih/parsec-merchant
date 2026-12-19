@@ -8,6 +8,7 @@ import SwiftUI
 /// STAT-017 / STAT-018 / STAT-019: tiles, net worth over days, profit by commodity and kills by ship type.
 struct StatisticsView: View {
     @Environment(GameSession.self) private var session
+    @Environment(\.pmScale) private var scale
 
     var body: some View {
         Group {
@@ -48,23 +49,26 @@ struct StatisticsView: View {
                         .accessibilityIdentifier(AXID.Logbook.figure(tile.kind))
                     }
                 }
-                chartBox("Net worth", id: AXID.Logbook.worthChart, empty: m.worth.count < 2) {
-                    Chart(m.worth, id: \.day) { s in
-                        LineMark(x: .value("Day", s.day), y: .value("Worth", s.worth))
+                HStack(alignment: .top, spacing: PMSpace.l * scale) {
+                    chartBox("Net worth", id: AXID.Logbook.worthChart, empty: m.worth.count < 2) {
+                        Chart(m.worth, id: \.day) { s in
+                            LineMark(x: .value("Day", s.day), y: .value("Worth", s.worth))
+                        }
                     }
-                }
-                chartBox("Profit by commodity", id: AXID.Logbook.profitChart, empty: m.profitBars.isEmpty) {
-                    Chart(m.profitBars) { bar in
-                        BarMark(x: .value("Profit", bar.value), y: .value("Commodity", bar.label))
-                            .foregroundStyle(bar.value >= 0 ? PMColor.profit : PMColor.loss)
-                            .annotation(position: bar.value >= 0 ? .trailing : .leading) {
-                                Text(verbatim: "\(bar.signText)\(abs(bar.value).formatted())").pmFont(.caption)
-                            }
+                    chartBox("Profit by commodity", id: AXID.Logbook.profitChart, empty: m.profitBars.isEmpty) {
+                        Chart(m.profitBars) { bar in
+                            // Keep signed values outside the plot so a loss cannot cover the commodity name.
+                            let amount = "\(bar.signText)\(abs(bar.value).formatted())"
+                            BarMark(x: .value("Profit", bar.value), y: .value("Commodity", "\(bar.label)  \(amount)"))
+                                .foregroundStyle(bar.value >= 0 ? PMColor.profit : PMColor.loss)
+                        }
+                        .chartYAxis { AxisMarks(preset: .aligned, position: .leading) { AxisValueLabel(anchor: .topTrailing) } }
                     }
-                }
-                chartBox("Kills by ship type", id: AXID.Logbook.killsChart, empty: m.killBars.isEmpty) {
-                    Chart(m.killBars) { bar in
-                        BarMark(x: .value("Kills", bar.value), y: .value("Ship", bar.label))
+                    chartBox("Kills by ship type", id: AXID.Logbook.killsChart, empty: m.killBars.isEmpty) {
+                        Chart(m.killBars) { bar in
+                            BarMark(x: .value("Kills", bar.value), y: .value("Ship", bar.label))
+                        }
+                        .chartYAxis { AxisMarks(preset: .aligned, position: .leading) { AxisValueLabel(anchor: .topTrailing) } }
                     }
                 }
             }
@@ -79,10 +83,11 @@ struct StatisticsView: View {
             if empty {
                 Text("No data yet").foregroundStyle(PMColor.textSecondary).frame(maxWidth: .infinity, minHeight: 80)
             } else {
-                chart().frame(height: 180)
+                chart().frame(height: 192 * scale)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
-        .accessibilityIdentifier(id)
+        .probed(id)
     }
 }

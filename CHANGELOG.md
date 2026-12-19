@@ -2,6 +2,18 @@
 
 All notable changes to Parsec Merchant are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [3.0.1] - 2026-12-19
+
+### Fixed
+- Both moon victories, death and retirement fit the minimum window at standard text size. The scene, result, career record and five actions stay together. Shared career PNGs keep their existing dimensions.
+- A plotted route and the chart legend can appear together without hiding Clear or Warp. Long routes scroll within the itinerary.
+- Commander Status, Equipment, Statistics, Settings and the license sheet use the available space more effectively. The purchase sheet displays the ship preview and keeps the final cost and actions visible. Long lists in sheets can scroll.
+- The Debug event preview keeps keyboard navigation and avoids an AppKit table warning during layout.
+
+### Verification
+- Added layout checks for all four endings, the separate chart window, populated statistics, purchase controls and other sheets. Expanded upgrade tests to cover slots written with the 2.0.0 and 3.0.0 version labels across all three rulesets.
+- Updated Help, screenshots and installation and build instructions. Game rules, save data and the minimum system requirements are unchanged.
+
 ## [3.0.0] - 2026-12-19
 
 ### Added

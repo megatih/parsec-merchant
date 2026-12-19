@@ -8,95 +8,119 @@ import SwiftUI
 /// career card and actions.
 struct GameOverView: View {
     @Environment(GameSession.self) private var session
-    @Environment(\.openWindow) private var openWindow
     /// The game's ruleset table, read when the card appears and after each recording (for "already recorded" ranks).
     @State private var table: HighScoreTable?
 
     var body: some View {
-        ScrollView {
+        Group {
             if let state = session.state,
                let model = GameOverCardModel.make(state: state, recorded: session.recordedScore, lastStep: session.lastStep,
                                                   table: table, stats: session.careerStats) {
-                content(model)
-                    .frame(maxWidth: .infinity)
-                    .padding(PMSpace.xl)
+                GameOverContent(model: model)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier(AXID.GameOver.card)
         .onAppear(perform: loadTable)
         .onChange(of: session.highScoresRevision) { loadTable() }
-    }
-
-    private func content(_ m: GameOverCardModel) -> some View {
-        VStack(spacing: PMSpace.l) {
-            // D8: a cinematic 16:9 scene as wide as the card.
-            GameOverArt(end: m.end, ship: session.state?.commander.ship.type ?? .gnat, shipInput: session.state.map { ArtAdapters.playerShipInput($0) })
-                .aspectRatio(ShipPanelSize.endingAspect, contentMode: .fit)
-                .frame(maxWidth: 640)
-                .clipShape(RoundedRectangle(cornerRadius: PMRadius.panel))
-                .accessibilityElement(children: .ignore)
-                // ART-END-001: the scene in words.
-                .accessibilityLabel(Text(EndingText.scene(m.end)))
-                .accessibilityAddTraits(.isImage)
-                .accessibilityIdentifier(AXID.GameOver.vignette)
-            Text(Names.ending(m.end))
-                .pmFont(.title)
-                .multilineTextAlignment(.center)
-            if let cause = m.cause {
-                Text(verbatim: CareerText.cause(cause))
-                    .foregroundStyle(PMColor.textSecondary)
-            }
-            Text(verbatim: CareerText.score(m.scoreText))
-                .pmFont(.title)
-                .monospacedDigit()
-                .accessibilityIdentifier(AXID.GameOver.score)
-            if let outcome = m.highScoreText {
-                Text(verbatim: outcome)
-                    .foregroundStyle(PMColor.textSecondary)
-                    .accessibilityIdentifier(AXID.GameOver.highScore)
-            }
-            CareerCardView(card: m.career)
-                .background(PMColor.panel, in: RoundedRectangle(cornerRadius: PMRadius.panel))
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier(AXID.GameOver.career)
-            actions(m)
-            // LOG-035: the Logbook of the ended game.
-            Button("Show Logbook") { session.showLogbook(tab: .log) }
-                .buttonStyle(PMButtonStyle(kind: .quiet))
-                .accessibilityIdentifier(AXID.LogbookLinks.gameOverShowLogbook)
-        }
-        .frame(maxWidth: 560)
-        .foregroundStyle(PMColor.textPrimary)
-    }
-
-    private func actions(_ m: GameOverCardModel) -> some View {
-        HStack(spacing: PMSpace.m) {
-            Button("Main Menu") { session.requestCloseGame() }
-                .accessibilityIdentifier(AXID.GameOver.mainMenu)
-            Button("High Scores") {
-                // The window opens at this game's ruleset (UI-ENC-087) and highlights the new rank (UI-ENC-089).
-                session.highScoresRevision += 1
-                openWindow(id: HighScoresWindowView.windowID)
-            }
-            .accessibilityIdentifier(AXID.GameOver.highScores)
-            ShareLink(item: CareerCardImage(card: m.career),
-                      preview: SharePreview(CareerText.shareTitle(commander: m.career.commanderName),
-                                            image: Image(systemName: m.vignette.symbol)))
-                .accessibilityIdentifier(AXID.GameOver.share)
-            Button("New Game…") { session.requestNewGame() }
-                .keyboardShortcut(.defaultAction)
-                .buttonStyle(PMButtonStyle(kind: .primary))
-                .accessibilityIdentifier(AXID.GameOver.newGame)
-        }
-        // UI-PG-070: the console's buttons.
-        .buttonStyle(PMButtonStyle())
     }
 
     private func loadTable() {
         guard let ruleset = session.state?.rulesetID else { return }
         table = try? session.highScoreStore.table(for: ruleset)
+    }
+}
+
+/// UI-ENC-082: the result and career share the space below the bars. Only the career details may need to scroll.
+struct GameOverContent: View {
+    let model: GameOverCardModel
+    @Environment(GameSession.self) private var session
+    @Environment(\.openWindow) private var openWindow
+    @Environment(\.pmScale) private var scale
+
+    var body: some View {
+        VStack(spacing: PMSpace.m * scale) {
+            HStack(spacing: PMSpace.l * scale) {
+                result
+                    .frame(maxWidth: .infinity)
+                career.scrollVerticallyIfNeeded()
+                    .frame(maxWidth: .infinity)
+            }
+            .frame(maxHeight: .infinity)
+            actions
+                .fixedSize()
+        }
+        .pmPadding(.all, PMSpace.l)
+        .frame(maxWidth: 1400 * scale)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(PMColor.textPrimary)
+        .accessibilityElement(children: .contain)
+        .probed(AXID.GameOver.card)
+    }
+
+    private var result: some View {
+        VStack(spacing: PMSpace.m * scale) {
+            GameOverArt(end: model.end, ship: model.career.shipType, shipInput: session.state.map { ArtAdapters.playerShipInput($0) })
+                .aspectRatio(ShipPanelSize.endingAspect, contentMode: .fit)
+                .clipShape(RoundedRectangle(cornerRadius: PMRadius.panel * scale))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(EndingText.scene(model.end)))
+                .accessibilityAddTraits(.isImage)
+                .probed(AXID.GameOver.vignette)
+            VStack(spacing: PMSpace.s * scale) {
+                Text(Names.ending(model.end))
+                    .pmFont(.title)
+                    .accessibilityAddTraits(.isHeader)
+                if let cause = model.cause {
+                    Text(verbatim: CareerText.cause(cause))
+                        .foregroundStyle(PMColor.textSecondary)
+                }
+                Text(verbatim: CareerText.score(model.scoreText))
+                    .pmFont(.title)
+                    .monospacedDigit()
+                    .foregroundStyle(PMColor.accent)
+                    .probed(AXID.GameOver.score)
+                if let outcome = model.highScoreText {
+                    Text(verbatim: outcome)
+                        .foregroundStyle(PMColor.textSecondary)
+                        .probed(AXID.GameOver.highScore)
+                }
+            }
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityElement(children: .contain)
+            .probed(AXID.GameOver.result)
+        }
+    }
+
+    private var career: some View {
+        CareerCardView(card: model.career, inGame: true)
+            .background(PMColor.panel, in: RoundedRectangle(cornerRadius: PMRadius.panel * scale))
+            .accessibilityElement(children: .contain)
+            .probed(AXID.GameOver.career)
+    }
+
+    private var actions: some View {
+        HStack(spacing: PMSpace.m * scale) {
+            Button("Main Menu") { session.requestCloseGame() }
+                .probed(AXID.GameOver.mainMenu)
+            Button("High Scores") {
+                // The window opens at this game's ruleset (UI-ENC-087) and highlights the new rank (UI-ENC-089).
+                session.highScoresRevision += 1
+                openWindow(id: HighScoresWindowView.windowID)
+            }
+            .probed(AXID.GameOver.highScores)
+            ShareLink(item: CareerCardImage(card: model.career),
+                      preview: SharePreview(CareerText.shareTitle(commander: model.career.commanderName),
+                                            image: Image(systemName: model.vignette.symbol)))
+                .probed(AXID.GameOver.share)
+            Button("Show Logbook") { session.showLogbook(tab: .log) }
+                .probed(AXID.LogbookLinks.gameOverShowLogbook)
+            Button("New Game…") { session.requestNewGame() }
+                .keyboardShortcut(.defaultAction)
+                .buttonStyle(PMButtonStyle(kind: .primary))
+                .probed(AXID.GameOver.newGame)
+        }
+        // UI-PG-070: the console's buttons.
+        .buttonStyle(PMButtonStyle())
     }
 }
 

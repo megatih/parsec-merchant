@@ -2,6 +2,8 @@
 
 The app bundles the [art directory](../../SpaceTraderMac/Resources/FlightArt). A player needs no network connection, Blender installation or image service.
 
+The [window layout review](WindowFit.md) covers the four ending scenes and purchase sheet. The purchase preview uses the same sheet rendering path as the enlarged inspection view. In the end-of-game summary the scene keeps its 16∶9 aspect ratio while the separate career card retains its PNG export size.
+
 ## Source material
 
 The two design studies are [docked cockpit](docked-cockpit-concept.png) and [pirate cameras](pirate-camera-study.png). Their [cockpit prompt](docked-cockpit-prompt.md) and [camera prompt](pirate-camera-prompt.md) accompany them. They are concept illustrations. Gameplay is rendered independently.

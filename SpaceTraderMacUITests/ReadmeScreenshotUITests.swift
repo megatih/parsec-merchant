@@ -26,6 +26,9 @@ final class ReadmeScreenshotUITests: ParsecUITestCase {
         openPage("crew")
         waitFor("crew.root")
         shoot("readme-personnel")
+        openPage("status")
+        waitFor("inspector.root")
+        shoot("readme-status")
         openPage("galaxy")
         let g = AXID.Galaxy.section
         if !element(g.legend).exists { click(g.legendToggle) }
@@ -80,6 +83,12 @@ final class ReadmeScreenshotUITests: ParsecUITestCase {
         retireGame()
         waitFor(AXID.GameOver.card)
         shoot("readme-gameover")
+
+        for (ending, name) in [("boughtMoon", "moon"), ("boughtMoonGirl", "moon-ziyal"), ("killed", "killed")] {
+            relaunch(["-PMResetState", "-PMScenario", "ending:\(ending)", "-PMWindowSize", "min", "-PMAudio", "off", "-PMFlavor", "template"])
+            waitFor(AXID.GameOver.card)
+            shoot("readme-\(name)")
+        }
 
         relaunch(UITestFixtures.launchArguments + ["-PMAppearance", "dark"])
         click(AXID.Welcome.quickStart)

@@ -136,19 +136,25 @@ struct MapFiltersView: View {
     @Bindable var ui: MapViewModel
     let snapshot: MapSnapshot
     let ids: AXID.Map
+    let wraps: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: PMSpace.xs * scale) {
             Text("Filters").pmFont(.panelTitle).foregroundStyle(PMColor.textSecondary)
-            ForEach(SystemSearchFilter.offered(snapshot), id: \.self) { f in
-                Toggle(isOn: Binding { ui.filters.contains(f) } set: { on in
-                    if on { ui.filters.insert(f) } else { ui.filters.remove(f) }
-                }) {
-                    Text(Self.title(f))
+            let layout = wraps
+                ? AnyLayout(WrappingHStack(spacing: PMSpace.xs * scale, lineSpacing: PMSpace.xs * scale, leading: true))
+                : AnyLayout(VStackLayout(alignment: .leading, spacing: PMSpace.xs * scale))
+            layout {
+                ForEach(SystemSearchFilter.offered(snapshot), id: \.self) { f in
+                    Toggle(isOn: Binding { ui.filters.contains(f) } set: { on in
+                        if on { ui.filters.insert(f) } else { ui.filters.remove(f) }
+                    }) {
+                        Text(Self.title(f))
+                    }
+                    .toggleStyle(PMCheckToggleStyle())
+                    .help(Text("Dim every system that is not: \(String(localized: Self.title(f)))"))
+                    .accessibilityIdentifier(ids.searchFilter(f))
                 }
-                .toggleStyle(PMCheckToggleStyle())
-                .help(Text("Dim every system that is not: \(String(localized: Self.title(f)))"))
-                .accessibilityIdentifier(ids.searchFilter(f))
             }
             // INT-028: "sells <item>" from intel only (estimates are marked in the Selected System panel).
             // A11Y-029: an AppKit pull-down (SwiftUI's Menu has no press action for VoiceOver on macOS 27).

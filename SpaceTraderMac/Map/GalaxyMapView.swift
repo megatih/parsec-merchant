@@ -56,9 +56,23 @@ struct GalaxyMapView: View {
         HStack(spacing: 8) {
             mapArea(snapshot)
             if scope.hasHUD {
-                // UI-PG-060: the Selected System panel, beside the chart.
-                ChartSelectionPanel(ids: ids, snapshot: snapshot, hit: ui.pinnedHit, send: sendFromMap)
-                    .frame(width: ChartMetrics.selectionWidth * pmScale)
+                // At the chart window's 640 pt minimum, keep a usable map alongside the selection.
+                let selection = ChartSelectionPanel(ids: ids, snapshot: snapshot, hit: ui.pinnedHit, send: sendFromMap)
+                Group {
+                    if narrowChart {
+                        ScrollView {
+                            VStack(spacing: PMSpace.s) {
+                                if ui.legendShown { MapLegendView(ids: ids) }
+                                // Give ViewThatFits a finite height so it can use the compact system header.
+                                selection.frame(maxHeight: GalaxyWindowMetrics.minimumSize.height)
+                                MapFiltersView(ui: ui, snapshot: snapshot, ids: ids, wraps: true)
+                            }
+                        }
+                    } else {
+                        selection
+                    }
+                }
+                .frame(width: ChartMetrics.selectionWidth * pmScale)
             }
         }
         .onAppear { installScrollMonitor() }
@@ -501,15 +515,29 @@ struct GalaxyMapView: View {
 
     // MARK: HUD (MAP-016, MAP-027)
 
+    private var narrowChart: Bool {
+        scope == .galaxyWindow && ui.viewSize.width < 2 * (ChartMetrics.routeWidth + PMSpace.m)
+    }
+
+    /// Give each side its own height budget. Opening the legend on the right must not push the route
+    /// or the target off the bottom of the chart (UI-PG-062, MAP-067).
     private func hud(_ snapshot: MapSnapshot, size: CGSize) -> some View {
-        // A11Y-026: the HUD panels share the space instead of overlapping: the search panel takes the width the
-        // trailing column (zoom, heatmap, legend) leaves and wraps its filters, and the target strip is centred in the
-        // space beside the route panel.
-        VStack(spacing: 8) {
-            HStack(alignment: .top, spacing: 8) {
-                MapFiltersView(ui: ui, snapshot: snapshot, ids: ids)
+        let hasRoute = session.plannedRoute != nil
+        let routeWidth = min(ChartMetrics.routeWidth * pmScale, max(0, size.width - 2 * PMSpace.m))
+        let route = RoutePanelView(ids: ids, snapshot: snapshot).frame(width: routeWidth)
+        let target = TargetStripView(ids: ids, snapshot: snapshot, warpFocused: $warpFocused)
+        return VStack(spacing: PMSpace.s) {
+            HStack(alignment: .top, spacing: PMSpace.s) {
+                if !narrowChart {
+                    VStack(alignment: .leading, spacing: PMSpace.s) {
+                        MapFiltersView(ui: ui, snapshot: snapshot, ids: ids, wraps: hasRoute)
+                            .frame(width: hasRoute ? 260 * pmScale : nil, alignment: .leading)
+                        Spacer(minLength: 0)
+                        if hasRoute { route }
+                    }
+                }
                 Spacer(minLength: 0)
-                VStack(alignment: .trailing, spacing: 8) {
+                VStack(alignment: .trailing, spacing: PMSpace.s) {
                     MapZoomHUD(ids: ids, viewport: ui.viewport(session: session, snapshot: snapshot), legendShown: $ui.legendShown,
                                zoomIn: { zoom(MapViewport.zoomStep, snapshot: snapshot) },
                                zoomOut: { zoom(1 / MapViewport.zoomStep, snapshot: snapshot) },
@@ -517,24 +545,24 @@ struct GalaxyMapView: View {
                                fitGalaxy: { fitGalaxy(snapshot) })
                     HeatmapHUDView(ids: ids, choice: $ui.heatmapChoice, item: $ui.heatmapItem,
                                    result: session.heatmap(ui.heatmapChoice.mode(item: ui.heatmapItem)))
-                    if ui.legendShown {
-                        MapLegendView(ids: ids)
+                    if ui.legendShown && !narrowChart {
+                        ViewThatFits(in: .vertical) {
+                            MapLegendView(ids: ids).fixedSize()
+                            ScrollView { MapLegendView(ids: ids) }.frame(width: 240 * pmScale)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                    if hasRoute {
+                        // Leave the centre of the map available for panning, even on a long itinerary.
+                        if narrowChart { route.frame(maxHeight: size.height / 3) }
+                        target.fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                .fixedSize()
             }
-            Spacer(minLength: 0)
-            HStack(alignment: .bottom, spacing: 8) {
-                if session.plannedRoute != nil {
-                    RoutePanelView(ids: ids, snapshot: snapshot)
-                }
-                Spacer(minLength: 0)
-                TargetStripView(ids: ids, snapshot: snapshot, warpFocused: $warpFocused)
-                Spacer(minLength: 0)
-            }
+            if !hasRoute { target }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(PMSpace.m)
+        .frame(width: size.width, height: size.height)
     }
 }
 

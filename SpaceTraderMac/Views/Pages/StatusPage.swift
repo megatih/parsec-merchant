@@ -11,20 +11,29 @@ struct StatusPage: View {
 
     var body: some View {
         GamePage(section: .status) {
+            // STAT-020: career totals live in Logbook › Statistics.
+            let enabled = LogbookLinks.showStatisticsEnabled(sectionContext: session.sectionContext, inputLocked: session.isInputLocked)
+            PMButton(title: "Show Statistics", systemImage: "arrow.right", kind: .quiet, help: "Open the Logbook's statistics",
+                     disabledReason: enabled ? nil : String(localized: ReasonText.text(for: .notAllowedInPhase)),
+                     identifier: AXID.LogbookLinks.inspectorShowStatistics) {
+                session.showLogbook(tab: .statistics)
+            }
+            .fixedSize()
+        } content: {
             if let state = session.state {
                 let m = InspectorModel.make(state: state)
                 PMFitScroll {
                     HStack(alignment: .top, spacing: PMSpace.s * scale) {
                         VStack(spacing: PMSpace.s * scale) {
                             commander(m, state: state)
-                            finances(m)
+                            crew(m, state: state)
                         }
                         VStack(spacing: PMSpace.s * scale) {
                             ship(m, state: state)
                             cargo(m)
                         }
                         VStack(spacing: PMSpace.s * scale) {
-                            crew(m, state: state)
+                            finances(m)
                             quests(state)
                         }
                     }
@@ -130,13 +139,6 @@ struct StatusPage: View {
             PMInfoRow("Interest", credits: m.dailyCosts.interest)
             PMInfoRow("Wormhole tax", credits: m.dailyCosts.wormholeTax)
             PMInfoRow("Total costs of the next warp", credits: m.dailyCosts.total, help: "What the next warp to your target will cost")
-            // STAT-020: career totals live in Logbook › Statistics.
-            let enabled = LogbookLinks.showStatisticsEnabled(sectionContext: session.sectionContext, inputLocked: session.isInputLocked)
-            PMButton(title: "Show Statistics", systemImage: "arrow.right", kind: .quiet, help: "Open the Logbook's statistics",
-                     disabledReason: enabled ? nil : String(localized: ReasonText.text(for: .notAllowedInPhase)),
-                     identifier: AXID.LogbookLinks.inspectorShowStatistics) {
-                session.showLogbook(tab: .statistics)
-            }
         }
     }
 

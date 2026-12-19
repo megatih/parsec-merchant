@@ -4,6 +4,7 @@ import SwiftUI
 /// UI-ENC-205, UI-PG-070: the body of a sheet in the console palette: a title, the content, and one row of buttons at
 /// the trailing edge. The system draws the sheet's frame.
 struct PMSheet<Content: View, Buttons: View>: View {
+    @Environment(\.pmScale) private var scale
     let title: Text
     var width: CGFloat = 460
     let identifier: String
@@ -13,14 +14,17 @@ struct PMSheet<Content: View, Buttons: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: PMSpace.m) {
             title.pmFont(.title).foregroundStyle(PMColor.textPrimary).accessibilityAddTraits(.isHeader)
-            content()
+            // A hold can contain ten goods plus a warning. Keep Done and Cancel below the list.
+            VStack(alignment: .leading, spacing: PMSpace.s) { content() }
+                .scrollVerticallyIfNeeded()
+                .frame(maxHeight: 500 * scale)
             HStack(spacing: PMSpace.s) {
                 Spacer(minLength: 0)
                 buttons()
             }
         }
         .padding(PMSpace.xl)
-        .frame(width: width)
+        .frame(width: width * scale)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(identifier)
     }

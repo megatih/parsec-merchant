@@ -22,10 +22,11 @@ nonisolated enum ShipPanelSize {
 struct ShipPortrait: View {
     let input: ShipArtInput
     var mode: ShipScaleMode = .fit
+    var inSheet = false
 
     var body: some View {
         ArtAccessibilityReader { a11y in
-            FlightHull(input: Self.with(input, a11y), comparisonWidth: mode == .relative ? 60 : 0)
+            FlightHull(input: Self.with(input, a11y), comparisonWidth: mode == .relative ? 60 : 0, inSheet: inSheet)
         }
         .accessibilityHidden(true)
     }

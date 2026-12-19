@@ -37,26 +37,53 @@ struct DeveloperTesterSheet: View {
         .accessibilityIdentifier(AXID.DevTester.sheet)
     }
 
+    // The split view measures its children while AppKit is populating table rows.
+    // A lazy stack keeps the large preview catalog scrollable without re-entering a table delegate.
     private var list: some View {
-        List(selection: $selection) {
-            SwiftUI.Section("Alerts (ALR)") {
-                ForEach(ALRCatalog.rows, id: \.number) { row in
-                    HStack {
-                        Text(verbatim: "\(row.number)").monospacedDigit().foregroundStyle(PMColor.textSecondary)
-                        Text(verbatim: row.alertType)
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: PMSpace.xs) {
+                    Text("Alerts (ALR)").font(.headline).accessibilityAddTraits(.isHeader)
+                    ForEach(ALRCatalog.rows, id: \.number) { row in
+                        entry(.alr(row.number), identifier: AXID.DevTester.alr(row.number)) {
+                            HStack {
+                                Text(verbatim: "\(row.number)").monospacedDigit().foregroundStyle(PMColor.textSecondary)
+                                Text(verbatim: row.alertType)
+                            }
+                        }
                     }
-                    .tag(DeveloperTester.Item.alr(row.number))
-                    .accessibilityIdentifier(AXID.DevTester.alr(row.number))
+                    Text("Special events").font(.headline).accessibilityAddTraits(.isHeader)
+                    ForEach(SpecialEventType.allCases, id: \.self) { type in
+                        entry(.narrative(type), identifier: AXID.DevTester.narrative(type)) {
+                            Text(SpecialEventText.title(type))
+                        }
+                    }
                 }
+                .padding(PMSpace.s)
             }
-            SwiftUI.Section("Special events") {
-                ForEach(SpecialEventType.allCases, id: \.self) { type in
-                    Text(SpecialEventText.title(type))
-                        .tag(DeveloperTester.Item.narrative(type))
-                        .accessibilityIdentifier(AXID.DevTester.narrative(type))
-                }
+            .onMoveCommand { direction in
+                guard direction == .up || direction == .down else { return }
+                let items = DeveloperTester.items
+                let index = selection.flatMap { items.firstIndex(of: $0) } ?? -1
+                let next = min(items.count - 1, max(0, index + (direction == .down ? 1 : -1)))
+                selection = items[next]
+                proxy.scrollTo(items[next])
             }
         }
+    }
+
+    private func entry(_ item: DeveloperTester.Item, identifier: String, @ViewBuilder label: () -> some View) -> some View {
+        Button { selection = item } label: {
+            label()
+                .padding(.horizontal, PMSpace.s)
+                .frame(maxWidth: .infinity, minHeight: PointerTarget.minimum, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .background(selection == item ? PMColor.panelInset : Color.clear, in: RoundedRectangle(cornerRadius: PMRadius.control))
+        .accessibilityAddTraits(selection == item ? .isSelected : [])
+        .accessibilityIdentifier(identifier)
+        .id(item)
     }
 
     @ViewBuilder

@@ -37,17 +37,19 @@ struct EquipmentPage: View {
 
     private func group(_ g: OutfitterGroupModel, state: GameState) -> some View {
         PMPanel(g.group.title, identifier: AXID.Outfitter.group(g.group)) {
-            Text("Installed").pmFont(.caption).foregroundStyle(PMColor.textSecondary)
-            if g.tiles.isEmpty {
-                PMNote(text: "This ship has no slots of this kind.", tone: .neutral)
+            VStack(alignment: .leading, spacing: PMSpace.xs * scale) {
+                Text("Installed").pmFont(.caption).foregroundStyle(PMColor.textSecondary)
+                if g.tiles.isEmpty {
+                    PMNote(text: "This ship has no slots of this kind.", tone: .neutral)
+                }
+                ForEach(g.tiles) { t in tile(t, group: g.group) }
+                PMDivider()
+                Text("For sale").pmFont(.caption).foregroundStyle(PMColor.textSecondary)
+                if g.offers.isEmpty {
+                    PMNote(text: "Nothing of this kind is sold here.", tone: .neutral)
+                }
+                ForEach(g.offers, id: \.item) { o in offer(o, state: state) }
             }
-            ForEach(g.tiles) { t in tile(t, group: g.group) }
-            PMDivider()
-            Text("For sale").pmFont(.caption).foregroundStyle(PMColor.textSecondary)
-            if g.offers.isEmpty {
-                PMNote(text: "Nothing of this kind is sold here.", tone: .neutral)
-            }
-            ForEach(g.offers, id: \.item) { o in offer(o, state: state) }
         }
     }
 
@@ -75,7 +77,7 @@ struct EquipmentPage: View {
             }
         }
         .padding(.horizontal, PMSpace.s * scale)
-        .frame(maxWidth: .infinity, minHeight: 44 * scale, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: PointerTarget.minimum * scale, alignment: .leading)
         .background(PMColor.panelInset, in: RoundedRectangle(cornerRadius: PMRadius.control * scale))
         .overlay { RoundedRectangle(cornerRadius: PMRadius.control * scale).strokeBorder(PMColor.hairline) }
         .help(t.installed.map { Text(EquipmentText.description($0.item)) } ?? Text("A free slot: buy an item of this kind to fill it"))
@@ -112,7 +114,7 @@ struct EquipmentPage: View {
             .fixedSize()
         }
         .padding(.horizontal, PMSpace.s * scale)
-        .frame(maxWidth: .infinity, minHeight: 44 * scale, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: PointerTarget.minimum * scale, alignment: .leading)
         .contentShape(Rectangle())
         .hoverHighlight(cornerRadius: PMRadius.control)  // UI-PTR-003
         .help(Text("\(String(localized: EquipmentText.description(o.item))) \(o.buyBlocker.map { String(localized: ReasonText.text(for: $0)) } ?? "")"))

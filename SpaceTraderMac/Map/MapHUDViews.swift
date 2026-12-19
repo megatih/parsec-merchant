@@ -209,7 +209,7 @@ struct TargetStripView: View {
             .disabled(!warp.isEnabled)
             .focused(warpFocused)
             .help(warp.help)
-            .accessibilityIdentifier(ids.warp)
+            .probed(ids.warp)
             if let state = session.state, state.quests.canSuperWarp {
                 Button("Use Singularity") { session.send(.jump) }
                     .disabled(!state.jumpPreview.available || session.isInputLocked)
@@ -233,7 +233,13 @@ struct RoutePanelView: View {
     var body: some View {
         if let pr = session.plannedRoute {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Route to \(snapshot.systems[pr.destination].name)").pmFont(.valueLarge)
+                HStack {
+                    Text("Route to \(snapshot.systems[pr.destination].name)").pmFont(.valueLarge)
+                    Spacer(minLength: 0)
+                    Button("Clear") { session.clearRoute() }
+                        .help(Text("Forget this route"))
+                        .probed(ids.routeClear)
+                }
                 // A11Y-026: the objectives wrap rather than truncate their titles.
                 WrappingHStack(spacing: 4, lineSpacing: 4, leading: true) {
                     ForEach(RouteObjective.allCases, id: \.self) { objective in
@@ -252,9 +258,12 @@ struct RoutePanelView: View {
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier(ids.routeObjective)
                 if let route = pr.route {
-                    ForEach(Array(route.hops.enumerated()), id: \.offset) { n, hop in
-                        hopRow(n + 1, hop)
+                    VStack(alignment: .leading, spacing: 6) {
+                        ForEach(Array(route.hops.enumerated()), id: \.offset) { n, hop in
+                            hopRow(n + 1, hop)
+                        }
                     }
+                    .scrollVerticallyIfNeeded()
                     Divider()
                     Text("\(route.totalJumps) jumps · \(route.totalParsecs) parsecs · \(route.estimatedCredits) cr. (Estimate)")
                         .pmFont(.caption)
@@ -267,16 +276,13 @@ struct RoutePanelView: View {
                         .foregroundStyle(PMColor.loss)
                         .accessibilityIdentifier(ids.routeUnreachable)
                 }
-                Button("Clear") { session.clearRoute() }
-                    .help(Text("Forget this route"))
-                    .accessibilityIdentifier(ids.routeClear)
             }
             .padding(.horizontal, PMSpace.m)
             .padding(.vertical, PMSpace.s)  // A11Y-026: the panel and the HUD column fit the minimum window at the largest Text Size
-            .frame(width: 300, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .overlayBackground(cornerRadius: PMRadius.panel)  // A11Y-019
             .accessibilityElement(children: .contain)
-            .accessibilityIdentifier(ids.routePanel)
+            .probed(ids.routePanel)
         }
     }
 

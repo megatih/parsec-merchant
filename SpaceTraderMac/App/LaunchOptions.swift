@@ -41,7 +41,7 @@ struct LaunchOptions: Equatable, Sendable {
     var accessibility = AccessibilityPreferences.standard
     /// `-PMTips off|all`: hides every tip or shows all of them (A11Y-047). Nil: TipKit's own rules.
     var tips: TipsLaunchMode?
-    /// `-PMWindowSize min|default`: opens the main window at its 1100×720 minimum (A11Y-002) or its 1320×860 default size,
+    /// `-PMWindowSize min|default`: opens the main window at its 1200×680 minimum (A11Y-002) or its 1440×860 default size,
     /// centred, ignoring the restored frame (UI tests use `default` so every run starts from the same frame).
     var windowSize: LaunchWindowSize?
     /// `-PMWindowPoints <width>x<height>`: opens the main window at this content size (the layout tests, UI-BRG-033).

@@ -6,6 +6,7 @@ import SwiftUI
 /// stock ship or a design, with the transfer checklist (ALR-146), lost items (ALR-141) and the final cost.
 struct ShipPurchaseSheet: View {
     @Environment(GameSession.self) private var session
+    @Environment(\.pmScale) private var scale
     let request: ShipPurchaseRequest
     @State private var declined: Set<TransferItem> = []
 
@@ -18,21 +19,24 @@ struct ShipPurchaseSheet: View {
                     prices(model)
                     transfers(model)
                     consequences(model, state: state)
-                    SwiftUI.Section {
-                        LabeledContent("Final cost") { credits(model.finalCost).bold() }
-                    }
                 }
                 .padding(PMSpace.m)
                 .background(PMColor.panelInset, in: RoundedRectangle(cornerRadius: PMRadius.panel))
                 .labeledContentStyle(ReadableLabeledContentStyle())  // A11Y-029: values at full contrast
-                footer(model)
+                .scrollVerticallyIfNeeded()
+                .frame(maxHeight: 300 * scale)
+                VStack(spacing: PMSpace.s) {
+                    LabeledContent("Final cost") { credits(model.finalCost).bold() }
+                        .labeledContentStyle(ReadableLabeledContentStyle())
+                    footer(model)
+                }
             } else {
                 Text("This ship can't be built here.")
                 footer(nil)
             }
         }
         .padding(PMSpace.xl)
-        .frame(width: 520)
+        .frame(width: 520 * scale)
         .frame(minHeight: 420)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(AXID.ShipPurchase.sheet)
@@ -41,7 +45,8 @@ struct ShipPurchaseSheet: View {
     private func header(_ model: ShipPurchaseModel, state: GameState) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             // D7: the ship being bought, drawn from the statistics of the offer.
-            ShipPortrait(input: ArtAdapters.specInput(model.newSpec.type, spec: model.newSpec, liverySeed: ArtAdapters.playerLiverySeed(state)))
+            let input = ArtAdapters.specInput(model.newSpec.type, spec: model.newSpec, liverySeed: ArtAdapters.playerLiverySeed(state))
+            ShipPortrait(input: input, inSheet: true)
                 .frame(maxWidth: .infinity)
                 .frame(height: ShipPanelSize.purchaseHero)
             switch request {

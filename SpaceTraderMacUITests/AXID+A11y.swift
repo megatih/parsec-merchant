@@ -23,6 +23,7 @@ extension AXID {
         static let findSystemCancel = "findSystem.cancel"
         static func shipyardBuy(_ ship: String) -> String { "shipyard.ship.\(ship).buy" }
         static let shipPurchaseSheet = "shipPurchase.sheet"
+        static let shipPurchaseBuy = "shipPurchase.buy"
         static let shipPurchaseCancel = "shipPurchase.cancel"
         static let retireCancel = "retire.cancel"
         static let feedList = "status.feed.list"

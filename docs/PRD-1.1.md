@@ -1,6 +1,6 @@
 # Parsec Merchant 1.1 PRD: realistic art and pointer/touch-first UX
 
-> Historical release specification. For 3.0, see [current implementation](design/FlightArt.md), [release checks](QA-REPORT.md) and [contributor guidance](../CONTRIBUTING.md). The rules, save format and protected planet rendering remain in force.
+> Historical release specification. For 3.0.1, see [window layouts](design/WindowFit.md), [production artwork](design/FlightArt.md), [release checks](QA-REPORT.md) and [contributor guidance](../CONTRIBUTING.md). The rules, save format and protected planet rendering remain in force.
 
 ## 1. Why this work exists
 

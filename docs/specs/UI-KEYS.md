@@ -186,7 +186,7 @@ Mouse modifiers are accelerators only; each has a visible control that does the 
   - sheet buttons trailing-aligned with the default rightmost and Cancel to its left; destructive buttons use the destructive role; no sheet stacks on another (UX-VISION §1.2);
   - Settings changes apply immediately (no OK/Apply), the tab is remembered, and Settings never holds per-save options (UX-VISION §2);
   - SF Symbols for all chrome; custom glyphs only for game data (ART);
-  - the main window respects its 1100×720 minimum, Enter Full Screen works with the sidebar, toolbar and inspector intact, and ⌘W keeps the app running (UI-SHELL-015).
+  - the main window respects its 1200×680 minimum at standard text size, Enter Full Screen keeps the dock, status bar and selected page usable, and ⌘W keeps the app running (UI-SHELL-015).
   
   (source: PRD §9 M12 "HIG … audit"; research 05)
 
